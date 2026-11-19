@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 
 @Injectable()
 export class ProjectsService {
@@ -11,11 +11,24 @@ export class ProjectsService {
     {
       id: 2,
       name: 'FlowNest Frontend',
-      status: 'active',
+      status: 'completed',
     },
   ];
 
-  findAll() {
-    return this.projects;
+  findAll(status?: string) {
+    if (!status) return this.projects;
+    return this.projects.filter((project) => project.status === status);
+  }
+
+  findById(id: number) {
+    const project = this.projects.find((project) => project.id === id);
+
+    if (!project) throw new NotFoundException("Project not found");
+
+    return project;
+  }
+
+  create(body: any) {
+    return body;
   }
 }
