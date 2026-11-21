@@ -1,36 +1,46 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+} from '@nestjs/common';
 import { ProjectsService } from './projects.service.js';
-import { StaffGuard } from '../common/guards/staff/staff.guard.js';
 import { CreateProjectDto } from './dto/create-project.dto.js';
+import { UpdateProjectDto } from './dto/update-project.dto.js';
 
 @Controller('projects')
 export class ProjectsController {
   constructor(private readonly projectsService: ProjectsService) {}
-
-  @Get()
-  findAll(@Query('status') status?: string) {
-    return this.projectsService.findAll(status);
-  }
-
-  @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number) {
-    return this.projectsService.findById(id);
-  }
 
   @Post()
   create(@Body() body: CreateProjectDto) {
     return this.projectsService.create(body);
   }
 
+  @Get()
+  findAll() {
+    return this.projectsService.findAll();
+  }
+
+  @Get(':id')
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.projectsService.findOne(id);
+  }
+
   @Patch(':id')
-  update() {
-    return 'Update project';
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() body: UpdateProjectDto,
+  ) {
+    return this.projectsService.update(id, body);
   }
 
-  @UseGuards(StaffGuard)
   @Delete(':id')
-  remove() {
-    return 'Project deleted';
+  remove(@Param('id', ParseIntPipe) id: number) {
+    return this.projectsService.remove(id);
   }
-
 }

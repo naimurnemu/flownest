@@ -5,13 +5,13 @@ import { ProjectsService } from '../projects/projects.service.js';
 export class TasksService {
   constructor(private readonly projectService: ProjectsService) {}
 
-  getProject() {
-    return this.projectService.findAll();
-  }
+  // getProject() {
+  //   return this.projectService.findAll();
+  // }
 
-  findProjectById(id: number) {
-    return this.projectService
-      .findAll()
-      .find((project) => project.id === id)
-  }
+  // findProjectById(id: number) {
+  //   return this.projectService
+  //     .findAll()
+  //     .find((project) => project.id === id)
+  // }
 }

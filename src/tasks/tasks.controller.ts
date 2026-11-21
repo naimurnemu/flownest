@@ -6,8 +6,8 @@ import { TasksService } from './tasks.service.js';
 export class TasksController {
   constructor(private readonly tasksService: TasksService) {}
 
-  @Get('project/:id')
-  getProject(@Param('id', ParseIntPipe) id: number) {
-    return this.tasksService.findProjectById(id);
-  }
+  // @Get('project/:id')
+  // getProject(@Param('id', ParseIntPipe) id: number) {
+  //   return this.tasksService.findProjectById(id);
+  // }
 }
