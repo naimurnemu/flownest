@@ -5,8 +5,9 @@ import { Observable } from 'rxjs';
 export class StaffGuard implements CanActivate {
   canActivate(
     context: ExecutionContext,
-  ): boolean | Promise<boolean> | Observable<boolean> {
+  ): boolean {
     const request = context.switchToHttp().getRequest();
-    return true;
+   
+    return request.user?.role === 'staff';
   }
 }

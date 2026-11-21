@@ -1,5 +1,7 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { ProjectsService } from './projects.service.js';
+import { StaffGuard } from '../common/guards/staff/staff.guard.js';
+import { CreateProjectDto } from './dto/create-project.dto.js';
 
 @Controller('projects')
 export class ProjectsController {
@@ -16,7 +18,7 @@ export class ProjectsController {
   }
 
   @Post()
-  create(@Body() body: any) {
+  create(@Body() body: CreateProjectDto) {
     return this.projectsService.create(body);
   }
 
@@ -25,6 +27,7 @@ export class ProjectsController {
     return 'Update project';
   }
 
+  @UseGuards(StaffGuard)
   @Delete(':id')
   remove() {
     return 'Project deleted';
