@@ -5,5 +5,5 @@ export const envValidationSchema = Joi.object({
   APP_NAME: Joi.string().required(),
   PRISMA_DB_CONNECTION_STRING: Joi.string().required(),
   JWT_SECRET: Joi.string().required(),
-  JWT_EXPIRES_IN: Joi.string().default("15m"),
+  JWT_EXPIRES_IN: Joi.number().default(86400),
 });

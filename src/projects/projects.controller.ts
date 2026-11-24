@@ -23,16 +23,19 @@ export class ProjectsController {
     return this.projectsService.create(body);
   }
 
+  @RequirePermissions('projects:read')
   @Get()
   findAll() {
     return this.projectsService.findAll();
   }
 
+  @RequirePermissions('projects:read')
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.projectsService.findOne(id);
   }
 
+  @RequirePermissions('projects:update')
   @Patch(':id')
   update(
     @Param('id', ParseIntPipe) id: number,
@@ -41,6 +44,7 @@ export class ProjectsController {
     return this.projectsService.update(id, body);
   }
 
+  @RequirePermissions('projects:delete')
   @Delete(':id')
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.projectsService.remove(id);

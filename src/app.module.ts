@@ -29,6 +29,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       isGlobal: true,
       validationSchema: envValidationSchema,
     }),
+    AuthModule,
     ProjectsModule,
     TasksModule,
     PrismaModule,
