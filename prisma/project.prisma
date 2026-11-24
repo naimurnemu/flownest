@@ -1,0 +1,7 @@
+model Project {
+  id        Int      @id @default(autoincrement())
+  name      String   @db.VarChar(100)
+  status    String   @default("pending") @db.VarChar(20)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

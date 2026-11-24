@@ -10,6 +10,7 @@ import { LoggerMiddleware } from './common/middleware/logger/logger.middleware.j
 import { APP_INTERCEPTOR } from '@nestjs/core';
 import { ResponseInterceptor } from './common/interceptors/response/response.interceptor.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -31,6 +32,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     ProjectsModule,
     TasksModule,
     PrismaModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [
