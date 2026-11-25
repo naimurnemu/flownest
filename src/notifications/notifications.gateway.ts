@@ -36,7 +36,7 @@ export class NotificationsGateway
       const token =
         typeof authToken === 'string'
           ? authToken
-          : authorization?.startswith('Bearer ')
+          : authorization?.startsWith('Bearer ')
             ? authorization.slice(7)
             : undefined;
 
