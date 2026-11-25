@@ -314,6 +314,10 @@ export type PermissionScalarRelationFilter = {
   isNot?: Prisma.PermissionWhereInput
 }
 
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
 export type PermissionCreateNestedOneWithoutRolesInput = {
   create?: Prisma.XOR<Prisma.PermissionCreateWithoutRolesInput, Prisma.PermissionUncheckedCreateWithoutRolesInput>
   connectOrCreate?: Prisma.PermissionCreateOrConnectWithoutRolesInput

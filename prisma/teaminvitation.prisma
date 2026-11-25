@@ -1,0 +1,19 @@
+model TeamInvitation {
+  id          Int              @id @default(autoincrement())
+  teamId      Int
+  inviterId   Int
+  inviteeId   Int
+  status      InvitationStatus @default(PENDING)
+  expiresAt   DateTime
+  respondedAt DateTime?
+
+  team        Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  inviter     User @relation("InvitationSender", fields: [inviterId], references: [id], onDelete: Restrict)
+  invitee     User @relation("InvitationRecipient", fields: [inviteeId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([inviteeId, status])
+  @@index([teamId, status])
+}

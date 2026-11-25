@@ -11,6 +11,9 @@ import { APP_INTERCEPTOR } from '@nestjs/core';
 import { ResponseInterceptor } from './common/interceptors/response/response.interceptor.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { UsersModule } from './users/users.module.js';
+import { AccessControlModule } from './access-control/access-control.module.js';
+import { TeamsModule } from './teams/teams.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -34,6 +37,9 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     TasksModule,
     PrismaModule,
     AuthModule,
+    UsersModule,
+    AccessControlModule,
+    TeamsModule
   ],
   controllers: [AppController],
   providers: [

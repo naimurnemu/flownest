@@ -10,6 +10,10 @@ const adapter = new PrismaPg({
 const prisma = new PrismaClient({ adapter });
 
 const permissionDefinitions = [
+  'teams:create',
+  'teams:manage',
+  'teams:read',
+  'users:search_by_email',
   'projects:create',
   'projects:read',
   'projects:update',
@@ -25,7 +29,12 @@ const permissionDefinitions = [
 
 const roleDefinations: Record<string, string[]> = {
   admin: permissionDefinitions,
+
   manager: [
+    'teams:create',
+    'teams:manage',
+    'teams:read',
+    'users:search_by_email',
     'projects:create',
     'projects:read',
     'projects:update',
@@ -33,7 +42,6 @@ const roleDefinations: Record<string, string[]> = {
     'tasks:read',
     'tasks:update',
     'tasks:delete',
-    'users:read',
   ],
   member: ['projects:read', 'tasks:create', 'tasks:read', 'tasks:update'],
 };
@@ -59,12 +67,20 @@ async function main() {
       select: { id: true },
     });
 
-    await prisma.rolePermission.createMany({
-      data: permissions.map((permission) => ({
-        roleId: role.id,
-        permissionId: permission.id,
-      })),
-      skipDuplicates: true,
+    await prisma.$transaction(async (tx) => {
+      await tx.rolePermission.deleteMany({
+        where: { roleId: role.id },
+      });
+
+      if (permissions.length) {
+        await tx.rolePermission.createMany({
+          data: permissions.map((permission) => ({
+            roleId: role.id,
+            permissionId: permission.id,
+          })),
+          skipDuplicates: true,
+        });
+      }
     });
   }
 

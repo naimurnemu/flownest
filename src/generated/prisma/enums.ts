@@ -9,7 +9,22 @@
 * 🟢 You can import this file directly.
 */
 
+export const InvitationStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  REJECTED: 'REJECTED',
+  REVOKED: 'REVOKED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type InvitationStatus = (typeof InvitationStatus)[keyof typeof InvitationStatus]
 
 
-// This file is empty because there are no enums in the schema.
-export {}
+export const NotificationType = {
+  TEAM_INVITATION: 'TEAM_INVITATION',
+  TEAM_INVITATION_ACCEPTED: 'TEAM_INVITATION_ACCEPTED',
+  TEAM_INVITATION_REJECTED: 'TEAM_INVITATION_REJECTED',
+  TEAM_MEMBER_REMOVED: 'TEAM_MEMBER_REMOVED'
+} as const
+
+export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]

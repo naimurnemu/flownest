@@ -1,0 +1,31 @@
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  REVOKED
+  EXPIRED
+}
+
+enum NotificationType {
+  TEAM_INVITATION
+  TEAM_INVITATION_ACCEPTED
+  TEAM_INVITATION_REJECTED
+  TEAM_MEMBER_REMOVED
+}
+
+model Team {
+  id Int @id @default(autoincrement())
+  name String  @db.VarChar(100)
+  description String?
+  managerId   Int
+
+  manager     User     @relation("TeamManager", fields: [managerId], references: [id], onDelete: Restrict)
+  members     TeamMember[]
+  projects    Project[]
+  invitations TeamInvitation[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([managerId])
+}
