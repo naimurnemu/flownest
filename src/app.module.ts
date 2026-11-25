@@ -14,6 +14,7 @@ import { AuthModule } from './auth/auth.module.js';
 import { UsersModule } from './users/users.module.js';
 import { AccessControlModule } from './access-control/access-control.module.js';
 import { TeamsModule } from './teams/teams.module.js';
+import { InvitationsModule } from './invitations/invitations.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -39,7 +40,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AuthModule,
     UsersModule,
     AccessControlModule,
-    TeamsModule
+    TeamsModule,
+    InvitationsModule,
   ],
   controllers: [AppController],
   providers: [
