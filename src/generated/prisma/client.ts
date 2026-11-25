@@ -67,6 +67,26 @@ export type Project = Prisma.ProjectModel
  */
 export type Role = Prisma.RoleModel
 /**
+ * Model Task
+ * 
+ */
+export type Task = Prisma.TaskModel
+/**
+ * Model TaskActivity
+ * 
+ */
+export type TaskActivity = Prisma.TaskActivityModel
+/**
+ * Model TaskComment
+ * 
+ */
+export type TaskComment = Prisma.TaskCommentModel
+/**
+ * Model TaskEdit
+ * 
+ */
+export type TaskEdit = Prisma.TaskEditModel
+/**
  * Model Team
  * 
  */

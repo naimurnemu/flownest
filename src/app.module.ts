@@ -16,6 +16,7 @@ import { AccessControlModule } from './access-control/access-control.module.js';
 import { TeamsModule } from './teams/teams.module.js';
 import { InvitationsModule } from './invitations/invitations.module.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
+import { TaskDiscussionsModule } from './task-discussions/task-discussions.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -37,6 +38,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AuthModule,
     ProjectsModule,
     TasksModule,
+    TaskDiscussionsModule,
     PrismaModule,
     AuthModule,
     UsersModule,

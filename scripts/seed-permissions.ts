@@ -22,6 +22,7 @@ const permissionDefinitions = [
   'tasks:read',
   'tasks:update',
   'tasks:delete',
+  'tasks:comment',
   'users:read',
   'users:manage',
   'roles:manage',
@@ -42,8 +43,15 @@ const roleDefinations: Record<string, string[]> = {
     'tasks:read',
     'tasks:update',
     'tasks:delete',
+    'tasks:comment',
   ],
-  member: ['projects:read', 'tasks:create', 'tasks:read', 'tasks:update'],
+  member: [
+    'projects:read',
+    'tasks:create',
+    'tasks:read',
+    'tasks:update',
+    'tasks:comment',
+  ],
 };
 
 async function main() {

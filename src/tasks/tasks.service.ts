@@ -1,17 +1,418 @@
-import { Injectable } from '@nestjs/common';
-import { ProjectsService } from '../projects/projects.service.js';
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { CreateTaskDto } from './dto/create-task.dto.js';
+import { UpdateTaskDto } from './dto/update-task.dto.js';
+import { Prisma } from '../generated/prisma/client.js';
 
 @Injectable()
 export class TasksService {
-  constructor(private readonly projectService: ProjectsService) {}
+  constructor(private readonly prisma: PrismaService) {}
 
-  // getProject() {
-  //   return this.projectService.findAll();
-  // }
+  // Verify the user belongs to the team or manages it.
+  private async ensureTeamAccess(teamId: number, userId: number) {
+    const team = await this.prisma.team.findFirst({
+      where: {
+        id: teamId,
+        OR: [
+          { managerId: userId },
+          {
+            members: {
+              some: { userId },
+            },
+          },
+        ],
+      },
+      select: {
+        id: true,
+      },
+    });
 
-  // findProjectById(id: number) {
-  //   return this.projectService
-  //     .findAll()
-  //     .find((project) => project.id === id)
-  // }
+    if (!team) {
+      throw new NotFoundException('Project or task not found');
+    }
+  }
+
+  // Verify the user manages the team.
+  private async ensureTeamManager(teamId: number, userId: number) {
+    const team = await this.prisma.team.findUnique({
+      where: { id: teamId },
+      select: {
+        managerId: true,
+      },
+    });
+
+    if (!team) {
+      throw new NotFoundException('Team not found');
+    }
+
+    if (team.managerId !== userId) {
+      throw new ForbiddenException(
+        'Only the team manager can perform this action',
+      );
+    }
+
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: {
+        role: {
+          select: { name: true },
+        },
+      },
+    });
+
+    if (user?.role.name !== 'manager') {
+      throw new ForbiddenException('Manager role required');
+    }
+  }
+
+  // Verify project belongs to the specified team.
+  private async ensureProject(teamId: number, projectId: number) {
+    const project = await this.prisma.project.findFirst({
+      where: {
+        id: projectId,
+        teamId,
+      },
+      select: {
+        id: true,
+        teamId: true,
+      },
+    });
+
+    if (!project) {
+      throw new NotFoundException('Project not found');
+    }
+
+    return project;
+  }
+
+  // Assignees must be active members or the team manager.
+  private async ensureAssignee(teamId: number, assigneeId: number) {
+    const team = await this.prisma.team.findFirst({
+      where: {
+        id: teamId,
+        OR: [
+          { managerId: assigneeId },
+          {
+            members: {
+              some: { userId: assigneeId },
+            },
+          },
+        ],
+      },
+      select: {
+        id: true,
+      },
+    });
+
+    if (!team) {
+      throw new BadRequestException('Assignee must belong to this team');
+    }
+
+    const assignee = await this.prisma.user.findUnique({
+      where: { id: assigneeId },
+      select: { isActive: true },
+    });
+
+    if (!assignee?.isActive) {
+      throw new BadRequestException('Assignee account is inactive');
+    }
+  }
+
+  // Create a task or subtask.
+  async create(
+    teamId: number,
+    projectId: number,
+    dto: CreateTaskDto,
+    userId: number,
+  ) {
+    await this.ensureTeamAccess(teamId, userId);
+    await this.ensureProject(teamId, projectId);
+
+    // Check that an assignee belongs to the team.
+    if (dto.assigneeId !== undefined) {
+      await this.ensureAssignee(teamId, dto.assigneeId);
+    }
+
+    // Verify parent task belongs to the same project and team.
+    if (dto.parentTaskId !== undefined) {
+      const parent = await this.prisma.task.findFirst({
+        where: {
+          id: dto.parentTaskId,
+          projectId,
+          teamId,
+        },
+        select: { id: true },
+      });
+
+      if (!parent) {
+        throw new BadRequestException(
+          'Parent task must belong to the same project and team',
+        );
+      }
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      const task = tx.task.create({
+        data: {
+          title: dto.title,
+          description: dto.description,
+          feature: dto.feature,
+          labels: dto.labels ?? [],
+          status: dto.status,
+          priority: dto.priority,
+          teamId,
+          projectId,
+          parentTaskId: dto.parentTaskId,
+          assigneeId: dto.assigneeId,
+          creatorId: userId,
+        },
+        include: {
+          assignee: {
+            select: {
+              id: true,
+              fullName: true,
+              email: true,
+            },
+          },
+          creator: {
+            select: {
+              id: true,
+              fullName: true,
+            },
+          },
+          parentTask: {
+            select: {
+              id: true,
+              title: true,
+            },
+          },
+        },
+      });
+
+      await tx.taskActivity.create({
+        data: {
+          taskId: (await task).id,
+          actorId: userId,
+          type: 'TASK_CREATED',
+          details: {
+            title: (await task).title,
+            projectId: (await task).projectId,
+          },
+        },
+      });
+
+      return task;
+    });
+  }
+
+  // List top-level tasks and their subtasks.
+  async findAll(teamId: number, projectId: number, userId: number) {
+    await this.ensureTeamAccess(teamId, userId);
+    await this.ensureProject(teamId, projectId);
+
+    return this.prisma.task.findMany({
+      where: {
+        teamId,
+        projectId,
+        parentTaskId: null,
+      },
+      include: {
+        assignee: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+          },
+        },
+        creator: {
+          select: {
+            id: true,
+            fullName: true,
+          },
+        },
+        lastEditedBy: {
+          select: {
+            id: true,
+            fullName: true,
+          },
+        },
+        subTasks: {
+          include: {
+            assignee: {
+              select: {
+                id: true,
+                fullName: true,
+              },
+            },
+            creator: {
+              select: {
+                id: true,
+                fullName: true,
+              },
+            },
+          },
+          orderBy: {
+            createdAt: 'asc',
+          },
+        },
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
+  }
+
+  // Find one task with its edit history and subtasks.
+  async findOne(taskId: number, userId: number) {
+    const task = await this.prisma.task.findUnique({
+      where: { id: taskId },
+      include: {
+        team: {
+          select: { id: true },
+        },
+        assignee: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+          },
+        },
+        creator: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+          },
+        },
+        lastEditedBy: {
+          select: {
+            id: true,
+            fullName: true,
+          },
+        },
+        parentTask: {
+          select: {
+            id: true,
+            title: true,
+          },
+        },
+        subTasks: true,
+        edits: {
+          include: {
+            editor: {
+              select: {
+                id: true,
+                fullName: true,
+              },
+            },
+          },
+          orderBy: {
+            createdAt: 'desc',
+          },
+        },
+      },
+    });
+
+    if (!task) {
+      throw new NotFoundException('Task not found');
+    }
+
+    await this.ensureTeamAccess(task.teamId, userId);
+
+    return task;
+  }
+
+  // Update a task and record the changes.
+  async update(taskId: number, dto: UpdateTaskDto, userId: number) {
+    const task = await this.prisma.task.findUnique({
+      where: { id: taskId },
+    });
+
+    if (!task) {
+      throw new NotFoundException('Task not found');
+    }
+
+    await this.ensureTeamAccess(task.teamId, userId);
+
+    // Current permission policy allows managers to edit tasks.
+    await this.ensureTeamManager(task.teamId, userId);
+
+    if (dto.assigneeId !== undefined && dto.assigneeId !== null) {
+      await this.ensureAssignee(task.teamId, dto.assigneeId);
+    }
+
+    const changes: Record<string, { old: unknown; new: unknown }> = {};
+
+    for (const [key, newValue] of Object.entries(dto)) {
+      const oldValue = task[key as keyof typeof task];
+
+      if (JSON.stringify(oldValue) !== JSON.stringify(newValue)) {
+        changes[key] = {
+          old: oldValue,
+          new: newValue,
+        };
+      }
+    }
+
+    if (Object.keys(changes).length === 0) {
+      return task;
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      const updatedTask = await tx.task.update({
+        where: { id: taskId },
+        data: {
+          ...dto,
+          lastEditedById: userId,
+        },
+      });
+
+      await tx.taskEdit.create({
+        data: {
+          taskId,
+          editorId: userId,
+          changes: changes as Prisma.InputJsonValue,
+        },
+      });
+
+      await tx.taskActivity.create({
+        data: {
+          taskId,
+          actorId: userId,
+          type: 'TASK_UPDATED',
+          details: {
+            changedFields: Object.keys(changes),
+          },
+        },
+      });
+
+      return updatedTask;
+    });
+  }
+
+  // Delete a task and its subtasks.
+  async remove(taskId: number, userId: number) {
+    const task = await this.prisma.task.findUnique({
+      where: { id: taskId },
+    });
+
+    if (!task) {
+      throw new NotFoundException('Task not found');
+    }
+
+    await this.ensureTeamManager(task.teamId, userId);
+
+    await this.prisma.task.delete({
+      where: { id: taskId },
+    });
+
+    return {
+      message: 'Task deleted successfully',
+    };
+  }
 }

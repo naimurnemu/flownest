@@ -1,0 +1,16 @@
+model TaskEdit {
+  id Int @id @default(autoincrement())
+
+  taskId   Int
+  editorId Int
+
+  changes Json
+
+  task   Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  editor User @relation("TaskEditAuthor", fields: [editorId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+
+  @@index([taskId, createdAt])
+  @@index([editorId])
+}

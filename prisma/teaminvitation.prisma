@@ -7,12 +7,12 @@ model TeamInvitation {
   expiresAt   DateTime
   respondedAt DateTime?
 
-  team        Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
-  inviter     User @relation("InvitationSender", fields: [inviterId], references: [id], onDelete: Restrict)
-  invitee     User @relation("InvitationRecipient", fields: [inviteeId], references: [id], onDelete: Cascade)
+  team    Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  inviter User @relation("InvitationSender", fields: [inviterId], references: [id], onDelete: Restrict)
+  invitee User @relation("InvitationRecipient", fields: [inviteeId], references: [id], onDelete: Cascade)
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([inviteeId, status])
   @@index([teamId, status])

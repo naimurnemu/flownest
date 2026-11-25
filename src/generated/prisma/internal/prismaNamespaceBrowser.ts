@@ -56,6 +56,10 @@ export const ModelName = {
   RolePermission: 'RolePermission',
   Project: 'Project',
   Role: 'Role',
+  Task: 'Task',
+  TaskActivity: 'TaskActivity',
+  TaskComment: 'TaskComment',
+  TaskEdit: 'TaskEdit',
   Team: 'Team',
   TeamInvitation: 'TeamInvitation',
   TeamMember: 'TeamMember',
@@ -132,6 +136,62 @@ export const RoleScalarFieldEnum = {
 export type RoleScalarFieldEnum = (typeof RoleScalarFieldEnum)[keyof typeof RoleScalarFieldEnum]
 
 
+export const TaskScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  description: 'description',
+  feature: 'feature',
+  labels: 'labels',
+  status: 'status',
+  priority: 'priority',
+  teamId: 'teamId',
+  projectId: 'projectId',
+  parentTaskId: 'parentTaskId',
+  assigneeId: 'assigneeId',
+  creatorId: 'creatorId',
+  lastEditedById: 'lastEditedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
+
+
+export const TaskActivityScalarFieldEnum = {
+  id: 'id',
+  taskId: 'taskId',
+  actorId: 'actorId',
+  type: 'type',
+  details: 'details',
+  createdAt: 'createdAt'
+} as const
+
+export type TaskActivityScalarFieldEnum = (typeof TaskActivityScalarFieldEnum)[keyof typeof TaskActivityScalarFieldEnum]
+
+
+export const TaskCommentScalarFieldEnum = {
+  id: 'id',
+  taskId: 'taskId',
+  authorId: 'authorId',
+  content: 'content',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TaskCommentScalarFieldEnum = (typeof TaskCommentScalarFieldEnum)[keyof typeof TaskCommentScalarFieldEnum]
+
+
+export const TaskEditScalarFieldEnum = {
+  id: 'id',
+  taskId: 'taskId',
+  editorId: 'editorId',
+  changes: 'changes',
+  createdAt: 'createdAt'
+} as const
+
+export type TaskEditScalarFieldEnum = (typeof TaskEditScalarFieldEnum)[keyof typeof TaskEditScalarFieldEnum]
+
+
 export const TeamScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -197,6 +257,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

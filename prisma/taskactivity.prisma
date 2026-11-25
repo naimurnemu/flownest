@@ -1,0 +1,15 @@
+model TaskActivity {
+  id      Int    @id @default(autoincrement())
+  taskId  Int
+  actorId Int
+  type    String @db.VarChar(40)
+  details Json?
+
+  task  Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  actor User @relation("TaskActivityActor", fields: [actorId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+
+  @@index([taskId, createdAt])
+  @@index([actorId])
+}

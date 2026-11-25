@@ -250,6 +250,12 @@ export type UserWhereInput = {
   sentInvitatons?: Prisma.TeamInvitationListRelationFilter
   receivedInvitations?: Prisma.TeamInvitationListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  createdTasks?: Prisma.TaskListRelationFilter
+  assignedTasks?: Prisma.TaskListRelationFilter
+  lastEditedTasks?: Prisma.TaskListRelationFilter
+  taskEdits?: Prisma.TaskEditListRelationFilter
+  taskComments?: Prisma.TaskCommentListRelationFilter
+  taskActivities?: Prisma.TaskActivityListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -267,6 +273,12 @@ export type UserOrderByWithRelationInput = {
   sentInvitatons?: Prisma.TeamInvitationOrderByRelationAggregateInput
   receivedInvitations?: Prisma.TeamInvitationOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  createdTasks?: Prisma.TaskOrderByRelationAggregateInput
+  assignedTasks?: Prisma.TaskOrderByRelationAggregateInput
+  lastEditedTasks?: Prisma.TaskOrderByRelationAggregateInput
+  taskEdits?: Prisma.TaskEditOrderByRelationAggregateInput
+  taskComments?: Prisma.TaskCommentOrderByRelationAggregateInput
+  taskActivities?: Prisma.TaskActivityOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -287,6 +299,12 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   sentInvitatons?: Prisma.TeamInvitationListRelationFilter
   receivedInvitations?: Prisma.TeamInvitationListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  createdTasks?: Prisma.TaskListRelationFilter
+  assignedTasks?: Prisma.TaskListRelationFilter
+  lastEditedTasks?: Prisma.TaskListRelationFilter
+  taskEdits?: Prisma.TaskEditListRelationFilter
+  taskComments?: Prisma.TaskCommentListRelationFilter
+  taskActivities?: Prisma.TaskActivityListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -332,6 +350,12 @@ export type UserCreateInput = {
   sentInvitatons?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   receivedInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutInviteeInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -348,6 +372,12 @@ export type UserUncheckedCreateInput = {
   sentInvitatons?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   receivedInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviteeInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditUncheckedCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserUpdateInput = {
@@ -363,6 +393,12 @@ export type UserUpdateInput = {
   sentInvitatons?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   receivedInvitations?: Prisma.TeamInvitationUpdateManyWithoutInviteeNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -379,6 +415,12 @@ export type UserUncheckedUpdateInput = {
   sentInvitatons?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   receivedInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUncheckedUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUncheckedUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -425,6 +467,11 @@ export type UserListRelationFilter = {
 
 export type UserOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -526,6 +573,94 @@ export type UserUncheckedUpdateManyWithoutRoleNestedInput = {
   deleteMany?: Prisma.UserScalarWhereInput | Prisma.UserScalarWhereInput[]
 }
 
+export type UserCreateNestedOneWithoutAssignedTasksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedTasksInput, Prisma.UserUncheckedCreateWithoutAssignedTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutCreatedTasksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedTasksInput, Prisma.UserUncheckedCreateWithoutCreatedTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutLastEditedTasksInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLastEditedTasksInput, Prisma.UserUncheckedCreateWithoutLastEditedTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLastEditedTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutAssignedTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAssignedTasksInput, Prisma.UserUncheckedCreateWithoutAssignedTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAssignedTasksInput
+  upsert?: Prisma.UserUpsertWithoutAssignedTasksInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAssignedTasksInput, Prisma.UserUpdateWithoutAssignedTasksInput>, Prisma.UserUncheckedUpdateWithoutAssignedTasksInput>
+}
+
+export type UserUpdateOneRequiredWithoutCreatedTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedTasksInput, Prisma.UserUncheckedCreateWithoutCreatedTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedTasksInput
+  upsert?: Prisma.UserUpsertWithoutCreatedTasksInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedTasksInput, Prisma.UserUpdateWithoutCreatedTasksInput>, Prisma.UserUncheckedUpdateWithoutCreatedTasksInput>
+}
+
+export type UserUpdateOneWithoutLastEditedTasksNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLastEditedTasksInput, Prisma.UserUncheckedCreateWithoutLastEditedTasksInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLastEditedTasksInput
+  upsert?: Prisma.UserUpsertWithoutLastEditedTasksInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLastEditedTasksInput, Prisma.UserUpdateWithoutLastEditedTasksInput>, Prisma.UserUncheckedUpdateWithoutLastEditedTasksInput>
+}
+
+export type UserCreateNestedOneWithoutTaskActivitiesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskActivitiesInput, Prisma.UserUncheckedCreateWithoutTaskActivitiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskActivitiesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTaskActivitiesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskActivitiesInput, Prisma.UserUncheckedCreateWithoutTaskActivitiesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskActivitiesInput
+  upsert?: Prisma.UserUpsertWithoutTaskActivitiesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTaskActivitiesInput, Prisma.UserUpdateWithoutTaskActivitiesInput>, Prisma.UserUncheckedUpdateWithoutTaskActivitiesInput>
+}
+
+export type UserCreateNestedOneWithoutTaskCommentsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskCommentsInput, Prisma.UserUncheckedCreateWithoutTaskCommentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskCommentsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTaskCommentsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskCommentsInput, Prisma.UserUncheckedCreateWithoutTaskCommentsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskCommentsInput
+  upsert?: Prisma.UserUpsertWithoutTaskCommentsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTaskCommentsInput, Prisma.UserUpdateWithoutTaskCommentsInput>, Prisma.UserUncheckedUpdateWithoutTaskCommentsInput>
+}
+
+export type UserCreateNestedOneWithoutTaskEditsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskEditsInput, Prisma.UserUncheckedCreateWithoutTaskEditsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskEditsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTaskEditsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTaskEditsInput, Prisma.UserUncheckedCreateWithoutTaskEditsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTaskEditsInput
+  upsert?: Prisma.UserUpsertWithoutTaskEditsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTaskEditsInput, Prisma.UserUpdateWithoutTaskEditsInput>, Prisma.UserUncheckedUpdateWithoutTaskEditsInput>
+}
+
 export type UserCreateNestedOneWithoutManagedTeamsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutManagedTeamsInput, Prisma.UserUncheckedCreateWithoutManagedTeamsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutManagedTeamsInput
@@ -598,6 +733,12 @@ export type UserCreateWithoutNotificationsInput = {
   teamMembership?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
   sentInvitatons?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   receivedInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutInviteeInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -613,6 +754,12 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   teamMembership?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
   sentInvitatons?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   receivedInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditUncheckedCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -643,6 +790,12 @@ export type UserUpdateWithoutNotificationsInput = {
   teamMembership?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
   sentInvitatons?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   receivedInvitations?: Prisma.TeamInvitationUpdateManyWithoutInviteeNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -658,6 +811,12 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   teamMembership?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
   sentInvitatons?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   receivedInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUncheckedUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUncheckedUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutRoleInput = {
@@ -672,6 +831,12 @@ export type UserCreateWithoutRoleInput = {
   sentInvitatons?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   receivedInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutInviteeInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutRoleInput = {
@@ -687,6 +852,12 @@ export type UserUncheckedCreateWithoutRoleInput = {
   sentInvitatons?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   receivedInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviteeInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditUncheckedCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutRoleInput = {
@@ -729,6 +900,594 @@ export type UserScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
 }
 
+export type UserCreateWithoutAssignedTasksInput = {
+  email: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  managedTeams?: Prisma.TeamCreateNestedManyWithoutManagerInput
+  teamMembership?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  sentInvitatons?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
+  receivedInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutInviteeInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  lastEditedTasks?: Prisma.TaskCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutAssignedTasksInput = {
+  id?: number
+  email: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  roleId: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  managedTeams?: Prisma.TeamUncheckedCreateNestedManyWithoutManagerInput
+  teamMembership?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  sentInvitatons?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
+  receivedInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  lastEditedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditUncheckedCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutAssignedTasksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedTasksInput, Prisma.UserUncheckedCreateWithoutAssignedTasksInput>
+}
+
+export type UserCreateWithoutCreatedTasksInput = {
+  email: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  managedTeams?: Prisma.TeamCreateNestedManyWithoutManagerInput
+  teamMembership?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  sentInvitatons?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
+  receivedInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutInviteeInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  assignedTasks?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutCreatedTasksInput = {
+  id?: number
+  email: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  roleId: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  managedTeams?: Prisma.TeamUncheckedCreateNestedManyWithoutManagerInput
+  teamMembership?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  sentInvitatons?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
+  receivedInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  assignedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditUncheckedCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutCreatedTasksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedTasksInput, Prisma.UserUncheckedCreateWithoutCreatedTasksInput>
+}
+
+export type UserCreateWithoutLastEditedTasksInput = {
+  email: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  managedTeams?: Prisma.TeamCreateNestedManyWithoutManagerInput
+  teamMembership?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  sentInvitatons?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
+  receivedInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutInviteeInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  taskEdits?: Prisma.TaskEditCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutLastEditedTasksInput = {
+  id?: number
+  email: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  roleId: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  managedTeams?: Prisma.TeamUncheckedCreateNestedManyWithoutManagerInput
+  teamMembership?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  sentInvitatons?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
+  receivedInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  taskEdits?: Prisma.TaskEditUncheckedCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutLastEditedTasksInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLastEditedTasksInput, Prisma.UserUncheckedCreateWithoutLastEditedTasksInput>
+}
+
+export type UserUpsertWithoutAssignedTasksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAssignedTasksInput, Prisma.UserUncheckedUpdateWithoutAssignedTasksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAssignedTasksInput, Prisma.UserUncheckedCreateWithoutAssignedTasksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAssignedTasksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAssignedTasksInput, Prisma.UserUncheckedUpdateWithoutAssignedTasksInput>
+}
+
+export type UserUpdateWithoutAssignedTasksInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  managedTeams?: Prisma.TeamUpdateManyWithoutManagerNestedInput
+  teamMembership?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  sentInvitatons?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
+  receivedInvitations?: Prisma.TeamInvitationUpdateManyWithoutInviteeNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  lastEditedTasks?: Prisma.TaskUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAssignedTasksInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  managedTeams?: Prisma.TeamUncheckedUpdateManyWithoutManagerNestedInput
+  teamMembership?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitatons?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  receivedInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  lastEditedTasks?: Prisma.TaskUncheckedUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUncheckedUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutCreatedTasksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedTasksInput, Prisma.UserUncheckedUpdateWithoutCreatedTasksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedTasksInput, Prisma.UserUncheckedCreateWithoutCreatedTasksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedTasksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedTasksInput, Prisma.UserUncheckedUpdateWithoutCreatedTasksInput>
+}
+
+export type UserUpdateWithoutCreatedTasksInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  managedTeams?: Prisma.TeamUpdateManyWithoutManagerNestedInput
+  teamMembership?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  sentInvitatons?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
+  receivedInvitations?: Prisma.TeamInvitationUpdateManyWithoutInviteeNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  assignedTasks?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedTasksInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  managedTeams?: Prisma.TeamUncheckedUpdateManyWithoutManagerNestedInput
+  teamMembership?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitatons?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  receivedInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  assignedTasks?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUncheckedUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUncheckedUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutLastEditedTasksInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLastEditedTasksInput, Prisma.UserUncheckedUpdateWithoutLastEditedTasksInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLastEditedTasksInput, Prisma.UserUncheckedCreateWithoutLastEditedTasksInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLastEditedTasksInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLastEditedTasksInput, Prisma.UserUncheckedUpdateWithoutLastEditedTasksInput>
+}
+
+export type UserUpdateWithoutLastEditedTasksInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  managedTeams?: Prisma.TeamUpdateManyWithoutManagerNestedInput
+  teamMembership?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  sentInvitatons?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
+  receivedInvitations?: Prisma.TeamInvitationUpdateManyWithoutInviteeNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  taskEdits?: Prisma.TaskEditUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLastEditedTasksInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  managedTeams?: Prisma.TeamUncheckedUpdateManyWithoutManagerNestedInput
+  teamMembership?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitatons?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  receivedInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  taskEdits?: Prisma.TaskEditUncheckedUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutTaskActivitiesInput = {
+  email: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  managedTeams?: Prisma.TeamCreateNestedManyWithoutManagerInput
+  teamMembership?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  sentInvitatons?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
+  receivedInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutInviteeInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentCreateNestedManyWithoutAuthorInput
+}
+
+export type UserUncheckedCreateWithoutTaskActivitiesInput = {
+  id?: number
+  email: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  roleId: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  managedTeams?: Prisma.TeamUncheckedCreateNestedManyWithoutManagerInput
+  teamMembership?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  sentInvitatons?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
+  receivedInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditUncheckedCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutAuthorInput
+}
+
+export type UserCreateOrConnectWithoutTaskActivitiesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskActivitiesInput, Prisma.UserUncheckedCreateWithoutTaskActivitiesInput>
+}
+
+export type UserUpsertWithoutTaskActivitiesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTaskActivitiesInput, Prisma.UserUncheckedUpdateWithoutTaskActivitiesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskActivitiesInput, Prisma.UserUncheckedCreateWithoutTaskActivitiesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTaskActivitiesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTaskActivitiesInput, Prisma.UserUncheckedUpdateWithoutTaskActivitiesInput>
+}
+
+export type UserUpdateWithoutTaskActivitiesInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  managedTeams?: Prisma.TeamUpdateManyWithoutManagerNestedInput
+  teamMembership?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  sentInvitatons?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
+  receivedInvitations?: Prisma.TeamInvitationUpdateManyWithoutInviteeNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUpdateManyWithoutAuthorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTaskActivitiesInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  managedTeams?: Prisma.TeamUncheckedUpdateManyWithoutManagerNestedInput
+  teamMembership?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitatons?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  receivedInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUncheckedUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUncheckedUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUncheckedUpdateManyWithoutAuthorNestedInput
+}
+
+export type UserCreateWithoutTaskCommentsInput = {
+  email: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  managedTeams?: Prisma.TeamCreateNestedManyWithoutManagerInput
+  teamMembership?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  sentInvitatons?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
+  receivedInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutInviteeInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditCreateNestedManyWithoutEditorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutTaskCommentsInput = {
+  id?: number
+  email: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  roleId: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  managedTeams?: Prisma.TeamUncheckedCreateNestedManyWithoutManagerInput
+  teamMembership?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  sentInvitatons?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
+  receivedInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditUncheckedCreateNestedManyWithoutEditorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutTaskCommentsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskCommentsInput, Prisma.UserUncheckedCreateWithoutTaskCommentsInput>
+}
+
+export type UserUpsertWithoutTaskCommentsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTaskCommentsInput, Prisma.UserUncheckedUpdateWithoutTaskCommentsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskCommentsInput, Prisma.UserUncheckedCreateWithoutTaskCommentsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTaskCommentsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTaskCommentsInput, Prisma.UserUncheckedUpdateWithoutTaskCommentsInput>
+}
+
+export type UserUpdateWithoutTaskCommentsInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  managedTeams?: Prisma.TeamUpdateManyWithoutManagerNestedInput
+  teamMembership?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  sentInvitatons?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
+  receivedInvitations?: Prisma.TeamInvitationUpdateManyWithoutInviteeNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUpdateManyWithoutEditorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTaskCommentsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  managedTeams?: Prisma.TeamUncheckedUpdateManyWithoutManagerNestedInput
+  teamMembership?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitatons?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  receivedInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUncheckedUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUncheckedUpdateManyWithoutEditorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutTaskEditsInput = {
+  email: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role: Prisma.RoleCreateNestedOneWithoutUsersInput
+  managedTeams?: Prisma.TeamCreateNestedManyWithoutManagerInput
+  teamMembership?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
+  sentInvitatons?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
+  receivedInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutInviteeInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskCreateNestedManyWithoutLastEditedByInput
+  taskComments?: Prisma.TaskCommentCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutTaskEditsInput = {
+  id?: number
+  email: string
+  passwordHash: string
+  fullName: string
+  isActive?: boolean
+  roleId: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  managedTeams?: Prisma.TeamUncheckedCreateNestedManyWithoutManagerInput
+  teamMembership?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
+  sentInvitatons?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
+  receivedInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviteeInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutLastEditedByInput
+  taskComments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutTaskEditsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskEditsInput, Prisma.UserUncheckedCreateWithoutTaskEditsInput>
+}
+
+export type UserUpsertWithoutTaskEditsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTaskEditsInput, Prisma.UserUncheckedUpdateWithoutTaskEditsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTaskEditsInput, Prisma.UserUncheckedCreateWithoutTaskEditsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTaskEditsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTaskEditsInput, Prisma.UserUncheckedUpdateWithoutTaskEditsInput>
+}
+
+export type UserUpdateWithoutTaskEditsInput = {
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.RoleUpdateOneRequiredWithoutUsersNestedInput
+  managedTeams?: Prisma.TeamUpdateManyWithoutManagerNestedInput
+  teamMembership?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
+  sentInvitatons?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
+  receivedInvitations?: Prisma.TeamInvitationUpdateManyWithoutInviteeNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUpdateManyWithoutLastEditedByNestedInput
+  taskComments?: Prisma.TaskCommentUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTaskEditsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  roleId?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  managedTeams?: Prisma.TeamUncheckedUpdateManyWithoutManagerNestedInput
+  teamMembership?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
+  sentInvitatons?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
+  receivedInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviteeNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUncheckedUpdateManyWithoutLastEditedByNestedInput
+  taskComments?: Prisma.TaskCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutActorNestedInput
+}
+
 export type UserCreateWithoutManagedTeamsInput = {
   email: string
   passwordHash: string
@@ -741,6 +1500,12 @@ export type UserCreateWithoutManagedTeamsInput = {
   sentInvitatons?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   receivedInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutInviteeInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutManagedTeamsInput = {
@@ -756,6 +1521,12 @@ export type UserUncheckedCreateWithoutManagedTeamsInput = {
   sentInvitatons?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   receivedInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviteeInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditUncheckedCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutManagedTeamsInput = {
@@ -786,6 +1557,12 @@ export type UserUpdateWithoutManagedTeamsInput = {
   sentInvitatons?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   receivedInvitations?: Prisma.TeamInvitationUpdateManyWithoutInviteeNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutManagedTeamsInput = {
@@ -801,6 +1578,12 @@ export type UserUncheckedUpdateWithoutManagedTeamsInput = {
   sentInvitatons?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   receivedInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUncheckedUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUncheckedUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutSentInvitatonsInput = {
@@ -815,6 +1598,12 @@ export type UserCreateWithoutSentInvitatonsInput = {
   teamMembership?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
   receivedInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutInviteeInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutSentInvitatonsInput = {
@@ -830,6 +1619,12 @@ export type UserUncheckedCreateWithoutSentInvitatonsInput = {
   teamMembership?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
   receivedInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviteeInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditUncheckedCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutSentInvitatonsInput = {
@@ -849,6 +1644,12 @@ export type UserCreateWithoutReceivedInvitationsInput = {
   teamMembership?: Prisma.TeamMemberCreateNestedManyWithoutUserInput
   sentInvitatons?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutReceivedInvitationsInput = {
@@ -864,6 +1665,12 @@ export type UserUncheckedCreateWithoutReceivedInvitationsInput = {
   teamMembership?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutUserInput
   sentInvitatons?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditUncheckedCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutReceivedInvitationsInput = {
@@ -894,6 +1701,12 @@ export type UserUpdateWithoutSentInvitatonsInput = {
   teamMembership?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
   receivedInvitations?: Prisma.TeamInvitationUpdateManyWithoutInviteeNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSentInvitatonsInput = {
@@ -909,6 +1722,12 @@ export type UserUncheckedUpdateWithoutSentInvitatonsInput = {
   teamMembership?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
   receivedInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUncheckedUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUncheckedUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserUpsertWithoutReceivedInvitationsInput = {
@@ -934,6 +1753,12 @@ export type UserUpdateWithoutReceivedInvitationsInput = {
   teamMembership?: Prisma.TeamMemberUpdateManyWithoutUserNestedInput
   sentInvitatons?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReceivedInvitationsInput = {
@@ -949,6 +1774,12 @@ export type UserUncheckedUpdateWithoutReceivedInvitationsInput = {
   teamMembership?: Prisma.TeamMemberUncheckedUpdateManyWithoutUserNestedInput
   sentInvitatons?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUncheckedUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUncheckedUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateWithoutTeamMembershipInput = {
@@ -963,6 +1794,12 @@ export type UserCreateWithoutTeamMembershipInput = {
   sentInvitatons?: Prisma.TeamInvitationCreateNestedManyWithoutInviterInput
   receivedInvitations?: Prisma.TeamInvitationCreateNestedManyWithoutInviteeInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutTeamMembershipInput = {
@@ -978,6 +1815,12 @@ export type UserUncheckedCreateWithoutTeamMembershipInput = {
   sentInvitatons?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviterInput
   receivedInvitations?: Prisma.TeamInvitationUncheckedCreateNestedManyWithoutInviteeInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  createdTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatorInput
+  assignedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutAssigneeInput
+  lastEditedTasks?: Prisma.TaskUncheckedCreateNestedManyWithoutLastEditedByInput
+  taskEdits?: Prisma.TaskEditUncheckedCreateNestedManyWithoutEditorInput
+  taskComments?: Prisma.TaskCommentUncheckedCreateNestedManyWithoutAuthorInput
+  taskActivities?: Prisma.TaskActivityUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutTeamMembershipInput = {
@@ -1008,6 +1851,12 @@ export type UserUpdateWithoutTeamMembershipInput = {
   sentInvitatons?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   receivedInvitations?: Prisma.TeamInvitationUpdateManyWithoutInviteeNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTeamMembershipInput = {
@@ -1023,6 +1872,12 @@ export type UserUncheckedUpdateWithoutTeamMembershipInput = {
   sentInvitatons?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   receivedInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUncheckedUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUncheckedUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateManyRoleInput = {
@@ -1047,6 +1902,12 @@ export type UserUpdateWithoutRoleInput = {
   sentInvitatons?: Prisma.TeamInvitationUpdateManyWithoutInviterNestedInput
   receivedInvitations?: Prisma.TeamInvitationUpdateManyWithoutInviteeNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRoleInput = {
@@ -1062,6 +1923,12 @@ export type UserUncheckedUpdateWithoutRoleInput = {
   sentInvitatons?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviterNestedInput
   receivedInvitations?: Prisma.TeamInvitationUncheckedUpdateManyWithoutInviteeNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  createdTasks?: Prisma.TaskUncheckedUpdateManyWithoutCreatorNestedInput
+  assignedTasks?: Prisma.TaskUncheckedUpdateManyWithoutAssigneeNestedInput
+  lastEditedTasks?: Prisma.TaskUncheckedUpdateManyWithoutLastEditedByNestedInput
+  taskEdits?: Prisma.TaskEditUncheckedUpdateManyWithoutEditorNestedInput
+  taskComments?: Prisma.TaskCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  taskActivities?: Prisma.TaskActivityUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutRoleInput = {
@@ -1085,6 +1952,12 @@ export type UserCountOutputType = {
   sentInvitatons: number
   receivedInvitations: number
   notifications: number
+  createdTasks: number
+  assignedTasks: number
+  lastEditedTasks: number
+  taskEdits: number
+  taskComments: number
+  taskActivities: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1093,6 +1966,12 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   sentInvitatons?: boolean | UserCountOutputTypeCountSentInvitatonsArgs
   receivedInvitations?: boolean | UserCountOutputTypeCountReceivedInvitationsArgs
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
+  createdTasks?: boolean | UserCountOutputTypeCountCreatedTasksArgs
+  assignedTasks?: boolean | UserCountOutputTypeCountAssignedTasksArgs
+  lastEditedTasks?: boolean | UserCountOutputTypeCountLastEditedTasksArgs
+  taskEdits?: boolean | UserCountOutputTypeCountTaskEditsArgs
+  taskComments?: boolean | UserCountOutputTypeCountTaskCommentsArgs
+  taskActivities?: boolean | UserCountOutputTypeCountTaskActivitiesArgs
 }
 
 /**
@@ -1140,6 +2019,48 @@ export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.NotificationWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAssignedTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLastEditedTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTaskEditsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskEditWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTaskCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskCommentWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTaskActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskActivityWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1156,6 +2077,12 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   sentInvitatons?: boolean | Prisma.User$sentInvitatonsArgs<ExtArgs>
   receivedInvitations?: boolean | Prisma.User$receivedInvitationsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
+  createdTasks?: boolean | Prisma.User$createdTasksArgs<ExtArgs>
+  assignedTasks?: boolean | Prisma.User$assignedTasksArgs<ExtArgs>
+  lastEditedTasks?: boolean | Prisma.User$lastEditedTasksArgs<ExtArgs>
+  taskEdits?: boolean | Prisma.User$taskEditsArgs<ExtArgs>
+  taskComments?: boolean | Prisma.User$taskCommentsArgs<ExtArgs>
+  taskActivities?: boolean | Prisma.User$taskActivitiesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1202,6 +2129,12 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   sentInvitatons?: boolean | Prisma.User$sentInvitatonsArgs<ExtArgs>
   receivedInvitations?: boolean | Prisma.User$receivedInvitationsArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
+  createdTasks?: boolean | Prisma.User$createdTasksArgs<ExtArgs>
+  assignedTasks?: boolean | Prisma.User$assignedTasksArgs<ExtArgs>
+  lastEditedTasks?: boolean | Prisma.User$lastEditedTasksArgs<ExtArgs>
+  taskEdits?: boolean | Prisma.User$taskEditsArgs<ExtArgs>
+  taskComments?: boolean | Prisma.User$taskCommentsArgs<ExtArgs>
+  taskActivities?: boolean | Prisma.User$taskActivitiesArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1220,6 +2153,12 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     sentInvitatons: Prisma.$TeamInvitationPayload<ExtArgs>[]
     receivedInvitations: Prisma.$TeamInvitationPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    createdTasks: Prisma.$TaskPayload<ExtArgs>[]
+    assignedTasks: Prisma.$TaskPayload<ExtArgs>[]
+    lastEditedTasks: Prisma.$TaskPayload<ExtArgs>[]
+    taskEdits: Prisma.$TaskEditPayload<ExtArgs>[]
+    taskComments: Prisma.$TaskCommentPayload<ExtArgs>[]
+    taskActivities: Prisma.$TaskActivityPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1630,6 +2569,12 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   sentInvitatons<T extends Prisma.User$sentInvitatonsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sentInvitatonsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   receivedInvitations<T extends Prisma.User$receivedInvitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receivedInvitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TeamInvitationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdTasks<T extends Prisma.User$createdTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assignedTasks<T extends Prisma.User$assignedTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$assignedTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  lastEditedTasks<T extends Prisma.User$lastEditedTasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$lastEditedTasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  taskEdits<T extends Prisma.User$taskEditsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$taskEditsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskEditPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  taskComments<T extends Prisma.User$taskCommentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$taskCommentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  taskActivities<T extends Prisma.User$taskActivitiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$taskActivitiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskActivityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2185,6 +3130,150 @@ export type User$notificationsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * User.createdTasks
+ */
+export type User$createdTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Task
+   */
+  select?: Prisma.TaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Task
+   */
+  omit?: Prisma.TaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskInclude<ExtArgs> | null
+  where?: Prisma.TaskWhereInput
+  orderBy?: Prisma.TaskOrderByWithRelationInput | Prisma.TaskOrderByWithRelationInput[]
+  cursor?: Prisma.TaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskScalarFieldEnum | Prisma.TaskScalarFieldEnum[]
+}
+
+/**
+ * User.assignedTasks
+ */
+export type User$assignedTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Task
+   */
+  select?: Prisma.TaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Task
+   */
+  omit?: Prisma.TaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskInclude<ExtArgs> | null
+  where?: Prisma.TaskWhereInput
+  orderBy?: Prisma.TaskOrderByWithRelationInput | Prisma.TaskOrderByWithRelationInput[]
+  cursor?: Prisma.TaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskScalarFieldEnum | Prisma.TaskScalarFieldEnum[]
+}
+
+/**
+ * User.lastEditedTasks
+ */
+export type User$lastEditedTasksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Task
+   */
+  select?: Prisma.TaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Task
+   */
+  omit?: Prisma.TaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskInclude<ExtArgs> | null
+  where?: Prisma.TaskWhereInput
+  orderBy?: Prisma.TaskOrderByWithRelationInput | Prisma.TaskOrderByWithRelationInput[]
+  cursor?: Prisma.TaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskScalarFieldEnum | Prisma.TaskScalarFieldEnum[]
+}
+
+/**
+ * User.taskEdits
+ */
+export type User$taskEditsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TaskEdit
+   */
+  select?: Prisma.TaskEditSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TaskEdit
+   */
+  omit?: Prisma.TaskEditOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskEditInclude<ExtArgs> | null
+  where?: Prisma.TaskEditWhereInput
+  orderBy?: Prisma.TaskEditOrderByWithRelationInput | Prisma.TaskEditOrderByWithRelationInput[]
+  cursor?: Prisma.TaskEditWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskEditScalarFieldEnum | Prisma.TaskEditScalarFieldEnum[]
+}
+
+/**
+ * User.taskComments
+ */
+export type User$taskCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TaskComment
+   */
+  select?: Prisma.TaskCommentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TaskComment
+   */
+  omit?: Prisma.TaskCommentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskCommentInclude<ExtArgs> | null
+  where?: Prisma.TaskCommentWhereInput
+  orderBy?: Prisma.TaskCommentOrderByWithRelationInput | Prisma.TaskCommentOrderByWithRelationInput[]
+  cursor?: Prisma.TaskCommentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskCommentScalarFieldEnum | Prisma.TaskCommentScalarFieldEnum[]
+}
+
+/**
+ * User.taskActivities
+ */
+export type User$taskActivitiesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TaskActivity
+   */
+  select?: Prisma.TaskActivitySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TaskActivity
+   */
+  omit?: Prisma.TaskActivityOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskActivityInclude<ExtArgs> | null
+  where?: Prisma.TaskActivityWhereInput
+  orderBy?: Prisma.TaskActivityOrderByWithRelationInput | Prisma.TaskActivityOrderByWithRelationInput[]
+  cursor?: Prisma.TaskActivityWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskActivityScalarFieldEnum | Prisma.TaskActivityScalarFieldEnum[]
 }
 
 /**

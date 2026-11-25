@@ -14,18 +14,19 @@ enum NotificationType {
 }
 
 model Team {
-  id Int @id @default(autoincrement())
-  name String  @db.VarChar(100)
+  id          Int     @id @default(autoincrement())
+  name        String  @db.VarChar(100)
   description String?
   managerId   Int
 
-  manager     User     @relation("TeamManager", fields: [managerId], references: [id], onDelete: Restrict)
+  manager     User             @relation("TeamManager", fields: [managerId], references: [id], onDelete: Restrict)
   members     TeamMember[]
   projects    Project[]
   invitations TeamInvitation[]
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  tasks     Task[]
 
   @@index([managerId])
 }

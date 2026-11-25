@@ -8,16 +8,21 @@ model User {
   roleId Int
   role   Role @relation(fields: [roleId], references: [id])
 
-  managedTeams Team[] @relation("TeamManager")
+  managedTeams   Team[]       @relation("TeamManager")
   teamMembership TeamMember[]
-  
-  sentInvitatons TeamInvitation[] @relation("InvitationSender")
-  receivedInvitations TeamInvitation[] @relation("InvitationRecipient")
-  notifications      Notification[]
 
-  
+  sentInvitatons      TeamInvitation[] @relation("InvitationSender")
+  receivedInvitations TeamInvitation[] @relation("InvitationRecipient")
+  notifications       Notification[]
+
+  createdTasks    Task[]     @relation("TaskCreator")
+  assignedTasks   Task[]     @relation("TaskAssignee")
+  lastEditedTasks Task[]     @relation("TaskLastEditor")
+  taskEdits       TaskEdit[] @relation("TaskEditAuthor")
+
+  taskComments   TaskComment[]  @relation("TaskCommentAuthor")
+  taskActivities TaskActivity[] @relation("TaskActivityActor")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
-
