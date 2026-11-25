@@ -4,8 +4,8 @@ export class CreateProjectDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
-  name: string;
+  name!: string;
 
   @IsIn(['active', 'completed', 'pending'])
-  status: string
+  status?: string
 }

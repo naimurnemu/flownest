@@ -360,9 +360,9 @@ export type TeamUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type TeamNullableScalarRelationFilter = {
-  is?: Prisma.TeamWhereInput | null
-  isNot?: Prisma.TeamWhereInput | null
+export type TeamScalarRelationFilter = {
+  is?: Prisma.TeamWhereInput
+  isNot?: Prisma.TeamWhereInput
 }
 
 export type TeamCountOrderByAggregateInput = {
@@ -402,11 +402,6 @@ export type TeamSumOrderByAggregateInput = {
   managerId?: Prisma.SortOrder
 }
 
-export type TeamScalarRelationFilter = {
-  is?: Prisma.TeamWhereInput
-  isNot?: Prisma.TeamWhereInput
-}
-
 export type TeamListRelationFilter = {
   every?: Prisma.TeamWhereInput
   some?: Prisma.TeamWhereInput
@@ -423,12 +418,10 @@ export type TeamCreateNestedOneWithoutProjectsInput = {
   connect?: Prisma.TeamWhereUniqueInput
 }
 
-export type TeamUpdateOneWithoutProjectsNestedInput = {
+export type TeamUpdateOneRequiredWithoutProjectsNestedInput = {
   create?: Prisma.XOR<Prisma.TeamCreateWithoutProjectsInput, Prisma.TeamUncheckedCreateWithoutProjectsInput>
   connectOrCreate?: Prisma.TeamCreateOrConnectWithoutProjectsInput
   upsert?: Prisma.TeamUpsertWithoutProjectsInput
-  disconnect?: Prisma.TeamWhereInput | boolean
-  delete?: Prisma.TeamWhereInput | boolean
   connect?: Prisma.TeamWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.TeamUpdateToOneWithWhereWithoutProjectsInput, Prisma.TeamUpdateWithoutProjectsInput>, Prisma.TeamUncheckedUpdateWithoutProjectsInput>
 }

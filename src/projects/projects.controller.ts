@@ -12,41 +12,60 @@ import { ProjectsService } from './projects.service.js';
 import { CreateProjectDto } from './dto/create-project.dto.js';
 import { UpdateProjectDto } from './dto/update-project.dto.js';
 import { RequirePermissions } from '../authorization/decorators/permissions.decorator.js';
+import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
+
+interface AuthenticatedUser {
+  id: number;
+}
 
 @Controller('projects')
 export class ProjectsController {
   constructor(private readonly projectsService: ProjectsService) {}
 
-  @RequirePermissions('project:create')
-  @Post()
-  create(@Body() body: CreateProjectDto) {
-    return this.projectsService.create(body);
+  @Post('teams/:teamId/projects')
+  @RequirePermissions('projects:create')
+  create(
+    @Param('teamId', ParseIntPipe) teamId: number,
+    @Body() dto: CreateProjectDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.projectsService.create(teamId, user.id, dto);
   }
 
+  @Get('teams/:teamId/projects')
   @RequirePermissions('projects:read')
-  @Get()
-  findAll() {
-    return this.projectsService.findAll();
+  findAllByTeam(
+    @Param('teamId', ParseIntPipe) teamId: number,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.projectsService.findAllByTeam(teamId, user.id);
   }
 
+  @Get('projects/:id')
   @RequirePermissions('projects:read')
-  @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number) {
-    return this.projectsService.findOne(id);
+  findOne(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.projectsService.findOne(id, user.id);
   }
 
+  @Patch('projects/:id')
   @RequirePermissions('projects:update')
-  @Patch(':id')
   update(
     @Param('id', ParseIntPipe) id: number,
-    @Body() body: UpdateProjectDto,
+    @Body() dto: UpdateProjectDto,
+    @CurrentUser() user: AuthenticatedUser,
   ) {
-    return this.projectsService.update(id, body);
+    return this.projectsService.update(id, dto, user.id);
   }
 
+  @Delete('projects/:id')
   @RequirePermissions('projects:delete')
-  @Delete(':id')
-  remove(@Param('id', ParseIntPipe) id: number) {
-    return this.projectsService.remove(id);
+  remove(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.projectsService.remove(id, user.id);
   }
 }
