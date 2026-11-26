@@ -20,7 +20,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = {
-  title: "Flow Nest — Calm, Organized Project & Team Collaboration",
+  title: "Flow Nest | Calm, Organized Project & Team Collaboration",
   description:
     "Bring your teams, projects, subtasks, and discussions together in one organized workspace.",
 };
@@ -150,10 +150,10 @@ export default function LandingPage() {
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative overflow-hidden border-b bg-gradient-to-b from-primary/[0.05] via-background to-background py-14 sm:py-20 lg:py-24">
+        <section className="relative overflow-hidden border-b bg-linear-to-b from-primary/6 via-background to-background py-14 sm:py-20 lg:py-24">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-1/2 -z-10 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"
+            className="pointer-events-none absolute top-0 left-1/2 -z-10 h-96 w-3xl -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"
           />
 
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
@@ -295,7 +295,7 @@ export default function LandingPage() {
                   <span className="text-[11px] text-muted-foreground">5m</span>
                 </div>
 
-                <div className="flex items-center justify-between rounded-2xl border border-primary/20 bg-primary/[0.06] px-3.5 py-2.5 text-xs">
+                <div className="flex items-center justify-between rounded-2xl border border-primary/20 bg-primary/6 px-3.5 py-2.5 text-xs">
                   <span className="flex items-center gap-2 font-medium text-primary">
                     <Bell className="size-3.5" />
                     New invitation: Join Core Platform Team
@@ -408,7 +408,7 @@ export default function LandingPage() {
           className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
         >
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="flex flex-col justify-between rounded-[2rem] border border-primary/25 bg-gradient-to-br from-primary/[0.08] via-card to-card p-8 shadow-md">
+            <div className="flex flex-col justify-between rounded-[2rem] border border-primary/25 bg-linear-to-br from-primary/8 via-card to-card p-8 shadow-md">
               <div className="space-y-3">
                 <Badge>New to Flow Nest</Badge>
                 <h3 className="font-heading text-2xl font-bold tracking-tight">

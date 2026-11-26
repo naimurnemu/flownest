@@ -148,7 +148,7 @@ function BannerProductPreview({ variant }: { variant: AuthShowcaseVariant }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between rounded-2xl border border-primary/25 bg-primary/[0.05] px-3.5 py-2.5 text-xs">
+        <div className="flex items-center justify-between rounded-2xl border border-primary/25 bg-primary/5 px-3.5 py-2.5 text-xs">
           <span className="flex items-center gap-2 font-medium">
             <Mail className="size-4 text-primary" />
             You&apos;ve been invited to join Growth &amp; Marketing
@@ -243,7 +243,7 @@ export function AuthWrapper({
     <div className="mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-8 sm:px-6 lg:px-8">
       <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-0">
         {/* 8-Column Product Showcase Banner */}
-        <section className="relative flex flex-col justify-between overflow-hidden rounded-[2.25rem] border border-primary/15 bg-gradient-to-br from-primary/[0.08] via-card to-secondary/65 p-7 sm:p-10 lg:col-span-8 lg:min-h-[640px] lg:p-12 lg:pr-20">
+        <section className="relative flex flex-col justify-between overflow-hidden rounded-[2.25rem] border border-primary/15 bg-linear-to-br from-primary/8 via-card to-secondary/65 p-7 sm:p-10 lg:col-span-8 lg:min-h-160 lg:p-12 lg:pr-20">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 -left-24 size-72 rounded-full bg-primary/15 blur-3xl"
