@@ -14,7 +14,12 @@ import { QUERY_KEYS } from "@/lib/constants/query-keys";
 import { APP_ROUTES } from "@/lib/constants/routes";
 import { disconnectNotificationsSocket } from "@/lib/socket/socket-client";
 import { authApi } from "../api/auth.api";
-import type { LoginCredentials, RegisterPayload } from "../types/auth.types";
+import type {
+  ForgotPasswordPayload,
+  LoginCredentials,
+  RegisterPayload,
+  ResetPasswordPayload,
+} from "../types/auth.types";
 
 export function useCurrentUser(enabled = true) {
   const hasToken = typeof window !== "undefined" && Boolean(getAccessToken());
@@ -67,6 +72,20 @@ export function useRegister() {
       setAccessToken(data.accessToken);
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.auth.all });
     },
+  });
+}
+
+export function useForgotPassword() {
+  return useMutation({
+    mutationFn: (payload: ForgotPasswordPayload) =>
+      authApi.forgotPassword(payload),
+  });
+}
+
+export function useResetPassword() {
+  return useMutation({
+    mutationFn: (payload: ResetPasswordPayload) =>
+      authApi.resetPassword(payload),
   });
 }
 

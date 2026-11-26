@@ -2,6 +2,8 @@ export const API_ENDPOINTS = {
   auth: {
     register: "/auth/register",
     login: "/auth/login",
+    forgotPassword: "/auth/forgot-password",
+    resetPassword: "/auth/reset-password",
     me: "/auth/me",
   },
   users: {

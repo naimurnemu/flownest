@@ -26,7 +26,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "FlowNest — Team & Project Workspace",
-  description: "Collaborative RBAC team, project, and task management platform.",
+  description:
+    "Collaborative workspace for teams to organize projects, assign tasks, and deliver work together.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

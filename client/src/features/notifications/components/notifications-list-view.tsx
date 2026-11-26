@@ -17,6 +17,13 @@ import {
   useNotifications,
 } from "../hooks/use-notifications";
 
+const NOTIFICATION_LABELS: Record<string, string> = {
+  TEAM_INVITATION: "Team Invite",
+  TEAM_INVITATION_ACCEPTED: "Invite Accepted",
+  TEAM_INVITATION_REJECTED: "Invite Declined",
+  TEAM_MEMBER_REMOVED: "Team Update",
+};
+
 export function NotificationsListView() {
   const [page, setPage] = useState(1);
   const limit = 20;
@@ -104,7 +111,7 @@ export function NotificationsListView() {
                     )}
                     <span className="text-sm font-semibold">{item.title}</span>
                     <Badge variant="outline" className="text-[11px]">
-                      {item.type}
+                      {NOTIFICATION_LABELS[item.type] ?? "Update"}
                     </Badge>
                   </div>
                   <p className="text-sm text-muted-foreground">{item.message}</p>

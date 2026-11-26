@@ -10,6 +10,14 @@ import { getApiErrorMessage, isNoResponseError } from "@/lib/api/api-error";
 import { formatDateTime } from "@/lib/utils/format-date";
 import { useTaskActivity } from "../hooks/use-activity";
 
+const ACTIVITY_LABELS: Record<string, string> = {
+  TASK_CREATED: "created this task",
+  TASK_UPDATED: "updated task details",
+  COMMENT_ADDED: "left a comment",
+  COMMENT_UPDATED: "edited a comment",
+  COMMENT_DELETED: "removed a comment",
+};
+
 export function TaskActivityTimeline({ taskId }: { taskId: number }) {
   const activityQuery = useTaskActivity(taskId);
 
@@ -40,12 +48,12 @@ export function TaskActivityTimeline({ taskId }: { taskId: number }) {
             key={activity.id}
             className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm first:pt-0 last:pb-0"
           >
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <UserAvatar fullName={activity.actor.fullName} size="sm" />
               <span className="font-medium">{activity.actor.fullName}</span>
-              <Badge variant="outline" className="text-[11px]">
-                {activity.type}
-              </Badge>
+              <span className="text-muted-foreground">
+                {ACTIVITY_LABELS[activity.type] ?? "updated this task"}
+              </span>
             </div>
             <span className="text-xs text-muted-foreground">
               {formatDateTime(activity.createdAt)}

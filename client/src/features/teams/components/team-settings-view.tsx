@@ -40,9 +40,9 @@ export function TeamSettingsView({ teamId }: { teamId: number }) {
     <div className="grid gap-6 lg:grid-cols-2">
       <Card>
         <CardHeader>
-          <CardTitle>Team Metadata</CardTitle>
+          <CardTitle>Team Information</CardTitle>
           <CardDescription>
-            Core team configuration from <code>/api/v1/teams/:id</code>.
+            General details and project count for this team.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3 text-sm">

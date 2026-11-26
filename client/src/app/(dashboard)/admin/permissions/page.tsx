@@ -14,10 +14,10 @@ export default function AdminPermissionsPage() {
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
           <h1 className="text-2xl font-bold tracking-tight">
-            System Permissions
+            Access Capabilities
           </h1>
           <p className="text-sm text-muted-foreground">
-            Review all registered permission codes and the roles that grant them.
+            Review available workspace capabilities and see which roles include them.
           </p>
         </div>
 

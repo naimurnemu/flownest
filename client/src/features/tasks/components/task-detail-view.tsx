@@ -27,8 +27,33 @@ import { getApiErrorMessage, isNoResponseError } from "@/lib/api/api-error";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import { APP_ROUTES } from "@/lib/constants/routes";
 import { formatDateTime } from "@/lib/utils/format-date";
+import type { TaskPriority, TaskStatus } from "@/types/common";
 import { useDeleteTask, useTaskDetail } from "../hooks/use-tasks";
 import { TaskFormDialog } from "./task-form-dialog";
+
+const STATUS_LABELS: Record<TaskStatus, string> = {
+  TODO: "To Do",
+  IN_PROGRESS: "In Progress",
+  REVIEW: "In Review",
+  DONE: "Done",
+  CANCELLED: "Cancelled",
+};
+
+const PRIORITY_LABELS: Record<TaskPriority, string> = {
+  LOW: "Low",
+  MEDIUM: "Medium",
+  HIGH: "High",
+  URGENT: "Urgent",
+};
+
+function formatEditValue(val: unknown): string {
+  if (val === null || val === undefined || val === "") return "None";
+  if (Array.isArray(val)) return val.length > 0 ? val.join(", ") : "None";
+  const str = String(val);
+  if (str in STATUS_LABELS) return STATUS_LABELS[str as TaskStatus];
+  if (str in PRIORITY_LABELS) return PRIORITY_LABELS[str as TaskPriority];
+  return str;
+}
 
 export function TaskDetailView({ taskId }: { taskId: number }) {
   const router = useRouter();
@@ -100,7 +125,9 @@ export function TaskDetailView({ taskId }: { taskId: number }) {
 
           <div className="flex flex-wrap items-center gap-2.5">
             <h2 className="text-xl font-bold">{task.title}</h2>
-            <Badge variant="outline">{task.status}</Badge>
+            <Badge variant="outline">
+              {STATUS_LABELS[task.status] ?? task.status}
+            </Badge>
             <Badge
               variant={
                 task.priority === "URGENT" || task.priority === "HIGH"
@@ -108,7 +135,7 @@ export function TaskDetailView({ taskId }: { taskId: number }) {
                   : "secondary"
               }
             >
-              {task.priority}
+              {PRIORITY_LABELS[task.priority] ?? task.priority}
             </Badge>
           </div>
 
@@ -197,8 +224,12 @@ export function TaskDetailView({ taskId }: { taskId: number }) {
                   {sub.title}
                 </Link>
                 <div className="flex items-center gap-2">
-                  <Badge variant="outline">{sub.status}</Badge>
-                  <Badge variant="secondary">{sub.priority}</Badge>
+                  <Badge variant="outline">
+                    {STATUS_LABELS[sub.status] ?? sub.status}
+                  </Badge>
+                  <Badge variant="secondary">
+                    {PRIORITY_LABELS[sub.priority] ?? sub.priority}
+                  </Badge>
                 </div>
               </div>
             ))}
@@ -244,14 +275,19 @@ export function TaskDetailView({ taskId }: { taskId: number }) {
                       </span>
                       <span>{formatDateTime(edit.createdAt)}</span>
                     </div>
-                    <div className="space-y-1 rounded-2xl bg-muted/40 p-3 font-mono">
+                    <div className="space-y-1.5 rounded-2xl bg-muted/40 p-3">
                       {Object.entries(edit.changes).map(([field, diff]) => (
-                        <div key={field}>
-                          <span className="font-semibold">{field}:</span>{" "}
+                        <div key={field} className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-medium capitalize text-foreground">
+                            {field}:
+                          </span>
                           <span className="text-muted-foreground">
-                            {JSON.stringify(diff.old)}
-                          </span>{" "}
-                          &rarr; <span>{JSON.stringify(diff.new)}</span>
+                            {formatEditValue(diff.old)}
+                          </span>
+                          <span className="text-muted-foreground">&rarr;</span>
+                          <span className="font-medium text-foreground">
+                            {formatEditValue(diff.new)}
+                          </span>
                         </div>
                       ))}
                     </div>

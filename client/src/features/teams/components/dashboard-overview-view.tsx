@@ -159,10 +159,10 @@ export function DashboardOverviewView() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-base">
                     <Shield className="size-4 text-primary" />
-                    <span>Roles Matrix</span>
+                    <span>Workspace Roles</span>
                   </CardTitle>
                   <CardDescription>
-                    Create custom roles and update permission sets.
+                    Create custom roles and tailor access for your organization.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -179,16 +179,16 @@ export function DashboardOverviewView() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2 text-base">
                     <KeyRound className="size-4 text-primary" />
-                    <span>Permissions Catalog</span>
+                    <span>Access Overview</span>
                   </CardTitle>
                   <CardDescription>
-                    Inspect all registered RBAC permission codes.
+                    See every workspace capability and which roles include it.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <Link href={APP_ROUTES.admin.permissions}>
                     <Button variant="outline" size="sm">
-                      <span>View Permissions</span>
+                      <span>View Access</span>
                       <ArrowRight className="size-3.5" />
                     </Button>
                   </Link>

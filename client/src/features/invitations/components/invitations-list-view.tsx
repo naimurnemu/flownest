@@ -33,6 +33,14 @@ const STATUS_VARIANT: Record<
   EXPIRED: "outline",
 };
 
+const STATUS_LABELS: Record<InvitationStatus, string> = {
+  PENDING: "Pending",
+  ACCEPTED: "Accepted",
+  REJECTED: "Declined",
+  REVOKED: "Revoked",
+  EXPIRED: "Expired",
+};
+
 export function InvitationsListView() {
   const invitationsQuery = useMyInvitations();
   const respondMutation = useRespondInvitation();
@@ -78,7 +86,9 @@ export function InvitationsListView() {
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <CardTitle className="text-base">{inv.team.name}</CardTitle>
-                <Badge variant={STATUS_VARIANT[inv.status]}>{inv.status}</Badge>
+                <Badge variant={STATUS_VARIANT[inv.status]}>
+                  {STATUS_LABELS[inv.status] ?? inv.status}
+                </Badge>
               </div>
               <CardDescription>
                 Invited by{" "}
@@ -106,7 +116,7 @@ export function InvitationsListView() {
                   onClick={() => handleRespond(inv.id, "REJECT")}
                 >
                   <X className="size-3.5" />
-                  <span>Reject</span>
+                  <span>Decline</span>
                 </Button>
               </div>
             )}

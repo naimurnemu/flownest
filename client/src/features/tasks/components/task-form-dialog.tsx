@@ -40,6 +40,21 @@ const STATUS_OPTIONS: TaskStatus[] = [
 
 const PRIORITY_OPTIONS: TaskPriority[] = ["LOW", "MEDIUM", "HIGH", "URGENT"];
 
+const STATUS_LABELS: Record<TaskStatus, string> = {
+  TODO: "To Do",
+  IN_PROGRESS: "In Progress",
+  REVIEW: "In Review",
+  DONE: "Done",
+  CANCELLED: "Cancelled",
+};
+
+const PRIORITY_LABELS: Record<TaskPriority, string> = {
+  LOW: "Low",
+  MEDIUM: "Medium",
+  HIGH: "High",
+  URGENT: "Urgent",
+};
+
 interface TaskFormDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -186,7 +201,7 @@ export function TaskFormDialog({
             <Label htmlFor="task-title">Title</Label>
             <Input
               id="task-title"
-              placeholder="Implement JWT token refresh"
+              placeholder="Finalize customer onboarding checklist"
               aria-invalid={Boolean(form.formState.errors.title)}
               {...form.register("title")}
             />
@@ -201,17 +216,17 @@ export function TaskFormDialog({
             <Label htmlFor="task-description">Description</Label>
             <Textarea
               id="task-description"
-              placeholder="Context and acceptance criteria..."
+              placeholder="Outline key deliverables and context for the assignee..."
               {...form.register("description")}
             />
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="task-feature">Feature / Module</Label>
+              <Label htmlFor="task-feature">Feature / Area</Label>
               <Input
                 id="task-feature"
-                placeholder="Authentication"
+                placeholder="Customer Onboarding"
                 {...form.register("feature")}
               />
             </div>
@@ -220,7 +235,7 @@ export function TaskFormDialog({
               <Label htmlFor="task-labels">Labels (comma-separated)</Label>
               <Input
                 id="task-labels"
-                placeholder="backend, security"
+                placeholder="design, onboarding"
                 {...form.register("labelsInput")}
               />
             </div>
@@ -241,7 +256,7 @@ export function TaskFormDialog({
                 <SelectContent>
                   {STATUS_OPTIONS.map((opt) => (
                     <SelectItem key={opt} value={opt}>
-                      {opt}
+                      {STATUS_LABELS[opt]}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -262,7 +277,7 @@ export function TaskFormDialog({
                 <SelectContent>
                   {PRIORITY_OPTIONS.map((opt) => (
                     <SelectItem key={opt} value={opt}>
-                      {opt}
+                      {PRIORITY_LABELS[opt]}
                     </SelectItem>
                   ))}
                 </SelectContent>

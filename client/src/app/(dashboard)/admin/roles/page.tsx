@@ -13,9 +13,9 @@ export default function AdminRolesPage() {
     <div className="space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
-          <h1 className="text-2xl font-bold tracking-tight">Roles Management</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Workspace Roles</h1>
           <p className="text-sm text-muted-foreground">
-            Configure RBAC roles, descriptions, and assigned permission sets.
+            Create and customize roles to control what different members can manage.
           </p>
         </div>
 

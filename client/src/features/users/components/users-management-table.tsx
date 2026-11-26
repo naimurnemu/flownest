@@ -208,9 +208,9 @@ export function UsersManagementTable() {
       >
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>User Profile Details</DialogTitle>
+            <DialogTitle>Member Details</DialogTitle>
             <DialogDescription>
-              Full account record fetched from <code>/api/v1/users/:id</code>.
+              Account information, role, and membership status.
             </DialogDescription>
           </DialogHeader>
           {inspectedUserQuery.data ? (

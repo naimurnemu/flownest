@@ -10,7 +10,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
-import { usePermissions } from "@/hooks/use-permissions";
 import { useAppDispatch, useAppSelector } from "@/store";
 import {
   setCompactMode,
@@ -23,7 +22,6 @@ export function AccountSettingsCard() {
   const preferences = useAppSelector((state) => state.preferences);
   const meQuery = useCurrentUser();
   const user = meQuery.data;
-  const { permissions } = usePermissions(user);
 
   if (!user) {
     return (
@@ -37,9 +35,9 @@ export function AccountSettingsCard() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Profile Summary</CardTitle>
+          <CardTitle>Your Profile</CardTitle>
           <CardDescription>
-            Authenticated user details from <code>/api/v1/auth/me</code>.
+            Your personal details and workspace role.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -49,21 +47,8 @@ export function AccountSettingsCard() {
               <p className="text-base font-semibold">{user.fullName}</p>
               <p className="text-sm text-muted-foreground">{user.email}</p>
               <Badge variant="secondary" className="mt-1.5 capitalize">
-                Role: {user.role}
+                {user.role}
               </Badge>
-            </div>
-          </div>
-
-          <div className="space-y-2 border-t pt-4">
-            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              Granted Permissions ({permissions.length})
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {permissions.map((code) => (
-                <Badge key={code} variant="outline" className="font-mono text-xs">
-                  {code}
-                </Badge>
-              ))}
             </div>
           </div>
         </CardContent>
@@ -73,15 +58,15 @@ export function AccountSettingsCard() {
         <CardHeader>
           <CardTitle>Workspace Preferences</CardTitle>
           <CardDescription>
-            Client-side preferences managed by Redux Toolkit.
+            Choose how alerts and task lists behave in your workspace.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-medium">Real-time Socket Notifications</p>
+              <p className="text-sm font-medium">Instant Notifications</p>
               <p className="text-xs text-muted-foreground">
-                Receive instant notifications over WebSocket when invitations arrive.
+                Show live updates as soon as teammates invite you or make changes.
               </p>
             </div>
             <Switch
@@ -94,9 +79,9 @@ export function AccountSettingsCard() {
 
           <div className="flex items-center justify-between border-t pt-4">
             <div>
-              <p className="text-sm font-medium">Compact Layout Density</p>
+              <p className="text-sm font-medium">Compact List View</p>
               <p className="text-xs text-muted-foreground">
-                Use compact spacing in task lists and tables.
+                Fit more tasks and items on screen with tighter spacing.
               </p>
             </div>
             <Switch

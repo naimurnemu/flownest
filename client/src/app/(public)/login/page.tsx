@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LoginForm } from "@/features/auth";
+import { Bell, CheckCircle2, MessageSquare } from "lucide-react";
+import { AuthWrapper, LoginForm } from "@/features/auth";
 
 export const metadata: Metadata = {
   title: "Sign In | FlowNest",
@@ -9,27 +10,46 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <section className="rounded-3xl border bg-card p-6 text-card-foreground shadow-sm space-y-6">
-      <header className="space-y-1.5">
-        <h1 className="text-xl font-semibold tracking-tight">
-          Sign in to FlowNest
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          Enter your credentials to access your teams, projects, and tasks.
-        </p>
-      </header>
-
+    <AuthWrapper
+      badge="Welcome back"
+      bannerTitle="Pick up right where your team left off."
+      bannerDescription="Review today's priorities, check updates from your teammates, and keep every active project moving smoothly toward launch."
+      showcaseVariant="workspace"
+      highlights={[
+        {
+          icon: <CheckCircle2 className="size-4" />,
+          title: "Clear Priorities",
+          description:
+            "See what's assigned to you and which subtasks need attention today.",
+        },
+        {
+          icon: <MessageSquare className="size-4" />,
+          title: "Focused Discussions",
+          description:
+            "Keep feedback and decisions attached directly to each task.",
+        },
+        {
+          icon: <Bell className="size-4" />,
+          title: "Instant Updates",
+          description:
+            "Stay in the loop when teammates invite you or share progress.",
+        },
+      ]}
+      cardTitle="Sign in"
+      cardDescription="Enter your email and password to open your workspace."
+      footer={
+        <>
+          New to FlowNest?{" "}
+          <Link
+            href="/register"
+            className="font-medium text-primary hover:underline"
+          >
+            Create an account
+          </Link>
+        </>
+      }
+    >
       <LoginForm />
-
-      <footer className="border-t pt-4 text-center text-sm text-muted-foreground">
-        Don&apos;t have an account?{" "}
-        <Link
-          href="/register"
-          className="font-medium text-primary hover:underline"
-        >
-          Create an account
-        </Link>
-      </footer>
-    </section>
+    </AuthWrapper>
   );
 }

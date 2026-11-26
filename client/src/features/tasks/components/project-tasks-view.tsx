@@ -67,6 +67,21 @@ const FILTER_PRIORITIES: Array<TaskPriority | "ALL"> = [
   "URGENT",
 ];
 
+const STATUS_LABELS: Record<TaskStatus, string> = {
+  TODO: "To Do",
+  IN_PROGRESS: "In Progress",
+  REVIEW: "In Review",
+  DONE: "Done",
+  CANCELLED: "Cancelled",
+};
+
+const PRIORITY_LABELS: Record<TaskPriority, string> = {
+  LOW: "Low",
+  MEDIUM: "Medium",
+  HIGH: "High",
+  URGENT: "Urgent",
+};
+
 export function ProjectTasksView({ projectId }: { projectId: number }) {
   const dispatch = useAppDispatch();
   const { data: user } = useCurrentUser();
@@ -172,7 +187,7 @@ export function ProjectTasksView({ projectId }: { projectId: number }) {
             <SelectContent>
               {FILTER_STATUSES.map((st) => (
                 <SelectItem key={st} value={st}>
-                  {st === "ALL" ? "All Statuses" : st}
+                  {st === "ALL" ? "All Statuses" : STATUS_LABELS[st]}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -191,7 +206,7 @@ export function ProjectTasksView({ projectId }: { projectId: number }) {
             <SelectContent>
               {FILTER_PRIORITIES.map((pr) => (
                 <SelectItem key={pr} value={pr}>
-                  {pr === "ALL" ? "All Priorities" : pr}
+                  {pr === "ALL" ? "All Priorities" : PRIORITY_LABELS[pr]}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -233,7 +248,9 @@ export function ProjectTasksView({ projectId }: { projectId: number }) {
                       >
                         {task.title}
                       </Link>
-                      <Badge variant="outline">{task.status}</Badge>
+                      <Badge variant="outline">
+                        {STATUS_LABELS[task.status] ?? task.status}
+                      </Badge>
                       <Badge
                         variant={
                           task.priority === "URGENT" || task.priority === "HIGH"
@@ -241,7 +258,7 @@ export function ProjectTasksView({ projectId }: { projectId: number }) {
                             : "secondary"
                         }
                       >
-                        {task.priority}
+                        {PRIORITY_LABELS[task.priority] ?? task.priority}
                       </Badge>
                       {task.feature && (
                         <Badge variant="outline">{task.feature}</Badge>
@@ -340,7 +357,7 @@ export function ProjectTasksView({ projectId }: { projectId: number }) {
                               {sub.assignee?.fullName ?? "Unassigned"}
                             </span>
                             <Badge variant="outline" className="text-[11px]">
-                              {sub.status}
+                              {STATUS_LABELS[sub.status] ?? sub.status}
                             </Badge>
                           </div>
                         </div>
