@@ -178,7 +178,7 @@ function BannerProductPreview({ variant }: { variant: AuthShowcaseVariant }) {
           <div className="rounded-2xl border bg-card p-3.5 space-y-1">
             <p className="text-xs font-semibold">1. Enter your email</p>
             <p className="text-[11px] text-muted-foreground">
-              Use the work email address linked to your FlowNest workspace.
+              Use the work email address linked to your Flow Nest workspace.
             </p>
           </div>
           <div className="rounded-2xl border bg-card p-3.5 space-y-1">
@@ -301,7 +301,7 @@ export function AuthWrapper({
                 <span className="flex size-6 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                   <Layers className="size-3.5" />
                 </span>
-                <span>FlowNest</span>
+                <span>Flow Nest</span>
               </Link>
               <h2 className="font-heading text-2xl font-bold tracking-tight">
                 {cardTitle}

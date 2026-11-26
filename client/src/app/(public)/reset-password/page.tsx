@@ -6,8 +6,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { AuthWrapper, ResetPasswordForm } from "@/features/auth";
 
 export const metadata: Metadata = {
-  title: "Set New Password | FlowNest",
-  description: "Choose a new password for your FlowNest account.",
+  title: "Set New Password | Flow Nest",
+  description: "Choose a new password for your Flow Nest account.",
 };
 
 export default function ResetPasswordPage() {

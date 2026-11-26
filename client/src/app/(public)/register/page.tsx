@@ -4,8 +4,8 @@ import { FolderKanban, Mail, Users } from "lucide-react";
 import { AuthWrapper, RegisterForm } from "@/features/auth";
 
 export const metadata: Metadata = {
-  title: "Create Account | FlowNest",
-  description: "Create your FlowNest account to collaborate with your team.",
+  title: "Create Account | Flow Nest",
+  description: "Create your Flow Nest account to collaborate with your team.",
 };
 
 export default function RegisterPage() {
@@ -44,7 +44,7 @@ export default function RegisterPage() {
             href="/login"
             className="font-medium text-primary hover:underline"
           >
-            Sign in instead
+            Sign in
           </Link>
         </>
       }

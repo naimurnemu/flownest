@@ -20,7 +20,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = {
-  title: "FlowNest — Calm, Organized Project & Team Collaboration",
+  title: "Flow Nest — Calm, Organized Project & Team Collaboration",
   description:
     "Bring your teams, projects, subtasks, and discussions together in one organized workspace.",
 };
@@ -106,7 +106,7 @@ export default function LandingPage() {
             <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground">
               <Layers className="size-4" />
             </span>
-            <span>FlowNest</span>
+            <span>Flow Nest</span>
           </Link>
 
           <nav className="hidden items-center gap-7 text-sm font-medium text-muted-foreground md:flex">
@@ -168,7 +168,7 @@ export default function LandingPage() {
               </h1>
 
               <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                FlowNest brings your team spaces, project milestones, subtasks,
+                Flow Nest brings your team spaces, project milestones, subtasks,
                 and day-to-day discussions into one clear place—so everyone
                 knows what matters today, who owns it, and what ships next.
               </p>
@@ -314,7 +314,7 @@ export default function LandingPage() {
         >
           <div className="max-w-2xl space-y-2">
             <p className="text-xs font-semibold uppercase tracking-wider text-primary">
-              Why teams choose FlowNest
+              Why teams choose Flow Nest
             </p>
             <h2 className="font-heading text-3xl font-bold tracking-tight">
               Everything you need to plan, collaborate, and deliver.
@@ -410,7 +410,7 @@ export default function LandingPage() {
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="flex flex-col justify-between rounded-[2rem] border border-primary/25 bg-gradient-to-br from-primary/[0.08] via-card to-card p-8 shadow-md">
               <div className="space-y-3">
-                <Badge>New to FlowNest</Badge>
+                <Badge>New to Flow Nest</Badge>
                 <h3 className="font-heading text-2xl font-bold tracking-tight">
                   Set up your account in seconds
                 </h3>
@@ -439,7 +439,7 @@ export default function LandingPage() {
                   Jump back into your workspace
                 </h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  Already part of a team on FlowNest? Sign in to see your
+                  Already part of a team on Flow Nest? Sign in to see your
                   dashboard, latest notifications, and active tasks.
                 </p>
               </div>
@@ -467,7 +467,7 @@ export default function LandingPage() {
       <footer className="border-t py-8 text-xs text-muted-foreground">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <span className="font-medium text-foreground">
-            FlowNest &mdash; Team &amp; Project Collaboration
+            Flow Nest &mdash; Team &amp; Project Collaboration
           </span>
           <div className="flex items-center gap-5">
             <Link href="/login" className="hover:text-foreground">

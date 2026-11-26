@@ -5,7 +5,7 @@ import { PageContainer } from "@/components/layouts/page-container";
 import { TeamsListView } from "@/features/teams";
 
 export const metadata: Metadata = {
-  title: "Teams | FlowNest",
+  title: "Teams | Flow Nest",
   description: "View and manage the teams you lead or belong to.",
 };
 

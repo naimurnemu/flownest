@@ -7,7 +7,7 @@ import { LoadingState } from "@/components/shared/loading-state";
 import { ProjectTasksView } from "@/features/tasks";
 
 export const metadata: Metadata = {
-  title: "Project Tasks | FlowNest",
+  title: "Project Tasks | Flow Nest",
   description: "View, filter, create, and organize tasks and subtasks.",
 };
 

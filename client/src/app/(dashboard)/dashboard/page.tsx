@@ -3,7 +3,7 @@ import { PageContainer } from "@/components/layouts/page-container";
 import { DashboardOverviewView } from "@/features/teams";
 
 export const metadata: Metadata = {
-  title: "Dashboard | FlowNest",
+  title: "Dashboard | Flow Nest",
   description: "Overview of your teams, projects, invitations, and notifications.",
 };
 

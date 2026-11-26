@@ -49,7 +49,7 @@ export function LoginForm() {
         <Input
           id="login-email"
           type="email"
-          placeholder="you@flownest.com"
+          placeholder="you@Flow Nest.com"
           aria-invalid={Boolean(errors.email)}
           {...register("email")}
         />

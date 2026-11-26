@@ -65,7 +65,7 @@ export function RegisterForm() {
         <Input
           id="register-email"
           type="email"
-          placeholder="jane@flownest.com"
+          placeholder="jane@Flow Nest.com"
           aria-invalid={Boolean(errors.email)}
           {...register("email")}
         />

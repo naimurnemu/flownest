@@ -3,7 +3,7 @@ import { PageContainer } from "@/components/layouts/page-container";
 import { CreateTeamForm } from "@/features/teams";
 
 export const metadata: Metadata = {
-  title: "Create Team | FlowNest",
+  title: "Create Team | Flow Nest",
   description: "Create a new team and invite members.",
 };
 

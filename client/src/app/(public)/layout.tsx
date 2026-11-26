@@ -14,7 +14,7 @@ export default function PublicLayout({ children }: { children: ReactNode }) {
             <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground">
               <Layers className="size-4" />
             </span>
-            <span>FlowNest</span>
+            <span>Flow Nest</span>
           </Link>
 
           <nav className="flex items-center gap-3 text-sm font-medium">

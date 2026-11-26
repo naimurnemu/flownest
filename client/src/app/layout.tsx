@@ -25,7 +25,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FlowNest — Team & Project Workspace",
+  title: "Flow Nest | Team & Project Workspace",
   description:
     "Collaborative workspace for teams to organize projects, assign tasks, and deliver work together.",
 };

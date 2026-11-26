@@ -7,7 +7,7 @@ import { LoadingState } from "@/components/shared/loading-state";
 import { ProjectOverviewView } from "@/features/projects";
 
 export const metadata: Metadata = {
-  title: "Project Overview | FlowNest",
+  title: "Project Overview | Flow Nest",
   description: "Project summary, progress metrics, and recent task updates.",
 };
 

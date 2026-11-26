@@ -4,7 +4,7 @@ import { KeyRound, Shield, UserCog } from "lucide-react";
 import { PermissionsCatalogView } from "@/features/users";
 
 export const metadata: Metadata = {
-  title: "Admin Permissions | FlowNest",
+  title: "Admin Permissions | Flow Nest",
   description: "Inspect system permission codes and role mappings.",
 };
 

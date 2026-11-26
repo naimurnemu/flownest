@@ -7,7 +7,7 @@ import { LoadingState } from "@/components/shared/loading-state";
 import { TeamMembersView } from "@/features/teams";
 
 export const metadata: Metadata = {
-  title: "Team Members | FlowNest",
+  title: "Team Members | Flow Nest",
   description: "Manage team roster, look up users, and send invitations.",
 };
 

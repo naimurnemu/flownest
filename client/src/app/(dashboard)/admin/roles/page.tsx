@@ -4,7 +4,7 @@ import { KeyRound, Shield, UserCog } from "lucide-react";
 import { RolesManagementView } from "@/features/users";
 
 export const metadata: Metadata = {
-  title: "Admin Roles | FlowNest",
+  title: "Admin Roles | Flow Nest",
   description: "Create, update, and configure system roles and their permissions.",
 };
 

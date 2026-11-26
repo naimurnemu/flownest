@@ -4,8 +4,8 @@ import { Clock, MailCheck, ShieldCheck } from "lucide-react";
 import { AuthWrapper, ForgotPasswordForm } from "@/features/auth";
 
 export const metadata: Metadata = {
-  title: "Reset Password | FlowNest",
-  description: "Request a password reset link for your FlowNest account.",
+  title: "Reset Password | Flow Nest",
+  description: "Request a password reset link for your Flow Nest account.",
 };
 
 export default function ForgotPasswordPage() {
@@ -13,7 +13,7 @@ export default function ForgotPasswordPage() {
     <AuthWrapper
       badge="Account recovery"
       bannerTitle="Trouble signing in? Let's get you back to work."
-      bannerDescription="Enter the email address connected to your FlowNest workspace and we'll send you a secure link to set a new password."
+      bannerDescription="Enter the email address connected to your Flow Nest workspace and we'll send you a secure link to set a new password."
       showcaseVariant="recovery"
       highlights={[
         {

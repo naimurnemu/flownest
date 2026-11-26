@@ -3,7 +3,7 @@ import { PageContainer } from "@/components/layouts/page-container";
 import { InvitationsListView } from "@/features/invitations";
 
 export const metadata: Metadata = {
-  title: "Invitations | FlowNest",
+  title: "Invitations | Flow Nest",
   description: "Review and respond to pending team invitations.",
 };
 

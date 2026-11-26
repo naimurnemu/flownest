@@ -4,8 +4,8 @@ import { Bell, CheckCircle2, MessageSquare } from "lucide-react";
 import { AuthWrapper, LoginForm } from "@/features/auth";
 
 export const metadata: Metadata = {
-  title: "Sign In | FlowNest",
-  description: "Sign in to your FlowNest workspace.",
+  title: "Sign In | Flow Nest",
+  description: "Sign in to your Flow Nest workspace.",
 };
 
 export default function LoginPage() {
@@ -39,7 +39,7 @@ export default function LoginPage() {
       cardDescription="Enter your email and password to open your workspace."
       footer={
         <>
-          New to FlowNest?{" "}
+          New to Flow Nest?{" "}
           <Link
             href="/register"
             className="font-medium text-primary hover:underline"

@@ -12,7 +12,7 @@ export interface ErrorStateProps {
 
 export function NoResponseState({
   title = "No response from server",
-  message = "Unable to reach the FlowNest API. Verify your connection and ensure the backend server is running.",
+  message = "Unable to reach the Flow Nest API. Verify your connection and ensure the backend server is running.",
   onRetry,
 }: Omit<ErrorStateProps, "isNoResponse">) {
   return (

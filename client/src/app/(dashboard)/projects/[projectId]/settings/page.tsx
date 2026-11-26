@@ -7,7 +7,7 @@ import { LoadingState } from "@/components/shared/loading-state";
 import { ProjectSettingsView } from "@/features/projects";
 
 export const metadata: Metadata = {
-  title: "Project Settings | FlowNest",
+  title: "Project Settings | Flow Nest",
   description: "Update project name, lifecycle status, or remove the project.",
 };
 

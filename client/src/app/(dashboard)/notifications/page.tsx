@@ -3,7 +3,7 @@ import { PageContainer } from "@/components/layouts/page-container";
 import { NotificationsListView } from "@/features/notifications/components/notifications-list-view";
 
 export const metadata: Metadata = {
-  title: "Notifications | FlowNest",
+  title: "Notifications | Flow Nest",
   description: "Real-time notifications for invitations and team updates.",
 };
 

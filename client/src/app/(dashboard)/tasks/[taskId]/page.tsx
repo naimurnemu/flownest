@@ -5,7 +5,7 @@ import { LoadingState } from "@/components/shared/loading-state";
 import { TaskDetailView } from "@/features/tasks";
 
 export const metadata: Metadata = {
-  title: "Task Details | FlowNest",
+  title: "Task Details | Flow Nest",
   description:
     "Inspect task details, subtasks, discussion comments, activity, and edit history.",
 };

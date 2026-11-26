@@ -79,7 +79,7 @@ export function AppSidebar({
         <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground">
           <Layers className="size-4" />
         </span>
-        <span className="text-base">FlowNest</span>
+        <span className="text-base">Flow Nest</span>
       </div>
 
       <nav className="flex-1 space-y-6 p-3">

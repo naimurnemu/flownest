@@ -180,7 +180,7 @@ export function TeamMembersView({ teamId }: { teamId: number }) {
               >
                 <Input
                   type="email"
-                  placeholder="developer@flownest.com"
+                  placeholder="developer@Flow Nest.com"
                   aria-invalid={Boolean(form.formState.errors.email)}
                   {...form.register("email")}
                 />

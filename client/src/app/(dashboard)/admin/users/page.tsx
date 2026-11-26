@@ -4,7 +4,7 @@ import { KeyRound, Shield, UserCog } from "lucide-react";
 import { UsersManagementTable } from "@/features/users";
 
 export const metadata: Metadata = {
-  title: "Admin Users | FlowNest",
+  title: "Admin Users | Flow Nest",
   description: "Manage registered users, assign roles, and control account status.",
 };
 

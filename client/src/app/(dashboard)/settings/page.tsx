@@ -3,7 +3,7 @@ import { PageContainer } from "@/components/layouts/page-container";
 import { AccountSettingsCard } from "@/features/auth";
 
 export const metadata: Metadata = {
-  title: "Settings | FlowNest",
+  title: "Settings | Flow Nest",
   description:
     "Manage your profile, role permissions summary, and workspace preferences.",
 };
