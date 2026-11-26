@@ -20,6 +20,9 @@
     "test:cov": "vitest run --coverage",
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
+    "seed:permissions": "tsx scripts/seed-permissions.ts",
+    "seed:users": "tsx scripts/seed-users.ts",
+    "seed": "tsx scripts/seed-permissions.ts && tsx scripts/seed-users.ts",
     "postinstall": "prisma skills sync || exit 0"
   },
   "dependencies": {

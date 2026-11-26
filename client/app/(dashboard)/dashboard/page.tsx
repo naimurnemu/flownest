@@ -196,11 +196,18 @@ export default function DashboardPage() {
         <section className="space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-semibold">Your Teams</h2>
-            <Link href="/teams">
-              <Button variant="outline" size="sm">
-                Go to Teams
-              </Button>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link href="/projects">
+                <Button variant="ghost" size="sm">
+                  Projects
+                </Button>
+              </Link>
+              <Link href="/teams">
+                <Button variant="outline" size="sm">
+                  Teams
+                </Button>
+              </Link>
+            </div>
           </div>
 
           <QueryBoundary

@@ -10,6 +10,18 @@ async function bootstrap() {
   });
 
   const configService = app.get(ConfigService);
+  const configuredOrigins = configService
+    .get<string>('CLIENT_URL')
+    ?.split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  app.enableCors({
+    origin: configuredOrigins?.length
+      ? configuredOrigins
+      : ['http://localhost:3000'],
+    credentials: true,
+  });
 
   app.setGlobalPrefix('api/v1');
   app.useGlobalFilters(new HttpExceptionFilter());

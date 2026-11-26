@@ -7,6 +7,7 @@ import {
 import { PrismaService } from '../prisma/prisma.service.js';
 import { InviteUserDto } from './dto/invite-user.dto.js';
 import { InvitationAction } from './dto/respond-invitation.dto.js';
+import { NotificationsGateway } from '../notifications/notifications.gateway.js';
 
 interface AuthenticatedUser {
   id: number;
@@ -14,7 +15,10 @@ interface AuthenticatedUser {
 
 @Injectable()
 export class InvitationsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notificationsGateway: NotificationsGateway,
+  ) {}
 
   private async ensureTeamManager(teamId: number, userId: number) {
     const team = await this.prisma.team.findUnique({
@@ -111,50 +115,59 @@ export class InvitationsService {
     const expiresAt = new Date();
     expiresAt.setDate(expiresAt.getDate() + 7);
 
-    return this.prisma.$transaction(async (tx) => {
-      const invitation = await tx.teamInvitation.create({
-        data: {
-          teamId,
-          inviterId: user.id,
-          inviteeId: invitee.id,
-          expiresAt,
-        },
-        select: {
-          id: true,
-          status: true,
-          expiresAt: true,
-          createdAt: true,
-          team: {
-            select: {
-              id: true,
-              name: true,
-            },
-          },
-          invitee: {
-            select: {
-              id: true,
-              email: true,
-              fullName: true,
-            },
-          },
-        },
-      });
-
-      await tx.notification.create({
-        data: {
-          userId: invitee.id,
-          type: 'TEAM_INVITATION',
-          title: 'Team invitation',
-          message: `You have been invited to join ${team.name}.`,
+    const { invitation, notification } = await this.prisma.$transaction(
+      async (tx) => {
+        const createdInvitation = await tx.teamInvitation.create({
           data: {
-            invitationId: invitation.id,
             teamId,
+            inviterId: user.id,
+            inviteeId: invitee.id,
+            expiresAt,
           },
-        },
-      });
+          select: {
+            id: true,
+            status: true,
+            expiresAt: true,
+            createdAt: true,
+            team: {
+              select: {
+                id: true,
+                name: true,
+              },
+            },
+            invitee: {
+              select: {
+                id: true,
+                email: true,
+                fullName: true,
+              },
+            },
+          },
+        });
 
-      return invitation;
-    });
+        const createdNotification = await tx.notification.create({
+          data: {
+            userId: invitee.id,
+            type: 'TEAM_INVITATION',
+            title: 'Team invitation',
+            message: `You have been invited to join ${team.name}.`,
+            data: {
+              invitationId: createdInvitation.id,
+              teamId,
+            },
+          },
+        });
+
+        return {
+          invitation: createdInvitation,
+          notification: createdNotification,
+        };
+      },
+    );
+
+    this.notificationsGateway.emitNotification(invitee.id, notification);
+
+    return invitation;
   }
 
   // Return invitations addressed to the current user.
@@ -279,7 +292,7 @@ export class InvitationsService {
         });
       }
 
-      await tx.notification.create({
+      const notification = await tx.notification.create({
         data: {
           userId: invitation.inviterId,
           type: accepted
@@ -298,12 +311,19 @@ export class InvitationsService {
       });
 
       return {
-        message: accepted
-          ? 'Invitation accepted successfully'
-          : 'Invitation rejected successfully',
-        status: accepted ? 'ACCEPTED' : 'REJECTED',
-        teamId: invitation.teamId,
+        inviterId: invitation.inviterId,
+        notification,
+        response: {
+          message: accepted
+            ? 'Invitation accepted successfully'
+            : 'Invitation rejected successfully',
+          status: accepted ? 'ACCEPTED' : 'REJECTED',
+          teamId: invitation.teamId,
+        },
       };
+    }).then(({ inviterId, notification, response }) => {
+      this.notificationsGateway.emitNotification(inviterId, notification);
+      return response;
     });
   }
 }

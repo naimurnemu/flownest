@@ -63,7 +63,7 @@ export function useRealtimeNotifications(token: string | null) {
     const wsBase = process.env.NEXT_PUBLIC_WS_URL ?? "http://localhost:5000";
     const socket = io(`${wsBase}/notifications`, {
       auth: { token },
-      transports: ["websocket"],
+      transports: ["websocket", "polling"],
       reconnectionAttempts: 3,
     });
 

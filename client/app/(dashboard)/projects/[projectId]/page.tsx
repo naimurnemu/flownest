@@ -31,7 +31,7 @@ import {
 import { DetailSkeleton } from "@/components/feedback/page-skeleton";
 import { QueryBoundary } from "@/components/feedback/query-boundary";
 import { TaskFormDialog } from "@/components/tasks/task-form-dialog";
-import { useProjectQuery } from "@/hooks/api/use-projects";
+import { useProjectQuery, useUpdateProjectMutation } from "@/hooks/api/use-projects";
 import { useDeleteTaskMutation, useProjectTasksQuery } from "@/hooks/api/use-tasks";
 import { useTeamQuery } from "@/hooks/api/use-teams";
 import { useAppDispatch, useAppSelector } from "@/hooks/use-store";
@@ -41,7 +41,7 @@ import {
   setTaskSearchQuery,
   setTaskStatusFilter,
 } from "@/store/slices/ui-slice";
-import type { TaskItem, TaskStatus } from "@/types/api";
+import type { ProjectStatus, TaskItem, TaskStatus } from "@/types/api";
 
 const FILTER_STATUSES: Array<TaskStatus | "ALL"> = [
   "ALL",
@@ -52,13 +52,14 @@ const FILTER_STATUSES: Array<TaskStatus | "ALL"> = [
   "CANCELLED",
 ];
 
-function ProjectTasksContent({
+const PROJECT_STATUSES: ProjectStatus[] = ["pending", "active", "completed"];
+
+function ProjectDetailContent({
   params,
 }: {
-  params: Promise<{ teamId: string; projectId: string }>;
+  params: Promise<{ projectId: string }>;
 }) {
-  const { teamId: rawTeamId, projectId: rawProjectId } = use(params);
-  const teamId = Number(rawTeamId);
+  const { projectId: rawProjectId } = use(params);
   const projectId = Number(rawProjectId);
 
   const dispatch = useAppDispatch();
@@ -66,8 +67,11 @@ function ProjectTasksContent({
   const { taskStatusFilter, taskSearchQuery } = useAppSelector((state) => state.ui);
 
   const projectQuery = useProjectQuery(projectId);
+  const teamId = projectQuery.data?.teamId ?? 0;
+
   const teamQuery = useTeamQuery(teamId);
   const tasksQuery = useProjectTasksQuery(teamId, projectId);
+  const updateProjectMutation = useUpdateProjectMutation(teamId);
   const deleteTaskMutation = useDeleteTaskMutation();
 
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -89,6 +93,18 @@ function ProjectTasksContent({
     setEditingTask(task);
     setParentTaskId(undefined);
     setDialogOpen(true);
+  }
+
+  async function handleProjectStatusChange(status: ProjectStatus) {
+    try {
+      await updateProjectMutation.mutateAsync({
+        projectId,
+        payload: { status },
+      });
+      toast.success("Project status updated");
+    } catch (err) {
+      toast.error(getErrorMessage(err));
+    }
   }
 
   async function handleDeleteTask(id: number) {
@@ -126,21 +142,55 @@ function ProjectTasksContent({
         return (
           <div className="space-y-6">
             <div className="space-y-2">
-              <Link
-                href={`/teams/${teamId}`}
-                className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
-              >
-                <ArrowLeft className="size-3.5" />
-                Back to {teamQuery.data?.name ?? "Team"}
-              </Link>
+              <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                <Link
+                  href="/projects"
+                  className="inline-flex items-center gap-1.5 hover:text-foreground"
+                >
+                  <ArrowLeft className="size-3.5" />
+                  All Projects
+                </Link>
+                {teamQuery.data && (
+                  <>
+                    <span>&middot;</span>
+                    <Link
+                      href={`/teams/${teamQuery.data.id}`}
+                      className="hover:text-foreground hover:underline"
+                    >
+                      Team: {teamQuery.data.name}
+                    </Link>
+                  </>
+                )}
+              </div>
+
               <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <h1 className="text-2xl font-bold tracking-tight">
                     {project.name}
                   </h1>
-                  <Badge variant="secondary" className="capitalize">
-                    {project.status}
-                  </Badge>
+                  {isTeamManager ? (
+                    <Select
+                      value={project.status}
+                      onValueChange={(val) => {
+                        if (val) handleProjectStatusChange(val as ProjectStatus);
+                      }}
+                    >
+                      <SelectTrigger size="sm" className="w-32 capitalize">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {PROJECT_STATUSES.map((st) => (
+                          <SelectItem key={st} value={st} className="capitalize">
+                            {st}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  ) : (
+                    <Badge variant="secondary" className="capitalize">
+                      {project.status}
+                    </Badge>
+                  )}
                 </div>
 
                 {canCreateTask && (
@@ -326,8 +376,8 @@ function ProjectTasksContent({
             <TaskFormDialog
               open={dialogOpen}
               onOpenChange={setDialogOpen}
-              teamId={teamId}
-              projectId={projectId}
+              teamId={project.teamId}
+              projectId={project.id}
               team={teamQuery.data}
               editingTask={editingTask}
               parentTaskId={parentTaskId}
@@ -339,14 +389,14 @@ function ProjectTasksContent({
   );
 }
 
-export default function ProjectTasksPage({
+export default function ProjectDetailPage({
   params,
 }: {
-  params: Promise<{ teamId: string; projectId: string }>;
+  params: Promise<{ projectId: string }>;
 }) {
   return (
     <Suspense fallback={<DetailSkeleton />}>
-      <ProjectTasksContent params={params} />
+      <ProjectDetailContent params={params} />
     </Suspense>
   );
 }

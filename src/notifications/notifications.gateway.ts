@@ -9,10 +9,16 @@ import { Server, Socket } from 'socket.io';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { UnauthorizedException } from '@nestjs/common';
 
+const configuredOrigins = process.env.CLIENT_URL?.split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 @WebSocketGateway({
   namespace: '/notifications',
   cors: {
-    origin: process.env.CLIENT_URL?.split(',') ?? [],
+    origin: configuredOrigins?.length
+      ? configuredOrigins
+      : ['http://localhost:3000'],
     credentials: true,
   },
 })
@@ -30,15 +36,19 @@ export class NotificationsGateway
   async handleConnection(client: Socket) {
     try {
       const authToken = client.handshake.auth?.token;
-
+      const queryToken = client.handshake.query?.token;
       const authorization = client.handshake.headers.authorization;
 
-      const token =
-        typeof authToken === 'string'
+      const rawToken =
+        typeof authToken === 'string' && authToken.length > 0
           ? authToken
-          : authorization?.startsWith('Bearer ')
-            ? authorization.slice(7)
-            : undefined;
+          : typeof queryToken === 'string' && queryToken.length > 0
+            ? queryToken
+            : authorization;
+
+      const token = rawToken?.startsWith('Bearer ')
+        ? rawToken.slice(7)
+        : rawToken;
 
       if (!token) {
         throw new UnauthorizedException();
@@ -64,7 +74,7 @@ export class NotificationsGateway
         throw new UnauthorizedException();
       }
 
-      await client.join(`user: ${user.id}`);
+      await client.join(`user:${user.id}`);
 
       client.data.userId = user.id;
     } catch {
@@ -72,11 +82,11 @@ export class NotificationsGateway
     }
   }
 
-  handleDisconnect(client: Socket) {
+  handleDisconnect(_client: Socket) {
     // automatically removes disconnected client from rooms
   }
 
   emitNotification(userId: number, notification: unknown) {
-    this.server.to(`user ${userId}`).emit(`notification:new`, notification);
+    this.server.to(`user:${userId}`).emit('notification:new', notification);
   }
 }

@@ -127,15 +127,25 @@ export default function TeamsPage() {
                   </div>
                   <div className="flex items-center justify-between border-t pt-3 text-xs text-muted-foreground">
                     <span className="truncate">Lead: {team.manager.fullName}</span>
-                    <Link
-                      href={`/teams/${team.id}`}
-                      onClick={() => dispatch(setSelectedTeamId(team.id))}
-                    >
-                      <Button variant="outline" size="xs">
-                        View Team
-                        <ArrowRight className="size-3" />
-                      </Button>
-                    </Link>
+                    <div className="flex items-center gap-1.5">
+                      <Link
+                        href="/projects"
+                        onClick={() => dispatch(setSelectedTeamId(team.id))}
+                      >
+                        <Button variant="ghost" size="xs">
+                          Projects
+                        </Button>
+                      </Link>
+                      <Link
+                        href={`/teams/${team.id}`}
+                        onClick={() => dispatch(setSelectedTeamId(team.id))}
+                      >
+                        <Button variant="outline" size="xs">
+                          Manage
+                          <ArrowRight className="size-3" />
+                        </Button>
+                      </Link>
+                    </div>
                   </div>
                 </CardContent>
               </Card>

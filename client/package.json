@@ -13,6 +13,7 @@
     "@reduxjs/toolkit": "^2.15.0",
     "@tanstack/react-query": "^5.108.4",
     "class-variance-authority": "^0.7.1",
+    "client": "link:",
     "cn": "^0.5.2",
     "lucide-react": "^1.80.0",
     "next": "16.4.6",

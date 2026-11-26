@@ -102,11 +102,11 @@ function TaskDetailContent({ params }: { params: Promise<{ taskId: string }> }) 
 
   async function handleDeleteTask() {
     if (!taskQuery.data) return;
-    const { teamId: tId, projectId: pId } = taskQuery.data;
+    const { projectId: pId } = taskQuery.data;
     try {
       await deleteTaskMutation.mutateAsync(taskId);
       toast.success("Task deleted");
-      router.push(`/teams/${tId}/projects/${pId}`);
+      router.push(`/projects/${pId}`);
     } catch (err) {
       toast.error(getErrorMessage(err));
     }
@@ -125,7 +125,7 @@ function TaskDetailContent({ params }: { params: Promise<{ taskId: string }> }) 
         <div className="space-y-6">
           <div className="space-y-2">
             <Link
-              href={`/teams/${task.teamId}/projects/${task.projectId}`}
+              href={`/projects/${task.projectId}`}
               className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
             >
               <ArrowLeft className="size-3.5" />

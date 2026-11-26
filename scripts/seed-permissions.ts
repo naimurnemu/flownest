@@ -39,6 +39,7 @@ const roleDefinations: Record<string, string[]> = {
     'projects:create',
     'projects:read',
     'projects:update',
+    'projects:delete',
     'tasks:create',
     'tasks:read',
     'tasks:update',
@@ -46,6 +47,7 @@ const roleDefinations: Record<string, string[]> = {
     'tasks:comment',
   ],
   member: [
+    'teams:read',
     'projects:read',
     'tasks:create',
     'tasks:read',
@@ -55,13 +57,18 @@ const roleDefinations: Record<string, string[]> = {
 };
 
 async function main() {
-  for (const code of permissionDefinitions) {
-    await prisma.permission.upsert({
-      where: { code },
-      update: {},
-      create: { code },
-    });
-  }
+  await prisma.permission.createMany({
+    data: permissionDefinitions.map((code) => ({ code })),
+    skipDuplicates: true,
+  });
+
+  const allPermissions = await prisma.permission.findMany({
+    where: { code: { in: permissionDefinitions } },
+    select: { id: true, code: true },
+  });
+  const permissionIdByCode = new Map(
+    allPermissions.map((p) => [p.code, p.id]),
+  );
 
   for (const [roleName, permissionCodes] of Object.entries(roleDefinations)) {
     const role = await prisma.role.upsert({
@@ -70,26 +77,26 @@ async function main() {
       create: { name: roleName },
     });
 
-    const permissions = await prisma.permission.findMany({
-      where: { code: { in: permissionCodes } },
-      select: { id: true },
-    });
+    const permissionIds = permissionCodes
+      .map((code) => permissionIdByCode.get(code))
+      .filter((id): id is number => id !== undefined);
 
-    await prisma.$transaction(async (tx) => {
-      await tx.rolePermission.deleteMany({
+    await prisma.$transaction([
+      prisma.rolePermission.deleteMany({
         where: { roleId: role.id },
-      });
-
-      if (permissions.length) {
-        await tx.rolePermission.createMany({
-          data: permissions.map((permission) => ({
-            roleId: role.id,
-            permissionId: permission.id,
-          })),
-          skipDuplicates: true,
-        });
-      }
-    });
+      }),
+      ...(permissionIds.length
+        ? [
+            prisma.rolePermission.createMany({
+              data: permissionIds.map((permissionId) => ({
+                roleId: role.id,
+                permissionId,
+              })),
+              skipDuplicates: true,
+            }),
+          ]
+        : []),
+    ]);
   }
 
   console.log('Roles and permissions seeded successfully.');

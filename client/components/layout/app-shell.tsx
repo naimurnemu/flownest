@@ -13,6 +13,7 @@ import {
   Mail,
   PanelLeft,
   Shield,
+  UserCog,
   Users,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -93,7 +94,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const navItems = [
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard, show: true },
-    { href: "/teams", label: "Teams & Projects", icon: FolderKanban, show: hasPermission(user, "teams:read") },
+    { href: "/teams", label: "Teams", icon: Users, show: hasPermission(user, "teams:read") },
+    { href: "/projects", label: "Projects", icon: FolderKanban, show: hasPermission(user, "projects:read") },
     { href: "/invitations", label: "Invitations", icon: Mail, show: hasPermission(user, "teams:read") },
     {
       href: "/notifications",
@@ -102,7 +104,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       badge: unreadCount > 0 ? unreadCount : undefined,
       show: canReadNotifications,
     },
-    { href: "/admin/users", label: "Users", icon: Users, show: canViewUsers },
+    { href: "/admin/users", label: "Users", icon: UserCog, show: canViewUsers },
     { href: "/admin/roles", label: "Roles & Permissions", icon: Shield, show: canManageRoles },
   ].filter((item) => item.show);
 

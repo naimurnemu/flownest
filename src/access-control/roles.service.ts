@@ -16,7 +16,7 @@ export class RolesService {
   findAll() {
     return this.prisma.role.findMany({
       include: {
-        permissions: {
+        roles: {
           include: {
             permission: true,
           },
@@ -33,7 +33,7 @@ export class RolesService {
     const role = await this.prisma.role.findUnique({
       where: { id },
       include: {
-        permissions: {
+        roles: {
           include: { permission: true },
         },
         _count: { select: { users: true } },

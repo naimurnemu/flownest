@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateTeamDto } from './dto/create-team.dto.js';
+import { NotificationsGateway } from '../notifications/notifications.gateway.js';
 
 interface AuthenticatedUser {
   id: number;
@@ -15,7 +16,10 @@ interface AuthenticatedUser {
 
 @Injectable()
 export class TeamsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notificationsGateway: NotificationsGateway,
+  ) {}
 
   private ensureManager(user: AuthenticatedUser) {
     const roleName =
@@ -216,7 +220,7 @@ export class TeamsService {
         },
       });
 
-      await tx.notification.create({
+      const notification = await tx.notification.create({
         data: {
           userId: targetUserId,
           type: 'TEAM_MEMBER_REMOVED',
@@ -228,6 +232,9 @@ export class TeamsService {
         },
       });
 
+      return notification;
+    }).then((notification) => {
+      this.notificationsGateway.emitNotification(targetUserId, notification);
       return {
         success: true,
         message: 'Team member romoved successfully',
