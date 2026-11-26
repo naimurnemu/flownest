@@ -1,0 +1,68 @@
+export const API_ENDPOINTS = {
+  auth: {
+    register: "/auth/register",
+    login: "/auth/login",
+    me: "/auth/me",
+  },
+  users: {
+    list: "/users",
+    detail: (userId: number) => `/users/${userId}`,
+    assignRole: (userId: number) => `/users/${userId}/role`,
+    updateStatus: (userId: number) => `/users/${userId}/status`,
+  },
+  roles: {
+    list: "/roles",
+    detail: (roleId: number) => `/roles/${roleId}`,
+    create: "/roles",
+    update: (roleId: number) => `/roles/${roleId}`,
+    updatePermissions: (roleId: number) => `/roles/${roleId}/permissions`,
+    remove: (roleId: number) => `/roles/${roleId}`,
+  },
+  permissions: {
+    list: "/permissions",
+  },
+  teams: {
+    create: "/teams",
+    mine: "/teams/mine",
+    lookupUser: "/teams/users/lookup",
+    detail: (teamId: number) => `/teams/${teamId}`,
+    removeMember: (teamId: number, userId: number) =>
+      `/teams/${teamId}/members/${userId}`,
+  },
+  invitations: {
+    createForTeam: (teamId: number) => `/teams/${teamId}/invitations`,
+    mine: "/invitations/mine",
+    respond: (invitationId: number) => `/invitations/${invitationId}/reject`,
+  },
+  projects: {
+    byTeam: (teamId: number) => `/projects/teams/${teamId}/projects`,
+    createForTeam: (teamId: number) => `/projects/teams/${teamId}/projects`,
+    detail: (projectId: number) => `/projects/projects/${projectId}`,
+    update: (projectId: number) => `/projects/projects/${projectId}`,
+    remove: (projectId: number) => `/projects/projects/${projectId}`,
+  },
+  tasks: {
+    byProject: (teamId: number, projectId: number) =>
+      `/teams/${teamId}/projects/${projectId}/tasks`,
+    createForProject: (teamId: number, projectId: number) =>
+      `/teams/${teamId}/projects/${projectId}/tasks`,
+    detail: (taskId: number) => `/tasks/${taskId}`,
+    update: (taskId: number) => `/tasks/${taskId}`,
+    remove: (taskId: number) => `/tasks/${taskId}`,
+  },
+  comments: {
+    byTask: (taskId: number) => `/tasks/${taskId}/comments`,
+    createForTask: (taskId: number) => `/tasks/${taskId}/comments`,
+    update: (commentId: number) => `/comments/${commentId}`,
+    remove: (commentId: number) => `/comments/${commentId}`,
+  },
+  activity: {
+    byTask: (taskId: number) => `/tasks/${taskId}/activity`,
+  },
+  notifications: {
+    list: "/",
+    unreadCount: "/unread-count",
+    markAllRead: "/read-all",
+    markRead: (notificationId: number) => `/${notificationId}/read`,
+  },
+} as const;
