@@ -1,7 +1,10 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ListTodo, Settings } from "lucide-react";
+import { ListTodo, Settings } from "lucide-react";
+import { PageContainer } from "@/components/layouts/page-container";
+import { LoadingState } from "@/components/shared/loading-state";
+import { ProjectSettingsView } from "@/features/projects";
 
 export const metadata: Metadata = {
   title: "Project Settings | FlowNest",
@@ -42,7 +45,7 @@ async function ProjectSettingsShell({ params }: ProjectSettingsPageProps) {
         </nav>
       </div>
 
-      <section data-slot="project-settings-mount" data-project-id={projectId} />
+      <ProjectSettingsView projectId={Number(projectId)} />
     </div>
   );
 }
@@ -51,28 +54,15 @@ export default function ProjectSettingsPage({
   params,
 }: ProjectSettingsPageProps) {
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <Link
-          href="/teams"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="size-3.5" />
-          <span>Back to Teams</span>
-        </Link>
-        <h1 className="text-2xl font-bold tracking-tight">Project Settings</h1>
-        <p className="text-sm text-muted-foreground">
-          Configure project metadata, lifecycle state, and danger-zone actions.
-        </p>
-      </div>
-
-      <Suspense
-        fallback={
-          <div className="h-48 animate-pulse rounded-2xl border bg-muted/30" />
-        }
-      >
+    <PageContainer
+      title="Project Settings"
+      description="Configure project metadata, lifecycle state, and danger-zone actions."
+      backHref="/teams"
+      backLabel="Back to Teams"
+    >
+      <Suspense fallback={<LoadingState variant="detail" />}>
         <ProjectSettingsShell params={params} />
       </Suspense>
-    </div>
+    </PageContainer>
   );
 }

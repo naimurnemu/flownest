@@ -1,7 +1,10 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ListTodo, Settings } from "lucide-react";
+import { ListTodo, Settings } from "lucide-react";
+import { PageContainer } from "@/components/layouts/page-container";
+import { LoadingState } from "@/components/shared/loading-state";
+import { ProjectOverviewView } from "@/features/projects";
 
 export const metadata: Metadata = {
   title: "Project Overview | FlowNest",
@@ -42,35 +45,22 @@ async function ProjectOverviewShell({ params }: ProjectDetailPageProps) {
         </nav>
       </div>
 
-      <section data-slot="project-overview-mount" data-project-id={projectId} />
+      <ProjectOverviewView projectId={Number(projectId)} />
     </div>
   );
 }
 
 export default function ProjectDetailPage({ params }: ProjectDetailPageProps) {
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <Link
-          href="/teams"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="size-3.5" />
-          <span>Back to Teams</span>
-        </Link>
-        <h1 className="text-2xl font-bold tracking-tight">Project Overview</h1>
-        <p className="text-sm text-muted-foreground">
-          Monitor project status, key deliverables, and team progress.
-        </p>
-      </div>
-
-      <Suspense
-        fallback={
-          <div className="h-48 animate-pulse rounded-2xl border bg-muted/30" />
-        }
-      >
+    <PageContainer
+      title="Project Overview"
+      description="Monitor project status, key deliverables, and team progress."
+      backHref="/teams"
+      backLabel="Back to Teams"
+    >
+      <Suspense fallback={<LoadingState variant="detail" />}>
         <ProjectOverviewShell params={params} />
       </Suspense>
-    </div>
+    </PageContainer>
   );
 }

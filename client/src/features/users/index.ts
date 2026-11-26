@@ -1,24 +1,7 @@
-export const USERS_FEATURE_KEY = "users" as const;
-
-export interface UserRoleRef {
-  id?: number;
-  name: string;
-}
-
-export interface UserRecord {
-  id: number;
-  email: string;
-  fullName: string;
-  isActive: boolean;
-  role: UserRoleRef;
-  createdAt?: string;
-  updatedAt?: string;
-}
-
-export interface AssignUserRoleInput {
-  roleId: number;
-}
-
-export interface UpdateUserStatusInput {
-  isActive: boolean;
-}
+export * from "./types/users.types";
+export * from "./schemas/users.schema";
+export * from "./api/users.api";
+export * from "./hooks/use-users";
+export * from "./components/users-management-table";
+export * from "./components/roles-management-view";
+export * from "./components/permissions-catalog-view";

@@ -1,22 +1,7 @@
-export const PROJECTS_FEATURE_KEY = "projects" as const;
-
-export type ProjectLifecycleStatus = "pending" | "active" | "completed";
-
-export interface ProjectRecord {
-  id: number;
-  name: string;
-  status: ProjectLifecycleStatus;
-  teamId: number;
-  createdAt: string;
-  updatedAt: string;
-}
-
-export interface CreateProjectInput {
-  name: string;
-  status: ProjectLifecycleStatus;
-}
-
-export interface UpdateProjectInput {
-  name?: string;
-  status?: ProjectLifecycleStatus;
-}
+export * from "./types/projects.types";
+export * from "./schemas/projects.schema";
+export * from "./api/projects.api";
+export * from "./hooks/use-projects";
+export * from "./components/project-form-dialog";
+export * from "./components/project-overview-view";
+export * from "./components/project-settings-view";

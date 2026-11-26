@@ -1,7 +1,10 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ListTodo, Settings } from "lucide-react";
+import { ListTodo, Settings } from "lucide-react";
+import { PageContainer } from "@/components/layouts/page-container";
+import { LoadingState } from "@/components/shared/loading-state";
+import { ProjectTasksView } from "@/features/tasks";
 
 export const metadata: Metadata = {
   title: "Project Tasks | FlowNest",
@@ -40,39 +43,24 @@ async function ProjectTasksShell({ params }: ProjectTasksPageProps) {
             <span>Settings</span>
           </Link>
         </nav>
-
-        <div data-slot="project-task-actions-mount" data-project-id={projectId} />
       </div>
 
-      <section data-slot="project-tasks-mount" data-project-id={projectId} />
+      <ProjectTasksView projectId={Number(projectId)} />
     </div>
   );
 }
 
 export default function ProjectTasksPage({ params }: ProjectTasksPageProps) {
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <Link
-          href="/teams"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="size-3.5" />
-          <span>Back to Teams</span>
-        </Link>
-        <h1 className="text-2xl font-bold tracking-tight">Project Tasks</h1>
-        <p className="text-sm text-muted-foreground">
-          Manage top-level tasks, nested subtasks, assignees, and priorities.
-        </p>
-      </div>
-
-      <Suspense
-        fallback={
-          <div className="h-48 animate-pulse rounded-2xl border bg-muted/30" />
-        }
-      >
+    <PageContainer
+      title="Project Tasks"
+      description="Manage top-level tasks, nested subtasks, assignees, and priorities."
+      backHref="/teams"
+      backLabel="Back to Teams"
+    >
+      <Suspense fallback={<LoadingState variant="detail" />}>
         <ProjectTasksShell params={params} />
       </Suspense>
-    </div>
+    </PageContainer>
   );
 }

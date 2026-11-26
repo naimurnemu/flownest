@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { cn } from "cn";
 import {
   Bell,
-  FolderKanban,
   KeyRound,
   Layers,
   LayoutDashboard,
@@ -48,7 +47,6 @@ export function AppSidebar({
   const workspaceItems = [
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
     { href: "/teams", label: "Teams", icon: Users },
-    { href: "/projects", label: "Projects", icon: FolderKanban },
     { href: "/invitations", label: "Invitations", icon: Mail },
     {
       href: "/notifications",

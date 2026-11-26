@@ -3,7 +3,7 @@ import type { ApiSuccessEnvelope } from "../../types/api";
 import { getAccessToken } from "../auth/session";
 import { normalizeApiError } from "./api-error";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "/api/v1";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "/api/v1";
 
 export const axiosInstance: AxiosInstance = axios.create({
   baseURL: API_BASE_URL,

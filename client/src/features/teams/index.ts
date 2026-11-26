@@ -1,39 +1,10 @@
-export const TEAMS_FEATURE_KEY = "teams" as const;
-
-export interface TeamManagerRef {
-  id: number;
-  fullName: string;
-  email: string;
-}
-
-export interface TeamMemberItem {
-  id: number;
-  teamId: number;
-  userId: number;
-  joinedAt: string;
-  user: {
-    id: number;
-    fullName: string;
-    email: string;
-  };
-}
-
-export interface TeamRecord {
-  id: number;
-  name: string;
-  description: string | null;
-  managerId: number;
-  createdAt: string;
-  updatedAt?: string;
-  manager: TeamManagerRef;
-  members?: TeamMemberItem[];
-  _count: {
-    members?: number;
-    projects: number;
-  };
-}
-
-export interface CreateTeamInput {
-  name: string;
-  description?: string;
-}
+export * from "./types/teams.types";
+export * from "./schemas/teams.schema";
+export * from "./api/teams.api";
+export * from "./hooks/use-teams";
+export * from "./components/teams-list-view";
+export * from "./components/create-team-form";
+export * from "./components/team-overview-view";
+export * from "./components/team-members-view";
+export * from "./components/team-settings-view";
+export * from "./components/dashboard-overview-view";

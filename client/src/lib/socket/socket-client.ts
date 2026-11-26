@@ -2,7 +2,7 @@ import { io, type Socket } from "socket.io-client";
 import { getAccessToken } from "../auth/session";
 
 const WS_BASE_URL = (
-  process.env.NEXT_PUBLIC_WS_URL ?? "http://localhost:5000"
+  process.env.NEXT_PUBLIC_WS_URL || "http://localhost:5000"
 ).replace(/\/$/, "");
 
 let notificationsSocket: Socket | null = null;

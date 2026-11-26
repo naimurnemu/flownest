@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Noto_Sans, Public_Sans } from "next/font/google";
+import { AppProviders } from "@/providers/app-providers";
 import "./globals.css";
 
 const publicSansHeading = Public_Sans({
@@ -41,7 +42,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
   return (
     <html lang="en" className={fontClasses}>
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <AppProviders>{children}</AppProviders>
+      </body>
     </html>
   );
 }

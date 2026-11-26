@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { KeyRound, Shield, UserCog } from "lucide-react";
+import { UsersManagementTable } from "@/features/users";
 
 export const metadata: Metadata = {
   title: "Admin Users | FlowNest",
@@ -43,7 +44,7 @@ export default function AdminUsersPage() {
         </nav>
       </header>
 
-      <section data-slot="admin-users-mount" />
+      <UsersManagementTable />
     </div>
   );
 }

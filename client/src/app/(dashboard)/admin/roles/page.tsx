@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { KeyRound, Shield, UserCog } from "lucide-react";
+import { RolesManagementView } from "@/features/users";
 
 export const metadata: Metadata = {
   title: "Admin Roles | FlowNest",
@@ -43,8 +44,7 @@ export default function AdminRolesPage() {
         </nav>
       </header>
 
-      <div data-slot="admin-role-actions-mount" />
-      <section data-slot="admin-roles-mount" />
+      <RolesManagementView />
     </div>
   );
 }

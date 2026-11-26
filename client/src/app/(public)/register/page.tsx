@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { RegisterForm } from "@/features/auth";
 
 export const metadata: Metadata = {
   title: "Create Account | FlowNest",
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function RegisterPage() {
   return (
-    <section className="rounded-2xl border bg-card p-6 text-card-foreground shadow-xs space-y-6">
+    <section className="rounded-3xl border bg-card p-6 text-card-foreground shadow-sm space-y-6">
       <header className="space-y-1.5">
         <h1 className="text-xl font-semibold tracking-tight">
           Create your account
@@ -18,7 +19,7 @@ export default function RegisterPage() {
         </p>
       </header>
 
-      <div data-slot="register-form-mount" />
+      <RegisterForm />
 
       <footer className="border-t pt-4 text-center text-sm text-muted-foreground">
         Already have an account?{" "}

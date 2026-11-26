@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
 
 const configDir = path.dirname(fileURLToPath(import.meta.url));
-const backendOrigin = process.env.BACKEND_ORIGIN ?? "http://localhost:5000";
+const backendOrigin = process.env.BACKEND_ORIGIN || "http://localhost:5000";
 
 const nextConfig: NextConfig = {
   experimental: {

@@ -1,7 +1,10 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Settings, Users } from "lucide-react";
+import { Settings, Users } from "lucide-react";
+import { PageContainer } from "@/components/layouts/page-container";
+import { LoadingState } from "@/components/shared/loading-state";
+import { TeamMembersView } from "@/features/teams";
 
 export const metadata: Metadata = {
   title: "Team Members | FlowNest",
@@ -42,35 +45,22 @@ async function TeamMembersShell({ params }: TeamMembersPageProps) {
         </nav>
       </div>
 
-      <section data-slot="team-members-mount" data-team-id={teamId} />
+      <TeamMembersView teamId={Number(teamId)} />
     </div>
   );
 }
 
 export default function TeamMembersPage({ params }: TeamMembersPageProps) {
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <Link
-          href="/teams"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="size-3.5" />
-          <span>All Teams</span>
-        </Link>
-        <h1 className="text-2xl font-bold tracking-tight">Team Members</h1>
-        <p className="text-sm text-muted-foreground">
-          View active roster, invite registered users by email, or remove members.
-        </p>
-      </div>
-
-      <Suspense
-        fallback={
-          <div className="h-48 animate-pulse rounded-2xl border bg-muted/30" />
-        }
-      >
+    <PageContainer
+      title="Team Members"
+      description="View active roster, invite registered users by email, or remove members."
+      backHref="/teams"
+      backLabel="All Teams"
+    >
+      <Suspense fallback={<LoadingState variant="detail" />}>
         <TeamMembersShell params={params} />
       </Suspense>
-    </div>
+    </PageContainer>
   );
 }

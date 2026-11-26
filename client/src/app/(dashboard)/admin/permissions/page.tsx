@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { KeyRound, Shield, UserCog } from "lucide-react";
+import { PermissionsCatalogView } from "@/features/users";
 
 export const metadata: Metadata = {
   title: "Admin Permissions | FlowNest",
@@ -45,7 +46,7 @@ export default function AdminPermissionsPage() {
         </nav>
       </header>
 
-      <section data-slot="admin-permissions-mount" />
+      <PermissionsCatalogView />
     </div>
   );
 }
