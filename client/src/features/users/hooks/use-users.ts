@@ -6,6 +6,7 @@ import { permissionsApi, rolesApi, usersApi } from "../api/users.api";
 import type {
   AssignUserRolePayload,
   CreateRolePayload,
+  CreateUserByAdminPayload,
   UpdateRolePayload,
   UpdateRolePermissionsPayload,
   UpdateUserStatusPayload,
@@ -24,6 +25,24 @@ export function useUser(userId: number | null) {
     queryKey: QUERY_KEYS.users.detail(userId ?? 0),
     queryFn: () => usersApi.getById(userId ?? 0),
     enabled: userId !== null && userId > 0,
+  });
+}
+
+export function useCreateUser() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (payload: CreateUserByAdminPayload) => usersApi.create(payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.users.all });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.roles.all });
+    },
+  });
+}
+
+export function useSendUserPasswordReset() {
+  return useMutation({
+    mutationFn: (userId: number) => usersApi.sendPasswordReset(userId),
   });
 }
 
@@ -64,6 +83,18 @@ export function useUpdateUserStatus() {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.users.detail(variables.userId),
       });
+    },
+  });
+}
+
+export function useRemoveUser() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (userId: number) => usersApi.remove(userId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.users.all });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.roles.all });
     },
   });
 }

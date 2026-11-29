@@ -36,7 +36,7 @@ import {
 
 export function TeamMembersView({ teamId }: { teamId: number }) {
   const { data: user } = useCurrentUser();
-  const { isManager } = usePermissions(user);
+  const { isAdmin, isManager } = usePermissions(user);
 
   const teamQuery = useTeamDetail(teamId);
   const inviteMutation = useInviteTeamMember(teamId);
@@ -67,7 +67,8 @@ export function TeamMembersView({ teamId }: { teamId: number }) {
   }
 
   const team = teamQuery.data;
-  const isThisTeamManager = isManager && team.managerId === user?.id;
+  const isThisTeamManager =
+    isAdmin || (isManager && team.managerId === user?.id);
 
   async function onInviteSubmit(values: InviteUserFormValues) {
     try {

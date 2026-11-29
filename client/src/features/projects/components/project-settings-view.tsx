@@ -51,7 +51,7 @@ const PROJECT_STATUS_OPTIONS: ProjectStatus[] = [
 export function ProjectSettingsView({ projectId }: { projectId: number }) {
   const router = useRouter();
   const { data: user } = useCurrentUser();
-  const { isManager } = usePermissions(user);
+  const { isAdmin, isManager } = usePermissions(user);
 
   const projectQuery = useProjectDetail(projectId);
   const teamId = projectQuery.data?.teamId ?? 0;
@@ -95,7 +95,8 @@ export function ProjectSettingsView({ projectId }: { projectId: number }) {
 
   const project = projectQuery.data;
   const canManage =
-    isManager && Boolean(teamQuery.data && teamQuery.data.managerId === user?.id);
+    isAdmin ||
+    (isManager && Boolean(teamQuery.data && teamQuery.data.managerId === user?.id));
 
   async function onSubmit(values: ProjectFormValues) {
     try {

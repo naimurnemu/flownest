@@ -7,6 +7,10 @@ import type {
 } from "../types/projects.types";
 
 export const projectsApi = {
+  listAll(): Promise<ProjectRecord[]> {
+    return apiClient.get<ProjectRecord[]>(API_ENDPOINTS.projects.list);
+  },
+
   listByTeam(teamId: number): Promise<ProjectRecord[]> {
     return apiClient.get<ProjectRecord[]>(API_ENDPOINTS.projects.byTeam(teamId));
   },

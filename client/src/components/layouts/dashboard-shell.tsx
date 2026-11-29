@@ -5,7 +5,11 @@ import { useRouter } from "next/navigation";
 import { ErrorState } from "@/components/shared/error-state";
 import { LoadingState } from "@/components/shared/loading-state";
 import { Button } from "@/components/ui/button";
-import { useCurrentUser, useLogout } from "@/features/auth/hooks/use-auth";
+import {
+  useCurrentUser,
+  useLogout,
+  useProactiveTokenRefresh,
+} from "@/features/auth/hooks/use-auth";
 import {
   useRealtimeNotifications,
   useUnreadNotificationsCount,
@@ -13,7 +17,10 @@ import {
 import { usePermissions } from "@/hooks/use-permissions";
 import { getApiErrorMessage, isNoResponseError } from "@/lib/api/api-error";
 import { PERMISSIONS } from "@/lib/auth/permissions";
-import { getAccessToken } from "@/lib/auth/session";
+import {
+  hasRecoverableSession,
+  subscribeToSessionChanges,
+} from "@/lib/auth/session";
 import { APP_ROUTES } from "@/lib/constants/routes";
 import { useAppDispatch, useAppSelector } from "@/store";
 import { toggleSidebar } from "@/store/slices/ui.slice";
@@ -29,18 +36,28 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   const [hasToken, setHasToken] = useState(false);
 
   useEffect(() => {
-    const token = getAccessToken();
-    setHasToken(Boolean(token));
+    const hasSession = hasRecoverableSession();
+    setHasToken(hasSession);
     setMounted(true);
 
-    if (!token) {
+    if (!hasSession) {
       router.replace(APP_ROUTES.login);
     }
+
+    return subscribeToSessionChanges(() => {
+      const stillValid = hasRecoverableSession();
+      setHasToken(stillValid);
+      if (!stillValid) {
+        router.replace(APP_ROUTES.login);
+      }
+    });
   }, [router]);
+
+  useProactiveTokenRefresh(mounted && hasToken);
 
   const meQuery = useCurrentUser(mounted && hasToken);
   const user = meQuery.data ?? null;
-  const { can } = usePermissions(user);
+  const { can, isAdmin } = usePermissions(user);
   const handleLogout = useLogout();
 
   const canReadNotifications = can(PERMISSIONS.TEAMS_READ);
@@ -83,6 +100,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           unreadNotificationsCount={unreadCount}
           canViewAdminUsers={can(PERMISSIONS.USERS_READ)}
           canManageRoles={can(PERMISSIONS.ROLES_MANAGE)}
+          isAdmin={isAdmin}
           onLogout={handleLogout}
         />
       )}

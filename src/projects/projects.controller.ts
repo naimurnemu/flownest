@@ -22,6 +22,12 @@ interface AuthenticatedUser {
 export class ProjectsController {
   constructor(private readonly projectsService: ProjectsService) {}
 
+  @Get()
+  @RequirePermissions('projects:read')
+  findAll(@CurrentUser() user: AuthenticatedUser) {
+    return this.projectsService.findAll(user.id);
+  }
+
   @Post('teams/:teamId/projects')
   @RequirePermissions('projects:create')
   create(

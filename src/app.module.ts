@@ -17,6 +17,7 @@ import { TeamsModule } from './teams/teams.module.js';
 import { InvitationsModule } from './invitations/invitations.module.js';
 import { NotificationsModule } from './notifications/notifications.module.js';
 import { TaskDiscussionsModule } from './task-discussions/task-discussions.module.js';
+import { AppMailModule } from './mail/app-mail.module.js';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -35,12 +36,12 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       isGlobal: true,
       validationSchema: envValidationSchema,
     }),
+    AppMailModule,
     AuthModule,
     ProjectsModule,
     TasksModule,
     TaskDiscussionsModule,
     PrismaModule,
-    AuthModule,
     UsersModule,
     AccessControlModule,
     TeamsModule,

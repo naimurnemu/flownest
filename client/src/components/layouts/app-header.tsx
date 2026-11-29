@@ -62,7 +62,12 @@ export function AppHeader({
                 <Button variant="ghost" size="sm" className="gap-2 px-2" />
               }
             >
-              <UserAvatar fullName={user.fullName} email={user.email} size="sm" />
+              <UserAvatar
+                fullName={user.fullName}
+                email={user.email}
+                avatarUrl={user.avatarUrl}
+                size="sm"
+              />
               <span className="hidden text-sm font-medium sm:inline">
                 {user.fullName}
               </span>

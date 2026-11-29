@@ -11,15 +11,27 @@ import { UpdateCommentDto } from './dto/update-comment.dto.js';
 export class TaskDiscussionsService {
   constructor(private readonly prisma: PrismaService) {}
 
+  private async isAdminUser(userId: number): Promise<boolean> {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { role: { select: { name: true } } },
+    });
+    return user?.role.name.toLowerCase() === 'admin';
+  }
+
   private async getAccessibleTask(taskId: number, userId: number) {
+    const isAdmin = await this.isAdminUser(userId);
+
     const task = await this.prisma.task.findFirst({
-      where: {
-        id: taskId,
-        OR: [
-          { team: { managerId: userId } },
-          { team: { members: { some: { userId } } } },
-        ],
-      },
+      where: isAdmin
+        ? { id: taskId }
+        : {
+            id: taskId,
+            OR: [
+              { team: { managerId: userId } },
+              { team: { members: { some: { userId } } } },
+            ],
+          },
       select: {
         id: true,
         teamId: true,
@@ -34,6 +46,10 @@ export class TaskDiscussionsService {
   }
 
   private async isTeamManager(teamId: number, userId: number) {
+    if (await this.isAdminUser(userId)) {
+      return true;
+    }
+
     const team = await this.prisma.team.findFirst({
       where: {
         id: teamId,
@@ -103,16 +119,20 @@ export class TaskDiscussionsService {
     userId: number,
     dto: UpdateCommentDto,
   ) {
+    const isAdmin = await this.isAdminUser(userId);
+
     const comment = await this.prisma.taskComment.findFirst({
-      where: {
-        id: commentId,
-        task: {
-          OR: [
-            { team: { managerId: userId } },
-            { team: { members: { some: { userId } } } },
-          ],
-        },
-      },
+      where: isAdmin
+        ? { id: commentId }
+        : {
+            id: commentId,
+            task: {
+              OR: [
+                { team: { managerId: userId } },
+                { team: { members: { some: { userId } } } },
+              ],
+            },
+          },
       include: {
         task: {
           select: { teamId: true },
@@ -158,16 +178,20 @@ export class TaskDiscussionsService {
   }
 
   async removeComment(commentId: number, userId: number) {
+    const isAdmin = await this.isAdminUser(userId);
+
     const comment = await this.prisma.taskComment.findFirst({
-      where: {
-        id: commentId,
-        task: {
-          OR: [
-            { team: { managerId: userId } },
-            { team: { members: { some: { userId } } } },
-          ],
-        },
-      },
+      where: isAdmin
+        ? { id: commentId }
+        : {
+            id: commentId,
+            task: {
+              OR: [
+                { team: { managerId: userId } },
+                { team: { members: { some: { userId } } } },
+              ],
+            },
+          },
       include: {
         task: {
           select: { teamId: true },
@@ -201,6 +225,52 @@ export class TaskDiscussionsService {
     });
 
     return { message: 'Comment deleted successfully' };
+  }
+
+  async findGlobalActivity(userId: number) {
+    const isAdmin = await this.isAdminUser(userId);
+
+    return this.prisma.taskActivity.findMany({
+      where: isAdmin
+        ? undefined
+        : {
+            task: {
+              OR: [
+                { team: { managerId: userId } },
+                { team: { members: { some: { userId } } } },
+              ],
+            },
+          },
+      include: {
+        actor: {
+          select: {
+            id: true,
+            fullName: true,
+            avatarUrl: true,
+          },
+        },
+        task: {
+          select: {
+            id: true,
+            title: true,
+            project: {
+              select: {
+                id: true,
+                name: true,
+              },
+            },
+            team: {
+              select: {
+                id: true,
+                name: true,
+              },
+            },
+          },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 100,
+    });
   }
 
   async findActivity(taskId: number, userId: number) {

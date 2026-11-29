@@ -91,14 +91,14 @@ function StatusActionButton({
 
 export function DashboardOverviewView() {
   const { data: user } = useCurrentUser();
-  const { can, isManager } = usePermissions(user);
+  const { can, isAdmin, isManager } = usePermissions(user);
 
   const canReadTeams = can(PERMISSIONS.TEAMS_READ);
   const canReadProjects = can(PERMISSIONS.PROJECTS_READ);
   const canReadTasks = can(PERMISSIONS.TASKS_READ);
   const canReadUsers = can(PERMISSIONS.USERS_READ);
   const canManageRoles = can(PERMISSIONS.ROLES_MANAGE);
-  const canCreateTeam = isManager && can(PERMISSIONS.TEAMS_CREATE);
+  const canCreateTeam = (isAdmin || isManager) && can(PERMISSIONS.TEAMS_CREATE);
 
   const teamsQuery = useMyTeams(canReadTeams);
   const invitationsQuery = useMyInvitations(canReadTeams);
@@ -131,7 +131,7 @@ export function DashboardOverviewView() {
   );
 
   const myScopedTasks = allTasks.filter((task) => {
-    if (!user?.id || isManager) return true;
+    if (!user?.id || isAdmin || isManager) return true;
     return task.assigneeId === user.id || task.creatorId === user.id;
   });
 

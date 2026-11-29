@@ -9,6 +9,7 @@ import type {
   RegisterPayload,
   ResetPasswordPayload,
   ResetPasswordResponse,
+  UpdateProfilePayload,
 } from "../types/auth.types";
 
 export const authApi = {
@@ -23,6 +24,13 @@ export const authApi = {
     return apiClient.post<AuthTokens, RegisterPayload>(
       API_ENDPOINTS.auth.register,
       payload,
+    );
+  },
+
+  logout(payload?: { refreshToken?: string }): Promise<{ message: string }> {
+    return apiClient.post<{ message: string }, { refreshToken?: string }>(
+      API_ENDPOINTS.auth.logout,
+      payload ?? {},
     );
   },
 
@@ -44,5 +52,12 @@ export const authApi = {
 
   getMe(): Promise<AuthUser> {
     return apiClient.get<AuthUser>(API_ENDPOINTS.auth.me);
+  },
+
+  updateProfile(payload: UpdateProfilePayload): Promise<AuthUser> {
+    return apiClient.patch<AuthUser, UpdateProfilePayload>(
+      API_ENDPOINTS.auth.updateProfile,
+      payload,
+    );
   },
 };

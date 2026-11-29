@@ -11,6 +11,14 @@ import { UpdateProjectDto } from './dto/update-project.dto.js';
 export class ProjectsService {
   constructor(private readonly prisma: PrismaService) {}
 
+  private async isAdminUser(userId: number): Promise<boolean> {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { role: { select: { name: true } } },
+    });
+    return user?.role.name.toLowerCase() === 'admin';
+  }
+
   private async ensureTeamManager(teamId: number, userId: number) {
     const team = await this.prisma.team.findUnique({
       where: { id: teamId },
@@ -24,12 +32,6 @@ export class ProjectsService {
       throw new NotFoundException('Team not found');
     }
 
-    if (team.managerId !== userId) {
-      throw new ForbiddenException(
-        'Only this team manager can manage its projects',
-      );
-    }
-
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
       select: {
@@ -41,7 +43,18 @@ export class ProjectsService {
       },
     });
 
-    if (user?.role.name !== 'manager') {
+    const roleName = user?.role.name.toLowerCase();
+    if (roleName === 'admin') {
+      return true;
+    }
+
+    if (team.managerId !== userId) {
+      throw new ForbiddenException(
+        'Only this team manager can manage its projects',
+      );
+    }
+
+    if (roleName !== 'manager') {
       throw new ForbiddenException('Manager role required');
     }
 
@@ -49,6 +62,17 @@ export class ProjectsService {
   }
 
   private async ensureTeamAccess(teamId: number, userId: number) {
+    if (await this.isAdminUser(userId)) {
+      const team = await this.prisma.team.findUnique({
+        where: { id: teamId },
+        select: { id: true },
+      });
+      if (!team) {
+        throw new NotFoundException('Project not found');
+      }
+      return team;
+    }
+
     const team = await this.prisma.team.findFirst({
       where: {
         id: teamId,
@@ -79,6 +103,45 @@ export class ProjectsService {
         name: dto.name,
         status: dto.status ?? 'pending',
         teamId,
+      },
+    });
+  }
+
+  async findAll(userId: number) {
+    const isAdmin = await this.isAdminUser(userId);
+
+    return this.prisma.project.findMany({
+      where: isAdmin
+        ? undefined
+        : {
+            team: {
+              OR: [
+                { managerId: userId },
+                { members: { some: { userId } } },
+              ],
+            },
+          },
+      include: {
+        team: {
+          select: {
+            id: true,
+            name: true,
+            manager: {
+              select: {
+                id: true,
+                fullName: true,
+              },
+            },
+          },
+        },
+        _count: {
+          select: {
+            tasks: true,
+          },
+        },
+      },
+      orderBy: {
+        createdAt: 'desc',
       },
     });
   }

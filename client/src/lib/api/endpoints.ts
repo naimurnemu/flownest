@@ -2,15 +2,21 @@ export const API_ENDPOINTS = {
   auth: {
     register: "/auth/register",
     login: "/auth/login",
+    refresh: "/auth/refresh",
+    logout: "/auth/logout",
     forgotPassword: "/auth/forgot-password",
     resetPassword: "/auth/reset-password",
     me: "/auth/me",
+    updateProfile: "/auth/profile",
   },
   users: {
     list: "/users",
+    create: "/users",
     detail: (userId: number) => `/users/${userId}`,
     assignRole: (userId: number) => `/users/${userId}/role`,
     updateStatus: (userId: number) => `/users/${userId}/status`,
+    sendPasswordReset: (userId: number) => `/users/${userId}/send-reset`,
+    remove: (userId: number) => `/users/${userId}`,
   },
   roles: {
     list: "/roles",
@@ -37,6 +43,7 @@ export const API_ENDPOINTS = {
     respond: (invitationId: number) => `/invitations/${invitationId}/reject`,
   },
   projects: {
+    list: "/projects",
     byTeam: (teamId: number) => `/projects/teams/${teamId}/projects`,
     createForTeam: (teamId: number) => `/projects/teams/${teamId}/projects`,
     detail: (projectId: number) => `/projects/projects/${projectId}`,
@@ -59,6 +66,7 @@ export const API_ENDPOINTS = {
     remove: (commentId: number) => `/comments/${commentId}`,
   },
   activity: {
+    global: "/activity",
     byTask: (taskId: number) => `/tasks/${taskId}/activity`,
   },
   notifications: {

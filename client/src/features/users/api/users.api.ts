@@ -3,8 +3,11 @@ import { API_ENDPOINTS } from "@/lib/api/endpoints";
 import type {
   AssignUserRolePayload,
   CreateRolePayload,
+  CreateUserByAdminPayload,
+  CreateUserByAdminResponse,
   PermissionRecord,
   RoleRecord,
+  SendUserPasswordResetResponse,
   UpdateRolePayload,
   UpdateRolePermissionsPayload,
   UpdateUserStatusPayload,
@@ -20,7 +23,24 @@ export const usersApi = {
     return apiClient.get<UserRecord>(API_ENDPOINTS.users.detail(userId));
   },
 
-  assignRole(userId: number, payload: AssignUserRolePayload): Promise<UserRecord> {
+  create(payload: CreateUserByAdminPayload): Promise<CreateUserByAdminResponse> {
+    return apiClient.post<CreateUserByAdminResponse, CreateUserByAdminPayload>(
+      API_ENDPOINTS.users.create,
+      payload,
+    );
+  },
+
+  sendPasswordReset(userId: number): Promise<SendUserPasswordResetResponse> {
+    return apiClient.post<SendUserPasswordResetResponse, Record<string, never>>(
+      API_ENDPOINTS.users.sendPasswordReset(userId),
+      {},
+    );
+  },
+
+  assignRole(
+    userId: number,
+    payload: AssignUserRolePayload,
+  ): Promise<UserRecord> {
     return apiClient.patch<UserRecord, AssignUserRolePayload>(
       API_ENDPOINTS.users.assignRole(userId),
       payload,
@@ -34,6 +54,12 @@ export const usersApi = {
     return apiClient.patch<UserRecord, UpdateUserStatusPayload>(
       API_ENDPOINTS.users.updateStatus(userId),
       payload,
+    );
+  },
+
+  remove(userId: number): Promise<{ message: string }> {
+    return apiClient.delete<{ message: string }>(
+      API_ENDPOINTS.users.remove(userId),
     );
   },
 };

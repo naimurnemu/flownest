@@ -25,7 +25,12 @@ export const APP_ROUTES = {
   settings: "/settings",
   admin: {
     users: "/admin/users",
+    managers: "/admin/managers",
+    admins: "/admin/admins",
     roles: "/admin/roles",
     permissions: "/admin/permissions",
+    teams: "/admin/teams",
+    projects: "/admin/projects",
+    activities: "/admin/activities",
   },
 } as const;

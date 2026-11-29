@@ -21,16 +21,26 @@ export class TeamsService {
     private readonly notificationsGateway: NotificationsGateway,
   ) {}
 
-  private ensureManager(user: AuthenticatedUser) {
-    const roleName =
-      typeof user.role === 'string' ? user.role : user.role?.name;
+  private getRoleName(user: AuthenticatedUser): string {
+    return (
+      (typeof user.role === 'string' ? user.role : user.role?.name) ?? ''
+    ).toLowerCase();
+  }
 
-    if (roleName !== 'manager') {
-      throw new ForbiddenException('Only managers can perform this action');
+  private ensureManagerOrAdmin(user: AuthenticatedUser) {
+    const roleName = this.getRoleName(user);
+
+    if (roleName !== 'manager' && roleName !== 'admin') {
+      throw new ForbiddenException(
+        'Only managers or administrators can perform this action',
+      );
     }
   }
 
-  private async ensureTeamManager(teamId: number, userId: number) {
+  private async ensureTeamManagerOrAdmin(
+    teamId: number,
+    user: AuthenticatedUser,
+  ) {
     const team = await this.prisma.team.findUnique({
       where: { id: teamId },
       select: {
@@ -43,18 +53,18 @@ export class TeamsService {
       throw new NotFoundException('Team not found');
     }
 
-    if (team.managerId !== userId) {
+    if (this.getRoleName(user) !== 'admin' && team.managerId !== user.id) {
       throw new ForbiddenException(
-        'Only this team manager can perform this action',
+        'Only this team manager or an administrator can perform this action',
       );
     }
 
     return team;
   }
 
-  // Create a team. The current manager becomes its manager.
+  // Create a team. The current manager or admin becomes its manager.
   async create(dto: CreateTeamDto, user: AuthenticatedUser) {
-    this.ensureManager(user);
+    this.ensureManagerOrAdmin(user);
 
     return this.prisma.team.create({
       data: {
@@ -72,18 +82,22 @@ export class TeamsService {
     });
   }
 
-  async findMine(userId: number) {
+  async findMine(user: AuthenticatedUser) {
+    const isAdmin = this.getRoleName(user) === 'admin';
+
     return this.prisma.team.findMany({
-      where: {
-        OR: [
-          { managerId: userId },
-          {
-            members: {
-              some: { userId },
-            },
+      where: isAdmin
+        ? undefined
+        : {
+            OR: [
+              { managerId: user.id },
+              {
+                members: {
+                  some: { userId: user.id },
+                },
+              },
+            ],
           },
-        ],
-      },
       include: {
         manager: {
           select: {
@@ -105,19 +119,23 @@ export class TeamsService {
     });
   }
 
-  async findOne(teamId: number, userId: number) {
+  async findOne(teamId: number, user: AuthenticatedUser) {
+    const isAdmin = this.getRoleName(user) === 'admin';
+
     const team = await this.prisma.team.findFirst({
-      where: {
-        id: teamId,
-        OR: [
-          { managerId: userId },
-          {
-            members: {
-              some: { userId },
-            },
+      where: isAdmin
+        ? { id: teamId }
+        : {
+            id: teamId,
+            OR: [
+              { managerId: user.id },
+              {
+                members: {
+                  some: { userId: user.id },
+                },
+              },
+            ],
           },
-        ],
-      },
       include: {
         manager: {
           select: {
@@ -153,7 +171,7 @@ export class TeamsService {
   }
 
   async lookupUser(email: string, user: AuthenticatedUser) {
-    this.ensureManager(user);
+    this.ensureManagerOrAdmin(user);
 
     const foundUser = await this.prisma.user.findUnique({
       where: {
@@ -181,9 +199,9 @@ export class TeamsService {
     targetUserId: number,
     user: AuthenticatedUser,
   ) {
-    this.ensureManager(user);
+    this.ensureManagerOrAdmin(user);
 
-    await this.ensureTeamManager(teamId, user.id);
+    await this.ensureTeamManagerOrAdmin(teamId, user);
 
     if (targetUserId === user.id) {
       throw new ForbiddenException('A team manager cannot remove themselves');

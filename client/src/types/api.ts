@@ -23,6 +23,9 @@ export interface ApiErrorEnvelope {
 
 export interface AuthTokenPayload {
   accessToken: string;
+  refreshToken?: string;
+  expiresIn?: number;
+  refreshExpiresIn?: number;
   tokenType: "Bearer";
 }
 
@@ -30,6 +33,13 @@ export interface SessionUser {
   id: number;
   email: string;
   fullName: string;
+  avatarUrl?: string | null;
+  gender?: string | null;
+  dateOfBirth?: string | null;
+  phone?: string | null;
+  jobTitle?: string | null;
+  location?: string | null;
+  bio?: string | null;
   role: string;
   permissions: string[];
 }
@@ -42,6 +52,11 @@ export interface UserDto {
   role: {
     id?: number;
     name: string;
+  };
+  _count?: {
+    managedTeams?: number;
+    teamMembership?: number;
+    assignedTasks?: number;
   };
   createdAt?: string;
   updatedAt?: string;
@@ -136,6 +151,17 @@ export interface ProjectDto {
   name: string;
   status: ProjectStatus;
   teamId: number;
+  team?: {
+    id: number;
+    name: string;
+    manager?: {
+      id: number;
+      fullName: string;
+    };
+  };
+  _count?: {
+    tasks: number;
+  };
   createdAt: string;
   updatedAt: string;
 }
@@ -200,6 +226,19 @@ export interface TaskActivityDto {
   actor: {
     id: number;
     fullName: string;
+    avatarUrl?: string | null;
+  };
+  task?: {
+    id: number;
+    title: string;
+    project?: {
+      id: number;
+      name: string;
+    };
+    team?: {
+      id: number;
+      name: string;
+    };
   };
 }
 

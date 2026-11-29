@@ -8,6 +8,14 @@ import type {
   UpdateProjectPayload,
 } from "../types/projects.types";
 
+export function useAllProjects(enabled = true) {
+  return useQuery({
+    queryKey: QUERY_KEYS.projects.list(),
+    queryFn: () => projectsApi.listAll(),
+    enabled,
+  });
+}
+
 export function useTeamProjects(teamId: number) {
   return useQuery({
     queryKey: QUERY_KEYS.projects.byTeam(teamId),

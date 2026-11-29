@@ -34,7 +34,7 @@ export class TeamsController {
   @Get('mine')
   @RequirePermissions('teams:read')
   findMine(@CurrentUser() user: AuthenticatedUser) {
-    return this.teamsService.findMine(user.id);
+    return this.teamsService.findMine(user);
   }
 
   @Get('users/lookup')
@@ -52,7 +52,7 @@ export class TeamsController {
     @Param('id', ParseIntPipe) id: number,
     @CurrentUser() user: AuthenticatedUser,
   ) {
-    return this.teamsService.findOne(id, user.id);
+    return this.teamsService.findOne(id, user);
   }
 
   @Delete(':id/members/:userId')

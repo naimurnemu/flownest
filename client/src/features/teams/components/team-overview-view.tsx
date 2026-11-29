@@ -40,7 +40,7 @@ import { useTeamDetail } from "../hooks/use-teams";
 
 export function TeamOverviewView({ teamId }: { teamId: number }) {
   const { data: user } = useCurrentUser();
-  const { isManager } = usePermissions(user);
+  const { isAdmin, isManager } = usePermissions(user);
 
   const teamQuery = useTeamDetail(teamId);
   const projectsQuery = useTeamProjects(teamId);
@@ -69,7 +69,8 @@ export function TeamOverviewView({ teamId }: { teamId: number }) {
   }
 
   const team = teamQuery.data;
-  const isThisTeamManager = isManager && team.managerId === user?.id;
+  const isThisTeamManager =
+    isAdmin || (isManager && team.managerId === user?.id);
   const projects = projectsQuery.data ?? [];
 
   function openCreateProject() {

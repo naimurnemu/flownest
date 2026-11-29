@@ -47,7 +47,31 @@ export const resetPasswordSchema = z
     message: "Passwords do not match",
   });
 
+export const updateProfileSchema = z.object({
+  fullName: z
+    .string()
+    .trim()
+    .min(2, "Full name must be at least 2 characters")
+    .max(100, "Full name must be 100 characters or fewer"),
+  avatarUrl: z.string().trim().max(500000).optional(),
+  gender: z.string().trim().max(32).optional(),
+  dateOfBirth: z.string().trim().optional(),
+  phone: z.string().trim().max(30, "Phone must be 30 characters or fewer").optional(),
+  jobTitle: z
+    .string()
+    .trim()
+    .max(100, "Job title must be 100 characters or fewer")
+    .optional(),
+  location: z
+    .string()
+    .trim()
+    .max(120, "Location must be 120 characters or fewer")
+    .optional(),
+  bio: z.string().trim().max(500, "Bio must be 500 characters or fewer").optional(),
+});
+
 export type LoginFormValues = z.infer<typeof loginSchema>;
 export type RegisterFormValues = z.infer<typeof registerSchema>;
 export type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>;
 export type ResetPasswordFormValues = z.infer<typeof resetPasswordSchema>;
+export type UpdateProfileFormValues = z.infer<typeof updateProfileSchema>;

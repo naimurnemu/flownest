@@ -85,7 +85,7 @@ const PRIORITY_LABELS: Record<TaskPriority, string> = {
 export function ProjectTasksView({ projectId }: { projectId: number }) {
   const dispatch = useAppDispatch();
   const { data: user } = useCurrentUser();
-  const { can, isManager } = usePermissions(user);
+  const { can, isAdmin, isManager } = usePermissions(user);
 
   const { taskStatusFilter, taskPriorityFilter, taskSearchQuery } =
     useAppSelector((state) => state.ui);
@@ -124,7 +124,8 @@ export function ProjectTasksView({ projectId }: { projectId: number }) {
 
   const canCreateTask = can(PERMISSIONS.TASKS_CREATE);
   const isTeamManager =
-    isManager && Boolean(teamQuery.data && teamQuery.data.managerId === user?.id);
+    isAdmin ||
+    (isManager && Boolean(teamQuery.data && teamQuery.data.managerId === user?.id));
 
   const allTasks = tasksQuery.data ?? [];
   const filteredTasks = allTasks.filter((task) => {

@@ -58,7 +58,7 @@ function formatEditValue(val: unknown): string {
 export function TaskDetailView({ taskId }: { taskId: number }) {
   const router = useRouter();
   const { data: user } = useCurrentUser();
-  const { can, isManager } = usePermissions(user);
+  const { can, isAdmin, isManager } = usePermissions(user);
 
   const taskQuery = useTaskDetail(taskId);
   const teamId = taskQuery.data?.teamId ?? 0;
@@ -87,7 +87,8 @@ export function TaskDetailView({ taskId }: { taskId: number }) {
   const canCreateTask = can(PERMISSIONS.TASKS_CREATE);
   const canComment = can(PERMISSIONS.TASKS_COMMENT);
   const isTeamManager =
-    isManager && Boolean(teamQuery.data && teamQuery.data.managerId === user?.id);
+    isAdmin ||
+    (isManager && Boolean(teamQuery.data && teamQuery.data.managerId === user?.id));
 
   async function handleConfirmDelete() {
     try {

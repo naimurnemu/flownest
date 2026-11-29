@@ -13,8 +13,27 @@ import { Prisma } from '../generated/prisma/client.js';
 export class TasksService {
   constructor(private readonly prisma: PrismaService) {}
 
-  // Verify the user belongs to the team or manages it.
+  private async isAdminUser(userId: number): Promise<boolean> {
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { role: { select: { name: true } } },
+    });
+    return user?.role.name.toLowerCase() === 'admin';
+  }
+
+  // Verify the user belongs to the team, manages it, or is an admin.
   private async ensureTeamAccess(teamId: number, userId: number) {
+    if (await this.isAdminUser(userId)) {
+      const team = await this.prisma.team.findUnique({
+        where: { id: teamId },
+        select: { id: true },
+      });
+      if (!team) {
+        throw new NotFoundException('Project or task not found');
+      }
+      return;
+    }
+
     const team = await this.prisma.team.findFirst({
       where: {
         id: teamId,
@@ -37,7 +56,7 @@ export class TasksService {
     }
   }
 
-  // Verify the user manages the team.
+  // Verify the user manages the team or is an admin.
   private async ensureTeamManager(teamId: number, userId: number) {
     const team = await this.prisma.team.findUnique({
       where: { id: teamId },
@@ -50,12 +69,6 @@ export class TasksService {
       throw new NotFoundException('Team not found');
     }
 
-    if (team.managerId !== userId) {
-      throw new ForbiddenException(
-        'Only the team manager can perform this action',
-      );
-    }
-
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
       select: {
@@ -65,7 +78,18 @@ export class TasksService {
       },
     });
 
-    if (user?.role.name !== 'manager') {
+    const roleName = user?.role.name.toLowerCase();
+    if (roleName === 'admin') {
+      return;
+    }
+
+    if (team.managerId !== userId) {
+      throw new ForbiddenException(
+        'Only the team manager can perform this action',
+      );
+    }
+
+    if (roleName !== 'manager') {
       throw new ForbiddenException('Manager role required');
     }
   }

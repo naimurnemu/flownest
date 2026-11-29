@@ -4,7 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "cn";
 import {
+  Activity,
   Bell,
+  Briefcase,
+  FolderKanban,
   KeyRound,
   Layers,
   LayoutDashboard,
@@ -12,7 +15,7 @@ import {
   Mail,
   Settings,
   Shield,
-  UserCog,
+  ShieldCheck,
   Users,
 } from "lucide-react";
 import { UserAvatar } from "../shared/user-avatar";
@@ -22,6 +25,7 @@ import { Button } from "../ui/button";
 export interface SidebarUserSummary {
   fullName: string;
   email: string;
+  avatarUrl?: string | null;
   role: string;
 }
 
@@ -30,6 +34,7 @@ export interface AppSidebarProps {
   unreadNotificationsCount?: number;
   canViewAdminUsers?: boolean;
   canManageRoles?: boolean;
+  isAdmin?: boolean;
   onLogout?: () => void;
   className?: string;
 }
@@ -39,6 +44,7 @@ export function AppSidebar({
   unreadNotificationsCount = 0,
   canViewAdminUsers = false,
   canManageRoles = false,
+  isAdmin = false,
   onLogout,
   className,
 }: AppSidebarProps) {
@@ -58,7 +64,37 @@ export function AppSidebar({
   ];
 
   const adminItems = [
-    { href: "/admin/users", label: "Users", icon: UserCog, show: canViewAdminUsers },
+    { href: "/admin/users", label: "Users", icon: Users, show: canViewAdminUsers },
+    {
+      href: "/admin/managers",
+      label: "Managers",
+      icon: Briefcase,
+      show: canViewAdminUsers,
+    },
+    {
+      href: "/admin/admins",
+      label: "Admins",
+      icon: ShieldCheck,
+      show: canViewAdminUsers,
+    },
+    {
+      href: "/admin/teams",
+      label: "All Teams",
+      icon: Layers,
+      show: isAdmin || canViewAdminUsers,
+    },
+    {
+      href: "/admin/projects",
+      label: "All Projects",
+      icon: FolderKanban,
+      show: isAdmin || canViewAdminUsers,
+    },
+    {
+      href: "/admin/activities",
+      label: "Activities",
+      icon: Activity,
+      show: isAdmin || canViewAdminUsers,
+    },
     { href: "/admin/roles", label: "Roles", icon: Shield, show: canManageRoles },
     {
       href: "/admin/permissions",
@@ -150,7 +186,12 @@ export function AppSidebar({
       {user && (
         <div className="border-t p-4 space-y-3">
           <div className="flex items-center gap-2.5">
-            <UserAvatar fullName={user.fullName} email={user.email} size="sm" />
+            <UserAvatar
+              fullName={user.fullName}
+              email={user.email}
+              avatarUrl={user.avatarUrl}
+              size="sm"
+            />
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium">{user.fullName}</p>
               <p className="truncate text-xs text-muted-foreground">{user.email}</p>

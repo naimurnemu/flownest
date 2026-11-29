@@ -32,9 +32,11 @@ export function ForgotPasswordForm() {
 
   async function onSubmit(values: ForgotPasswordFormValues) {
     try {
-      await forgotMutation.mutateAsync(values);
-      setSubmittedEmail(values.email);
-      toast.success("Check your inbox for a reset link");
+      const response = await forgotMutation.mutateAsync(values);
+      setSubmittedEmail(values.email.trim());
+      toast.success(
+        response.message || "Password reset link sent to your email",
+      );
     } catch (error) {
       toast.error(
         getApiErrorMessage(error, "Unable to send reset instructions"),
@@ -49,12 +51,11 @@ export function ForgotPasswordForm() {
           <div className="mx-auto flex size-11 items-center justify-center rounded-full bg-primary/10 text-primary">
             <MailCheck className="size-5" />
           </div>
-          <h3 className="text-base font-semibold">Check your email</h3>
+          <h3 className="text-base font-semibold">Reset link sent</h3>
           <p className="text-xs leading-relaxed text-muted-foreground">
-            If an account exists for{" "}
+            We&apos;ve sent a password reset link to{" "}
             <span className="font-medium text-foreground">{submittedEmail}</span>
-            , we&apos;ve sent instructions to reset your password. The link
-            remains active for 15 minutes.
+            . Check your inbox—the link remains active for 15 minutes.
           </p>
         </div>
 

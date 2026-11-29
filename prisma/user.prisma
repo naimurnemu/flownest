@@ -1,9 +1,17 @@
 model User {
-  id           Int     @id @default(autoincrement())
-  email        String  @unique @db.VarChar(255)
-  passwordHash String
-  fullName     String  @db.VarChar(100)
-  isActive     Boolean @default(true)
+  id               Int       @id @default(autoincrement())
+  email            String    @unique @db.VarChar(255)
+  passwordHash     String
+  refreshTokenHash String?   @db.VarChar(128)
+  fullName         String    @db.VarChar(100)
+  avatarUrl    String?   @db.Text
+  gender       String?   @db.VarChar(32)
+  dateOfBirth  DateTime? @db.Date
+  phone        String?   @db.VarChar(30)
+  jobTitle     String?   @db.VarChar(100)
+  location     String?   @db.VarChar(120)
+  bio          String?   @db.VarChar(500)
+  isActive     Boolean   @default(true)
 
   roleId Int
   role   Role @relation(fields: [roleId], references: [id])

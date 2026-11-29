@@ -1,10 +1,11 @@
 "use client";
 
-import { Avatar, AvatarFallback } from "../ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 
 export interface UserAvatarProps {
   fullName?: string | null;
   email?: string | null;
+  avatarUrl?: string | null;
   size?: "default" | "sm" | "lg";
   className?: string;
 }
@@ -22,11 +23,15 @@ function getInitials(fullName?: string | null, email?: string | null): string {
 export function UserAvatar({
   fullName,
   email,
+  avatarUrl,
   size = "default",
   className,
 }: UserAvatarProps) {
   return (
     <Avatar size={size} className={className}>
+      {avatarUrl ? (
+        <AvatarImage src={avatarUrl} alt={fullName || email || "User avatar"} />
+      ) : null}
       <AvatarFallback>{getInitials(fullName, email)}</AvatarFallback>
     </Avatar>
   );

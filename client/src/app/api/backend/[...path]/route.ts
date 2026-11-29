@@ -50,6 +50,11 @@ async function proxyToBackend(request: NextRequest, context: RouteContext) {
       responseHeaders.set("content-type", upstreamContentType);
     }
 
+    const setCookies = upstreamResponse.headers.getSetCookie?.() ?? [];
+    for (const cookieValue of setCookies) {
+      responseHeaders.append("set-cookie", cookieValue);
+    }
+
     return new NextResponse(responseText, {
       status: upstreamResponse.status,
       headers: responseHeaders,

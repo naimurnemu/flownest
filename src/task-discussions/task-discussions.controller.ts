@@ -56,6 +56,12 @@ export class TaskDiscussionsController {
     return this.discussionsService.removeComment(commentId, userId);
   }
 
+  @Get('activity')
+  @RequirePermissions('tasks:read')
+  findGlobalActivity(@CurrentUser('id') userId: number) {
+    return this.discussionsService.findGlobalActivity(userId);
+  }
+
   @Get('tasks/:taskId/activity')
   @RequirePermissions('tasks:read')
   findActivity(

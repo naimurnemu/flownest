@@ -19,7 +19,7 @@ import { APP_GUARD } from '@nestjs/core';
       useFactory: (config: ConfigService) => ({
         secret: config.getOrThrow<string>('JWT_SECRET'),
         signOptions: {
-          expiresIn: Number(config.get('JWT_EXPIRES_IN') ?? 86400),
+          expiresIn: Number(config.get('JWT_EXPIRES_IN') ?? 900),
         },
       }),
     }),
