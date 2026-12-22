@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { Bell, LogOut, PanelLeft, Settings } from "lucide-react";
-import { UserAvatar } from "../shared/user-avatar";
-import { Badge } from "../ui/badge";
-import { Button } from "../ui/button";
+import Link from 'next/link';
+import { Bell, LogOut, PanelLeft, Settings } from 'lucide-react';
+import { UserAvatar } from '../shared/user-avatar';
+import { Badge } from '../ui/badge';
+import { Button } from '../ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,8 +13,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "../ui/dropdown-menu";
-import type { SidebarUserSummary } from "./app-sidebar";
+} from '../ui/dropdown-menu';
+import type { SidebarUserSummary } from './app-sidebar';
 
 export interface AppHeaderProps {
   user?: SidebarUserSummary | null;
@@ -45,14 +45,17 @@ export function AppHeader({
       </div>
 
       <div className="flex items-center gap-2.5">
-        <Link href="/notifications">
-          <Button variant="outline" size="sm">
-            <Bell className="size-4" />
-            <span className="hidden sm:inline">Notifications</span>
-            {unreadNotificationsCount > 0 && (
-              <Badge>{unreadNotificationsCount}</Badge>
-            )}
+        <Link href="/notifications" className="relative">
+          <Button variant="link" size="icon">
+            <Bell className="size-6" />
           </Button>
+          <div className="hidden sm:inline absolute top-[-5] right-[-2]">
+            {unreadNotificationsCount > 0 && (
+              <Badge variant="default" className="rounded-full text-xs px-1 bg-red-600">
+                {unreadNotificationsCount}
+              </Badge>
+            )}
+          </div>
         </Link>
 
         {user && (

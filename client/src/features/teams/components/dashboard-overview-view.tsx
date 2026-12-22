@@ -231,7 +231,6 @@ export function DashboardOverviewView() {
                   {runningTasks.length}
                 </CardTitle>
               </div>
-              
             </CardHeader>
 
             <CardContent className="relative pt-0">
@@ -366,6 +365,31 @@ export function DashboardOverviewView() {
         </div>
       )}
 
+      {canReadTeams && (
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-semibold">Your Teams</h2>
+            <div className="flex items-center gap-2">
+              {canCreateTeam && (
+                <Link href={APP_ROUTES.teams.create}>
+                  <Button size="sm">
+                    <Plus className="size-4" />
+                    <span>New Team</span>
+                  </Button>
+                </Link>
+              )}
+              <Link href={APP_ROUTES.teams.list}>
+                <Button variant="outline" size="sm">
+                  <span>All Teams</span>
+                </Button>
+              </Link>
+            </div>
+          </div>
+
+          <TeamsListView />
+        </section>
+      )}
+
       {pendingInvitations.length > 0 && (
         <section className="space-y-3">
           <div className="flex items-center justify-between">
@@ -403,31 +427,6 @@ export function DashboardOverviewView() {
               </Card>
             ))}
           </div>
-        </section>
-      )}
-
-      {canReadTeams && (
-        <section className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Your Teams</h2>
-            <div className="flex items-center gap-2">
-              {canCreateTeam && (
-                <Link href={APP_ROUTES.teams.create}>
-                  <Button size="sm">
-                    <Plus className="size-4" />
-                    <span>New Team</span>
-                  </Button>
-                </Link>
-              )}
-              <Link href={APP_ROUTES.teams.list}>
-                <Button variant="outline" size="sm">
-                  <span>All Teams</span>
-                </Button>
-              </Link>
-            </div>
-          </div>
-
-          <TeamsListView />
         </section>
       )}
     </div>

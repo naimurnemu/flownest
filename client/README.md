@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FlowNest Client
 
-## Getting Started
+The frontend workspace application for **FlowNest**, built with **Next.js 16 (App Router + Turbopack + Cache Components)**, **React 19**, **Tailwind CSS v4**, **shadcn/ui (`base-luma`)**, **TanStack Query v5**, and **Redux Toolkit**.
 
-First, run the development server:
+> **Completion Status**: All public auth flows, workspace dashboards, team/project/task views, real-time notifications, profile settings, and separated administration pages are implemented and verified with `next build` (29 routes).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## Documentation
+
+- [Root README](../readme.md) — Full-stack overview & repository guide
+- [Documentation Hub](../docs/README.md) — Full part-by-part engineering docs
+- [Client Architecture & State](../docs/client/architecture-and-state.md) — Next.js 16 App Router, Cache Components, TanStack Query & Redux
+- [Client Auth Scheduler & UI Flows](../docs/client/auth-and-ui-flows.md) — Pre-15m proactive refresh, single-flight retry, Socket sync & Admin suite
+- [Backend API & Realtime](../docs/backend/api-and-realtime.md) — NestJS REST endpoints & WebSocket contract
+- [Database Schema Overview](../docs/database/schema-overview.md) — PostgreSQL & Prisma ER diagram
+
+---
+
+## Frontend System Design (SD)
+
+```mermaid
+flowchart TD
+  Pages["App Router Pages ((public) & (dashboard))"] --> Features["Feature Modules (features/*)"]
+  Features --> Query["TanStack Query v5 (Server State)"]
+  Features --> Redux["Redux Toolkit (UI & Preferences)"]
+  Features --> Forms["React Hook Form + Zod"]
+  Query --> Axios["Axios Client + Single-Flight Refresh"]
+  Scheduler["useProactiveTokenRefresh (T-2m before 15m expiry)"] --> Axios
+  Axios -->|"/api/v1/* rewrite"| Backend["NestJS API (:5000)"]
+  Socket["Socket.IO Client (/notifications)"] -->|"Token-synced auth"| Backend
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Client Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+client/src/
+├── app/                   # Routes: /, (public)/*, (dashboard)/*, admin/*, api/backend/*
+├── components/            # layouts/ (Sidebar, Header, Shell), shared/, ui/ (shadcn base-luma)
+├── features/              # auth, users, teams, invitations, projects, tasks, comments, notifications, activity
+├── hooks/                 # useDebounce, usePermissions
+├── lib/                   # api/ (Axios + single-flight refresh), auth/ (JWT session), socket/, constants/, utils/
+├── providers/             # AppProviders, QueryProvider, ReduxProvider
+├── store/                 # Redux store & slices (ui.slice, preferences.slice)
+└── types/                 # API DTOs & shared enums
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Quick Start
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+# Install dependencies
+pnpm install
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Start development server (http://localhost:3000)
+pnpm dev
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Production build & lint
+pnpm build
+pnpm lint
+```

@@ -1,126 +1,87 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# FlowNest
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+FlowNest is a full-stack collaborative team, project, and task management platform built with **NestJS**, **Prisma + PostgreSQL**, and **Next.js 16**. It supports role-based workspace governance, team invitations, nested tasks/subtasks, task discussions & audit logs, real-time notifications, transactional emails, and 15-minute access tokens with rotating refresh tokens.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+> **Completion Status**: Core platform is feature-complete and verified across both backend (`nest build`) and frontend (`next build`, 29 routes).
 
-## Description
+---
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Documentation
 
-## Project setup
+Full technical documentation is organized part-by-part inside [`docs/`](./docs/README.md):
 
-```bash
-$ pnpm install
+| Area | Part | Covers |
+| --- | --- | --- |
+| **Index** | [docs/README.md](./docs/README.md) | Complete documentation map |
+| **Architecture** | [System Design](./docs/architecture/system-design.md) · [Security & Auth](./docs/architecture/security-and-auth.md) | Topology, request/WebSocket flows, 15m/7d token rotation, 16 RBAC permissions |
+| **Database** | [Schema Overview](./docs/database/schema-overview.md) · [Models & Seeding](./docs/database/models-reference.md) | PostgreSQL ER diagram, 13 Prisma models, enums, indexes, cascade rules |
+| **Backend (Main)** | [Modules & Pipeline](./docs/backend/modules-and-pipeline.md) · [API & Realtime](./docs/backend/api-and-realtime.md) | NestJS ESM modules, guards, mail service, REST & Socket.IO `/notifications` |
+| **Frontend (Client)** | [Architecture & State](./docs/client/architecture-and-state.md) · [Auth & UI Flows](./docs/client/auth-and-ui-flows.md) | Next.js 16 App Router, TanStack Query + Redux, proactive refresh, Admin suite |
+| **Client README** | [client/README.md](./client/README.md) | Frontend quick start, client SD, and directory overview |
+
+---
+
+## System Design (SD)
+
+```mermaid
+flowchart LR
+  User["Browser (Next.js 16 Client)"] -->|"REST (/api/v1/*)"| Proxy["Next.js Rewrite / Proxy"]
+  User <-->|"Socket.IO (/notifications)"| WS["NestJS NotificationsGateway"]
+  Proxy -->|"Bearer JWT + HttpOnly Cookie"| API["NestJS REST API (/api/v1)"]
+  API -->|"JwtAuthGuard + PermissionGuard"| Modules["Domain Modules"]
+  Modules -->|"Prisma 7 (@prisma/adapter-pg)"| DB[("PostgreSQL")]
+  Modules -->|"@nestjs/mail (SMTP / Log)"| Mail["Email Delivery"]
+  Modules -->|"Emit notification:new"| WS
 ```
 
-## Compile and run the project
+### Core Flows
 
-```bash
-# development
-$ pnpm run start
+1. **Auth & Session Lifecycle**: `login` / `register` issues a **15-minute** access token + **7-day** rotating refresh token (`HttpOnly` cookie + JSON). The client proactively refreshes 2 minutes before expiry and deduplicates concurrent `401` retries.
+2. **Role & Permission Model**: Built-in `admin`, `manager`, and `member` tiers plus custom roles. Admins govern users, managers, admins, all teams, all projects, global activities, and the 4-column permission matrix.
+3. **Workspace Delivery**: Managers create teams and invite registered users; teams own projects; projects organize tasks, nested subtasks, comments, edit diffs, and activity timelines.
 
-# watch mode
-$ pnpm run start:dev
+---
 
-# production mode
-$ pnpm run start:prod
+## Repository Structure
+
+```text
+flownest/
+├── docs/                  # Architecture & technical documentation (db, backend, client)
+├── prisma/                # Modular Prisma schema files & migrations (13 models)
+├── scripts/               # Seed scripts for roles/permissions & default users
+├── src/                   # NestJS backend API (ESM, global /api/v1 prefix)
+│   ├── access-control/    # Roles & permissions management
+│   ├── auth/              # JWT auth, refresh rotation, profile, password reset
+│   ├── authorization/     # Permission decorator & guard
+│   ├── common/            # ResponseInterceptor, HttpExceptionFilter, middleware
+│   ├── config/            # Joi environment validation
+│   ├── invitations/       # Team invitations & response handling
+│   ├── mail/              # @nestjs/mail welcome & password reset emails
+│   ├── notifications/     # Notification inbox + Socket.IO /notifications gateway
+│   ├── prisma/            # PrismaService & module
+│   ├── projects/          # Team & global project management
+│   ├── task-discussions/  # Task comments & activity timelines
+│   ├── tasks/             # Tasks, subtasks, and field-level edit history
+│   ├── teams/             # Team management & member lookup
+│   └── users/             # Admin user provisioning, role updates, & removal
+└── client/                # Next.js 16 App Router frontend (see client/README.md)
 ```
 
-## Run tests
+---
+
+## Quick Start
 
 ```bash
-# unit tests
-$ pnpm run test
+# 1. Install backend dependencies & configure .env (see .env.example)
+pnpm install
+npx prisma db push
+npx prisma generate
+pnpm run seed
 
-# e2e tests
-$ pnpm run test:e2e
+# 2. Run NestJS backend (http://localhost:5000)
+pnpm run start:dev
 
-# test coverage
-$ pnpm run test:cov
+# 3. Install & run Next.js frontend (http://localhost:3000)
+pnpm --dir client install
+pnpm --dir client dev
 ```
-
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Observability
-
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
-
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-This project is already instrumented. To connect it, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
-
-```bash
-$ npx @nestjs/observe link
-```
-
-It writes the app key and secret into `.env` and makes every `nest start` script (`start`, `start:dev`, `start:debug`) load it. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
-
-Or do it by hand: create an application and an API key at [observe.nestjs.com](https://observe.nestjs.com), and set the pair as `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment the app runs in.
-
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
