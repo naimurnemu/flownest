@@ -51,7 +51,7 @@ export type TaskMinAggregateOutputType = {
   title: string | null
   description: string | null
   feature: string | null
-  status: $Enums.TaskStatus | null
+  status: string | null
   priority: $Enums.TaskPriority | null
   teamId: number | null
   projectId: number | null
@@ -68,7 +68,7 @@ export type TaskMaxAggregateOutputType = {
   title: string | null
   description: string | null
   feature: string | null
-  status: $Enums.TaskStatus | null
+  status: string | null
   priority: $Enums.TaskPriority | null
   teamId: number | null
   projectId: number | null
@@ -265,7 +265,7 @@ export type TaskGroupByOutputType = {
   description: string | null
   feature: string | null
   labels: string[]
-  status: $Enums.TaskStatus
+  status: string
   priority: $Enums.TaskPriority
   teamId: number
   projectId: number
@@ -306,7 +306,7 @@ export type TaskWhereInput = {
   description?: Prisma.StringNullableFilter<"Task"> | string | null
   feature?: Prisma.StringNullableFilter<"Task"> | string | null
   labels?: Prisma.StringNullableListFilter<"Task">
-  status?: Prisma.EnumTaskStatusFilter<"Task"> | $Enums.TaskStatus
+  status?: Prisma.StringFilter<"Task"> | string
   priority?: Prisma.EnumTaskPriorityFilter<"Task"> | $Enums.TaskPriority
   teamId?: Prisma.IntFilter<"Task"> | number
   projectId?: Prisma.IntFilter<"Task"> | number
@@ -365,7 +365,7 @@ export type TaskWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"Task"> | string | null
   feature?: Prisma.StringNullableFilter<"Task"> | string | null
   labels?: Prisma.StringNullableListFilter<"Task">
-  status?: Prisma.EnumTaskStatusFilter<"Task"> | $Enums.TaskStatus
+  status?: Prisma.StringFilter<"Task"> | string
   priority?: Prisma.EnumTaskPriorityFilter<"Task"> | $Enums.TaskPriority
   teamId?: Prisma.IntFilter<"Task"> | number
   projectId?: Prisma.IntFilter<"Task"> | number
@@ -419,7 +419,7 @@ export type TaskScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"Task"> | string | null
   feature?: Prisma.StringNullableWithAggregatesFilter<"Task"> | string | null
   labels?: Prisma.StringNullableListFilter<"Task">
-  status?: Prisma.EnumTaskStatusWithAggregatesFilter<"Task"> | $Enums.TaskStatus
+  status?: Prisma.StringWithAggregatesFilter<"Task"> | string
   priority?: Prisma.EnumTaskPriorityWithAggregatesFilter<"Task"> | $Enums.TaskPriority
   teamId?: Prisma.IntWithAggregatesFilter<"Task"> | number
   projectId?: Prisma.IntWithAggregatesFilter<"Task"> | number
@@ -436,7 +436,7 @@ export type TaskCreateInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -458,7 +458,7 @@ export type TaskUncheckedCreateInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   teamId: number
   projectId: number
@@ -479,7 +479,7 @@ export type TaskUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -501,7 +501,7 @@ export type TaskUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -523,7 +523,7 @@ export type TaskCreateManyInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   teamId: number
   projectId: number
@@ -540,7 +540,7 @@ export type TaskUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -552,7 +552,7 @@ export type TaskUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -733,10 +733,6 @@ export type TaskUncheckedCreateNestedManyWithoutParentTaskInput = {
 export type TaskUpdatelabelsInput = {
   set?: string[]
   push?: string | string[]
-}
-
-export type EnumTaskStatusFieldUpdateOperationsInput = {
-  set?: $Enums.TaskStatus
 }
 
 export type EnumTaskPriorityFieldUpdateOperationsInput = {
@@ -1004,7 +1000,7 @@ export type TaskCreateWithoutProjectInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1025,7 +1021,7 @@ export type TaskUncheckedCreateWithoutProjectInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   teamId: number
   parentTaskId?: number | null
@@ -1075,7 +1071,7 @@ export type TaskScalarWhereInput = {
   description?: Prisma.StringNullableFilter<"Task"> | string | null
   feature?: Prisma.StringNullableFilter<"Task"> | string | null
   labels?: Prisma.StringNullableListFilter<"Task">
-  status?: Prisma.EnumTaskStatusFilter<"Task"> | $Enums.TaskStatus
+  status?: Prisma.StringFilter<"Task"> | string
   priority?: Prisma.EnumTaskPriorityFilter<"Task"> | $Enums.TaskPriority
   teamId?: Prisma.IntFilter<"Task"> | number
   projectId?: Prisma.IntFilter<"Task"> | number
@@ -1092,7 +1088,7 @@ export type TaskCreateWithoutSubTasksInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1113,7 +1109,7 @@ export type TaskUncheckedCreateWithoutSubTasksInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   teamId: number
   projectId: number
@@ -1138,7 +1134,7 @@ export type TaskCreateWithoutParentTaskInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1159,7 +1155,7 @@ export type TaskUncheckedCreateWithoutParentTaskInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   teamId: number
   projectId: number
@@ -1200,7 +1196,7 @@ export type TaskUpdateWithoutSubTasksInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1221,7 +1217,7 @@ export type TaskUncheckedUpdateWithoutSubTasksInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1257,7 +1253,7 @@ export type TaskCreateWithoutActivitiesInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1278,7 +1274,7 @@ export type TaskUncheckedCreateWithoutActivitiesInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   teamId: number
   projectId: number
@@ -1314,7 +1310,7 @@ export type TaskUpdateWithoutActivitiesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1335,7 +1331,7 @@ export type TaskUncheckedUpdateWithoutActivitiesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1355,7 +1351,7 @@ export type TaskCreateWithoutCommentsInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1376,7 +1372,7 @@ export type TaskUncheckedCreateWithoutCommentsInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   teamId: number
   projectId: number
@@ -1412,7 +1408,7 @@ export type TaskUpdateWithoutCommentsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1433,7 +1429,7 @@ export type TaskUncheckedUpdateWithoutCommentsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1453,7 +1449,7 @@ export type TaskCreateWithoutEditsInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1474,7 +1470,7 @@ export type TaskUncheckedCreateWithoutEditsInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   teamId: number
   projectId: number
@@ -1510,7 +1506,7 @@ export type TaskUpdateWithoutEditsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1531,7 +1527,7 @@ export type TaskUncheckedUpdateWithoutEditsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1551,7 +1547,7 @@ export type TaskCreateWithoutTeamInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1572,7 +1568,7 @@ export type TaskUncheckedCreateWithoutTeamInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   projectId: number
   parentTaskId?: number | null
@@ -1618,7 +1614,7 @@ export type TaskCreateWithoutCreatorInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1639,7 +1635,7 @@ export type TaskUncheckedCreateWithoutCreatorInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   teamId: number
   projectId: number
@@ -1669,7 +1665,7 @@ export type TaskCreateWithoutAssigneeInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1690,7 +1686,7 @@ export type TaskUncheckedCreateWithoutAssigneeInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   teamId: number
   projectId: number
@@ -1720,7 +1716,7 @@ export type TaskCreateWithoutLastEditedByInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1741,7 +1737,7 @@ export type TaskUncheckedCreateWithoutLastEditedByInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   teamId: number
   projectId: number
@@ -1820,7 +1816,7 @@ export type TaskCreateManyProjectInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   teamId: number
   parentTaskId?: number | null
@@ -1836,7 +1832,7 @@ export type TaskUpdateWithoutProjectInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1857,7 +1853,7 @@ export type TaskUncheckedUpdateWithoutProjectInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   parentTaskId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1878,7 +1874,7 @@ export type TaskUncheckedUpdateManyWithoutProjectInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   parentTaskId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1895,7 +1891,7 @@ export type TaskCreateManyParentTaskInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   teamId: number
   projectId: number
@@ -1911,7 +1907,7 @@ export type TaskUpdateWithoutParentTaskInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1932,7 +1928,7 @@ export type TaskUncheckedUpdateWithoutParentTaskInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1953,7 +1949,7 @@ export type TaskUncheckedUpdateManyWithoutParentTaskInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1970,7 +1966,7 @@ export type TaskCreateManyTeamInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   projectId: number
   parentTaskId?: number | null
@@ -1986,7 +1982,7 @@ export type TaskUpdateWithoutTeamInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2007,7 +2003,7 @@ export type TaskUncheckedUpdateWithoutTeamInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
   parentTaskId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2028,7 +2024,7 @@ export type TaskUncheckedUpdateManyWithoutTeamInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
   parentTaskId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -2045,7 +2041,7 @@ export type TaskCreateManyCreatorInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   teamId: number
   projectId: number
@@ -2062,7 +2058,7 @@ export type TaskCreateManyAssigneeInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   teamId: number
   projectId: number
@@ -2079,7 +2075,7 @@ export type TaskCreateManyLastEditedByInput = {
   description?: string | null
   feature?: string | null
   labels?: Prisma.TaskCreatelabelsInput | string[]
-  status?: $Enums.TaskStatus
+  status?: string
   priority?: $Enums.TaskPriority
   teamId: number
   projectId: number
@@ -2095,7 +2091,7 @@ export type TaskUpdateWithoutCreatorInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2116,7 +2112,7 @@ export type TaskUncheckedUpdateWithoutCreatorInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2137,7 +2133,7 @@ export type TaskUncheckedUpdateManyWithoutCreatorInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2153,7 +2149,7 @@ export type TaskUpdateWithoutAssigneeInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2174,7 +2170,7 @@ export type TaskUncheckedUpdateWithoutAssigneeInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2195,7 +2191,7 @@ export type TaskUncheckedUpdateManyWithoutAssigneeInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2211,7 +2207,7 @@ export type TaskUpdateWithoutLastEditedByInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -2232,7 +2228,7 @@ export type TaskUncheckedUpdateWithoutLastEditedByInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2253,7 +2249,7 @@ export type TaskUncheckedUpdateManyWithoutLastEditedByInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   labels?: Prisma.TaskUpdatelabelsInput | string[]
-  status?: Prisma.EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumTaskPriorityFieldUpdateOperationsInput | $Enums.TaskPriority
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   projectId?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2468,7 +2464,7 @@ export type $TaskPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     description: string | null
     feature: string | null
     labels: string[]
-    status: $Enums.TaskStatus
+    status: string
     priority: $Enums.TaskPriority
     teamId: number
     projectId: number
@@ -2916,7 +2912,7 @@ export interface TaskFieldRefs {
   readonly description: Prisma.FieldRef<"Task", 'String'>
   readonly feature: Prisma.FieldRef<"Task", 'String'>
   readonly labels: Prisma.FieldRef<"Task", 'String[]'>
-  readonly status: Prisma.FieldRef<"Task", 'TaskStatus'>
+  readonly status: Prisma.FieldRef<"Task", 'String'>
   readonly priority: Prisma.FieldRef<"Task", 'TaskPriority'>
   readonly teamId: Prisma.FieldRef<"Task", 'Int'>
   readonly projectId: Prisma.FieldRef<"Task", 'Int'>

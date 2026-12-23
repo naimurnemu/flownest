@@ -45,19 +45,15 @@ import {
   setTaskSearchQuery,
   setTaskStatusFilter,
 } from "@/store/slices/ui.slice";
-import type { TaskPriority, TaskStatus } from "@/types/common";
+import {
+  DEFAULT_BOARD_SECTIONS,
+  formatTaskStatus,
+  type TaskPriority,
+  type TaskStatus,
+} from "@/types/common";
 import { useDeleteTask, useProjectTasks } from "../hooks/use-tasks";
 import type { TaskRecord } from "../types/tasks.types";
 import { TaskFormDialog } from "./task-form-dialog";
-
-const FILTER_STATUSES: Array<TaskStatus | "ALL"> = [
-  "ALL",
-  "TODO",
-  "IN_PROGRESS",
-  "REVIEW",
-  "DONE",
-  "CANCELLED",
-];
 
 const FILTER_PRIORITIES: Array<TaskPriority | "ALL"> = [
   "ALL",
@@ -66,14 +62,6 @@ const FILTER_PRIORITIES: Array<TaskPriority | "ALL"> = [
   "HIGH",
   "URGENT",
 ];
-
-const STATUS_LABELS: Record<TaskStatus, string> = {
-  TODO: "To Do",
-  IN_PROGRESS: "In Progress",
-  REVIEW: "In Review",
-  DONE: "Done",
-  CANCELLED: "Cancelled",
-};
 
 const PRIORITY_LABELS: Record<TaskPriority, string> = {
   LOW: "Low",
@@ -128,9 +116,24 @@ export function ProjectTasksView({ projectId }: { projectId: number }) {
     (isManager && Boolean(teamQuery.data && teamQuery.data.managerId === user?.id));
 
   const allTasks = tasksQuery.data ?? [];
+  const filterStatuses: string[] = [
+    "ALL",
+    ...Array.from(
+      new Set([
+        ...(teamQuery.data?.boardSections?.length
+          ? teamQuery.data.boardSections
+          : DEFAULT_BOARD_SECTIONS),
+        ...allTasks.map((t) => formatTaskStatus(t.status)),
+      ]),
+    ),
+  ];
+
   const filteredTasks = allTasks.filter((task) => {
+    const displayStatus = formatTaskStatus(task.status);
     const matchesStatus =
-      taskStatusFilter === "ALL" || task.status === taskStatusFilter;
+      taskStatusFilter === "ALL" ||
+      task.status === taskStatusFilter ||
+      displayStatus === taskStatusFilter;
     const matchesPriority =
       taskPriorityFilter === "ALL" || task.priority === taskPriorityFilter;
     const q = debouncedSearch.trim().toLowerCase();
@@ -183,12 +186,16 @@ export function ProjectTasksView({ projectId }: { projectId: number }) {
             }}
           >
             <SelectTrigger className="w-40">
-              <SelectValue />
+              <SelectValue>
+                {taskStatusFilter === "ALL"
+                  ? "All Sections"
+                  : formatTaskStatus(taskStatusFilter)}
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
-              {FILTER_STATUSES.map((st) => (
+              {filterStatuses.map((st) => (
                 <SelectItem key={st} value={st}>
-                  {st === "ALL" ? "All Statuses" : STATUS_LABELS[st]}
+                  {st === "ALL" ? "All Sections" : st}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -250,7 +257,7 @@ export function ProjectTasksView({ projectId }: { projectId: number }) {
                         {task.title}
                       </Link>
                       <Badge variant="outline">
-                        {STATUS_LABELS[task.status] ?? task.status}
+                        {formatTaskStatus(task.status)}
                       </Badge>
                       <Badge
                         variant={
@@ -358,7 +365,7 @@ export function ProjectTasksView({ projectId }: { projectId: number }) {
                               {sub.assignee?.fullName ?? "Unassigned"}
                             </span>
                             <Badge variant="outline" className="text-[11px]">
-                              {STATUS_LABELS[sub.status] ?? sub.status}
+                              {formatTaskStatus(sub.status)}
                             </Badge>
                           </div>
                         </div>

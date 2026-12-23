@@ -14,10 +14,11 @@ enum NotificationType {
 }
 
 model Team {
-  id          Int     @id @default(autoincrement())
-  name        String  @db.VarChar(100)
-  description String?
-  managerId   Int
+  id            Int      @id @default(autoincrement())
+  name          String   @db.VarChar(100)
+  description   String?
+  boardSections String[] @default(["To Do", "In Progress", "In Review", "Done"])
+  managerId     Int
 
   manager     User             @relation("TeamManager", fields: [managerId], references: [id], onDelete: Restrict)
   members     TeamMember[]

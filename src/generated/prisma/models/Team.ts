@@ -58,6 +58,7 @@ export type TeamCountAggregateOutputType = {
   id: number
   name: number
   description: number
+  boardSections: number
   managerId: number
   createdAt: number
   updatedAt: number
@@ -97,6 +98,7 @@ export type TeamCountAggregateInputType = {
   id?: true
   name?: true
   description?: true
+  boardSections?: true
   managerId?: true
   createdAt?: true
   updatedAt?: true
@@ -193,6 +195,7 @@ export type TeamGroupByOutputType = {
   id: number
   name: string
   description: string | null
+  boardSections: string[]
   managerId: number
   createdAt: Date
   updatedAt: Date
@@ -225,6 +228,7 @@ export type TeamWhereInput = {
   id?: Prisma.IntFilter<"Team"> | number
   name?: Prisma.StringFilter<"Team"> | string
   description?: Prisma.StringNullableFilter<"Team"> | string | null
+  boardSections?: Prisma.StringNullableListFilter<"Team">
   managerId?: Prisma.IntFilter<"Team"> | number
   createdAt?: Prisma.DateTimeFilter<"Team"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Team"> | Date | string
@@ -239,6 +243,7 @@ export type TeamOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  boardSections?: Prisma.SortOrder
   managerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -256,6 +261,7 @@ export type TeamWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.TeamWhereInput | Prisma.TeamWhereInput[]
   name?: Prisma.StringFilter<"Team"> | string
   description?: Prisma.StringNullableFilter<"Team"> | string | null
+  boardSections?: Prisma.StringNullableListFilter<"Team">
   managerId?: Prisma.IntFilter<"Team"> | number
   createdAt?: Prisma.DateTimeFilter<"Team"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Team"> | Date | string
@@ -270,6 +276,7 @@ export type TeamOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  boardSections?: Prisma.SortOrder
   managerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -287,6 +294,7 @@ export type TeamScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Team"> | number
   name?: Prisma.StringWithAggregatesFilter<"Team"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Team"> | string | null
+  boardSections?: Prisma.StringNullableListFilter<"Team">
   managerId?: Prisma.IntWithAggregatesFilter<"Team"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Team"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Team"> | Date | string
@@ -295,6 +303,7 @@ export type TeamScalarWhereWithAggregatesInput = {
 export type TeamCreateInput = {
   name: string
   description?: string | null
+  boardSections?: Prisma.TeamCreateboardSectionsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   manager: Prisma.UserCreateNestedOneWithoutManagedTeamsInput
@@ -308,6 +317,7 @@ export type TeamUncheckedCreateInput = {
   id?: number
   name: string
   description?: string | null
+  boardSections?: Prisma.TeamCreateboardSectionsInput | string[]
   managerId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -320,6 +330,7 @@ export type TeamUncheckedCreateInput = {
 export type TeamUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boardSections?: Prisma.TeamUpdateboardSectionsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   manager?: Prisma.UserUpdateOneRequiredWithoutManagedTeamsNestedInput
@@ -333,6 +344,7 @@ export type TeamUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boardSections?: Prisma.TeamUpdateboardSectionsInput | string[]
   managerId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -346,6 +358,7 @@ export type TeamCreateManyInput = {
   id?: number
   name: string
   description?: string | null
+  boardSections?: Prisma.TeamCreateboardSectionsInput | string[]
   managerId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -354,6 +367,7 @@ export type TeamCreateManyInput = {
 export type TeamUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boardSections?: Prisma.TeamUpdateboardSectionsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -362,6 +376,7 @@ export type TeamUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boardSections?: Prisma.TeamUpdateboardSectionsInput | string[]
   managerId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -376,6 +391,7 @@ export type TeamCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  boardSections?: Prisma.SortOrder
   managerId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -445,6 +461,15 @@ export type TeamUpdateOneRequiredWithoutTasksNestedInput = {
   upsert?: Prisma.TeamUpsertWithoutTasksInput
   connect?: Prisma.TeamWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.TeamUpdateToOneWithWhereWithoutTasksInput, Prisma.TeamUpdateWithoutTasksInput>, Prisma.TeamUncheckedUpdateWithoutTasksInput>
+}
+
+export type TeamCreateboardSectionsInput = {
+  set: string[]
+}
+
+export type TeamUpdateboardSectionsInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type TeamCreateNestedOneWithoutInvitationsInput = {
@@ -520,6 +545,7 @@ export type TeamUncheckedUpdateManyWithoutManagerNestedInput = {
 export type TeamCreateWithoutProjectsInput = {
   name: string
   description?: string | null
+  boardSections?: Prisma.TeamCreateboardSectionsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   manager: Prisma.UserCreateNestedOneWithoutManagedTeamsInput
@@ -532,6 +558,7 @@ export type TeamUncheckedCreateWithoutProjectsInput = {
   id?: number
   name: string
   description?: string | null
+  boardSections?: Prisma.TeamCreateboardSectionsInput | string[]
   managerId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -559,6 +586,7 @@ export type TeamUpdateToOneWithWhereWithoutProjectsInput = {
 export type TeamUpdateWithoutProjectsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boardSections?: Prisma.TeamUpdateboardSectionsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   manager?: Prisma.UserUpdateOneRequiredWithoutManagedTeamsNestedInput
@@ -571,6 +599,7 @@ export type TeamUncheckedUpdateWithoutProjectsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boardSections?: Prisma.TeamUpdateboardSectionsInput | string[]
   managerId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -582,6 +611,7 @@ export type TeamUncheckedUpdateWithoutProjectsInput = {
 export type TeamCreateWithoutTasksInput = {
   name: string
   description?: string | null
+  boardSections?: Prisma.TeamCreateboardSectionsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   manager: Prisma.UserCreateNestedOneWithoutManagedTeamsInput
@@ -594,6 +624,7 @@ export type TeamUncheckedCreateWithoutTasksInput = {
   id?: number
   name: string
   description?: string | null
+  boardSections?: Prisma.TeamCreateboardSectionsInput | string[]
   managerId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -621,6 +652,7 @@ export type TeamUpdateToOneWithWhereWithoutTasksInput = {
 export type TeamUpdateWithoutTasksInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boardSections?: Prisma.TeamUpdateboardSectionsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   manager?: Prisma.UserUpdateOneRequiredWithoutManagedTeamsNestedInput
@@ -633,6 +665,7 @@ export type TeamUncheckedUpdateWithoutTasksInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boardSections?: Prisma.TeamUpdateboardSectionsInput | string[]
   managerId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -644,6 +677,7 @@ export type TeamUncheckedUpdateWithoutTasksInput = {
 export type TeamCreateWithoutInvitationsInput = {
   name: string
   description?: string | null
+  boardSections?: Prisma.TeamCreateboardSectionsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   manager: Prisma.UserCreateNestedOneWithoutManagedTeamsInput
@@ -656,6 +690,7 @@ export type TeamUncheckedCreateWithoutInvitationsInput = {
   id?: number
   name: string
   description?: string | null
+  boardSections?: Prisma.TeamCreateboardSectionsInput | string[]
   managerId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -683,6 +718,7 @@ export type TeamUpdateToOneWithWhereWithoutInvitationsInput = {
 export type TeamUpdateWithoutInvitationsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boardSections?: Prisma.TeamUpdateboardSectionsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   manager?: Prisma.UserUpdateOneRequiredWithoutManagedTeamsNestedInput
@@ -695,6 +731,7 @@ export type TeamUncheckedUpdateWithoutInvitationsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boardSections?: Prisma.TeamUpdateboardSectionsInput | string[]
   managerId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -706,6 +743,7 @@ export type TeamUncheckedUpdateWithoutInvitationsInput = {
 export type TeamCreateWithoutMembersInput = {
   name: string
   description?: string | null
+  boardSections?: Prisma.TeamCreateboardSectionsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   manager: Prisma.UserCreateNestedOneWithoutManagedTeamsInput
@@ -718,6 +756,7 @@ export type TeamUncheckedCreateWithoutMembersInput = {
   id?: number
   name: string
   description?: string | null
+  boardSections?: Prisma.TeamCreateboardSectionsInput | string[]
   managerId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -745,6 +784,7 @@ export type TeamUpdateToOneWithWhereWithoutMembersInput = {
 export type TeamUpdateWithoutMembersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boardSections?: Prisma.TeamUpdateboardSectionsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   manager?: Prisma.UserUpdateOneRequiredWithoutManagedTeamsNestedInput
@@ -757,6 +797,7 @@ export type TeamUncheckedUpdateWithoutMembersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boardSections?: Prisma.TeamUpdateboardSectionsInput | string[]
   managerId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -768,6 +809,7 @@ export type TeamUncheckedUpdateWithoutMembersInput = {
 export type TeamCreateWithoutManagerInput = {
   name: string
   description?: string | null
+  boardSections?: Prisma.TeamCreateboardSectionsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TeamMemberCreateNestedManyWithoutTeamInput
@@ -780,6 +822,7 @@ export type TeamUncheckedCreateWithoutManagerInput = {
   id?: number
   name: string
   description?: string | null
+  boardSections?: Prisma.TeamCreateboardSectionsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   members?: Prisma.TeamMemberUncheckedCreateNestedManyWithoutTeamInput
@@ -821,6 +864,7 @@ export type TeamScalarWhereInput = {
   id?: Prisma.IntFilter<"Team"> | number
   name?: Prisma.StringFilter<"Team"> | string
   description?: Prisma.StringNullableFilter<"Team"> | string | null
+  boardSections?: Prisma.StringNullableListFilter<"Team">
   managerId?: Prisma.IntFilter<"Team"> | number
   createdAt?: Prisma.DateTimeFilter<"Team"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Team"> | Date | string
@@ -830,6 +874,7 @@ export type TeamCreateManyManagerInput = {
   id?: number
   name: string
   description?: string | null
+  boardSections?: Prisma.TeamCreateboardSectionsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -837,6 +882,7 @@ export type TeamCreateManyManagerInput = {
 export type TeamUpdateWithoutManagerInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boardSections?: Prisma.TeamUpdateboardSectionsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TeamMemberUpdateManyWithoutTeamNestedInput
@@ -849,6 +895,7 @@ export type TeamUncheckedUpdateWithoutManagerInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boardSections?: Prisma.TeamUpdateboardSectionsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   members?: Prisma.TeamMemberUncheckedUpdateManyWithoutTeamNestedInput
@@ -861,6 +908,7 @@ export type TeamUncheckedUpdateManyWithoutManagerInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  boardSections?: Prisma.TeamUpdateboardSectionsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -927,6 +975,7 @@ export type TeamSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   id?: boolean
   name?: boolean
   description?: boolean
+  boardSections?: boolean
   managerId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -942,6 +991,7 @@ export type TeamSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   name?: boolean
   description?: boolean
+  boardSections?: boolean
   managerId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -952,6 +1002,7 @@ export type TeamSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   id?: boolean
   name?: boolean
   description?: boolean
+  boardSections?: boolean
   managerId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -962,12 +1013,13 @@ export type TeamSelectScalar = {
   id?: boolean
   name?: boolean
   description?: boolean
+  boardSections?: boolean
   managerId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TeamOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "managerId" | "createdAt" | "updatedAt", ExtArgs["result"]["team"]>
+export type TeamOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "boardSections" | "managerId" | "createdAt" | "updatedAt", ExtArgs["result"]["team"]>
 export type TeamInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   manager?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   members?: boolean | Prisma.Team$membersArgs<ExtArgs>
@@ -996,6 +1048,7 @@ export type $TeamPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     id: number
     name: string
     description: string | null
+    boardSections: string[]
     managerId: number
     createdAt: Date
     updatedAt: Date
@@ -1430,6 +1483,7 @@ export interface TeamFieldRefs {
   readonly id: Prisma.FieldRef<"Team", 'Int'>
   readonly name: Prisma.FieldRef<"Team", 'String'>
   readonly description: Prisma.FieldRef<"Team", 'String'>
+  readonly boardSections: Prisma.FieldRef<"Team", 'String[]'>
   readonly managerId: Prisma.FieldRef<"Team", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Team", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Team", 'DateTime'>

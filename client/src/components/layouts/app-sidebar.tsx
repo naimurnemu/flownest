@@ -8,6 +8,7 @@ import {
   Bell,
   Briefcase,
   FolderKanban,
+  Kanban,
   KeyRound,
   Layers,
   LayoutDashboard,
@@ -51,7 +52,8 @@ export function AppSidebar({
   const pathname = usePathname();
 
   const workspaceItems = [
-    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { href: "/overview", label: "Overview", icon: LayoutDashboard },
+    { href: "/dashboard", label: "Board", icon: Kanban },
     { href: "/teams", label: "Teams", icon: Users },
     { href: "/invitations", label: "Invitations", icon: Mail },
     {

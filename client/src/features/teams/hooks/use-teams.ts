@@ -3,7 +3,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { QUERY_KEYS } from "@/lib/constants/query-keys";
 import { teamsApi } from "../api/teams.api";
-import type { CreateTeamPayload } from "../types/teams.types";
+import type {
+  CreateTeamPayload,
+  UpdateTeamSectionsPayload,
+} from "../types/teams.types";
 
 export function useMyTeams(enabled = true) {
   return useQuery({
@@ -37,6 +40,27 @@ export function useCreateTeam() {
     mutationFn: (payload: CreateTeamPayload) => teamsApi.create(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.teams.all });
+    },
+  });
+}
+
+export function useUpdateTeamSections() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({
+      teamId,
+      payload,
+    }: {
+      teamId: number;
+      payload: UpdateTeamSectionsPayload;
+    }) => teamsApi.updateSections(teamId, payload),
+    onSuccess: (_data, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: QUERY_KEYS.teams.detail(variables.teamId),
+      });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.teams.mine() });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.projects.all });
     },
   });
 }

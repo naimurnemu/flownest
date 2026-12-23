@@ -34,6 +34,7 @@ export const API_ENDPOINTS = {
     mine: "/teams/mine",
     lookupUser: "/teams/users/lookup",
     detail: (teamId: number) => `/teams/${teamId}`,
+    updateSections: (teamId: number) => `/teams/${teamId}/sections`,
     removeMember: (teamId: number, userId: number) =>
       `/teams/${teamId}/members/${userId}`,
   },

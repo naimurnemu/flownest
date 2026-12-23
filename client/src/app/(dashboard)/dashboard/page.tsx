@@ -1,19 +1,11 @@
 import type { Metadata } from "next";
-import { PageContainer } from "@/components/layouts/page-container";
-import { DashboardOverviewView } from "@/features/teams";
+import { TasksBoardView } from "@/features/tasks";
 
 export const metadata: Metadata = {
-  title: "Dashboard | Flow Nest",
-  description: "Overview of your teams, projects, invitations, and notifications.",
+  title: "Board | FlowNest",
+  description: "Kanban task board across your active workspace projects.",
 };
 
-export default function DashboardPage() {
-  return (
-    <PageContainer
-      title="Dashboard"
-      description="Track your teams, active projects, pending invitations, and recent updates."
-    >
-      <DashboardOverviewView />
-    </PageContainer>
-  );
+export default function BoardPage() {
+  return <TasksBoardView />;
 }

@@ -6,6 +6,11 @@ export type TeamDetail = TeamDto & { members: TeamMemberDto[] };
 export interface CreateTeamPayload {
   name: string;
   description?: string;
+  boardSections: string[];
+}
+
+export interface UpdateTeamSectionsPayload {
+  boardSections: string[];
 }
 
 export interface LookedUpUser {

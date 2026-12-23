@@ -11,6 +11,16 @@ export const createTeamSchema = z.object({
     .trim()
     .max(500, "Description must be 500 characters or fewer")
     .optional(),
+  boardSections: z
+    .array(
+      z
+        .string()
+        .trim()
+        .min(1, "Section name cannot be empty")
+        .max(50, "Section name must be 50 characters or fewer"),
+    )
+    .min(1, "Add at least one board section for this team")
+    .max(15, "Maximum 15 board sections allowed"),
 });
 
 export type CreateTeamFormValues = z.infer<typeof createTeamSchema>;

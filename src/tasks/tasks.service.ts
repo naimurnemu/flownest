@@ -26,12 +26,12 @@ export class TasksService {
     if (await this.isAdminUser(userId)) {
       const team = await this.prisma.team.findUnique({
         where: { id: teamId },
-        select: { id: true },
+        select: { id: true, boardSections: true },
       });
       if (!team) {
         throw new NotFoundException('Project or task not found');
       }
-      return;
+      return team;
     }
 
     const team = await this.prisma.team.findFirst({
@@ -48,12 +48,15 @@ export class TasksService {
       },
       select: {
         id: true,
+        boardSections: true,
       },
     });
 
     if (!team) {
       throw new NotFoundException('Project or task not found');
     }
+
+    return team;
   }
 
   // Verify the user manages the team or is an admin.
@@ -154,8 +157,21 @@ export class TasksService {
     dto: CreateTaskDto,
     userId: number,
   ) {
-    await this.ensureTeamAccess(teamId, userId);
+    const team = await this.ensureTeamAccess(teamId, userId);
     await this.ensureProject(teamId, projectId);
+
+    const sections = team.boardSections ?? [];
+    const requestedStatus = dto.status?.trim();
+    if (
+      requestedStatus &&
+      sections.length > 0 &&
+      !sections.includes(requestedStatus)
+    ) {
+      throw new BadRequestException(
+        `Status must match one of this team's board sections (${sections.join(', ')})`,
+      );
+    }
+    const resolvedStatus = requestedStatus || sections[0] || 'To Do';
 
     // Check that an assignee belongs to the team.
     if (dto.assigneeId !== undefined) {
@@ -187,7 +203,7 @@ export class TasksService {
           description: dto.description,
           feature: dto.feature,
           labels: dto.labels ?? [],
-          status: dto.status,
+          status: resolvedStatus,
           priority: dto.priority,
           teamId,
           projectId,
@@ -201,6 +217,7 @@ export class TasksService {
               id: true,
               fullName: true,
               email: true,
+              avatarUrl: true,
             },
           },
           creator: {
@@ -251,6 +268,7 @@ export class TasksService {
             id: true,
             fullName: true,
             email: true,
+            avatarUrl: true,
           },
         },
         creator: {
@@ -304,6 +322,7 @@ export class TasksService {
             id: true,
             fullName: true,
             email: true,
+            avatarUrl: true,
           },
         },
         creator: {
@@ -361,10 +380,21 @@ export class TasksService {
       throw new NotFoundException('Task not found');
     }
 
-    await this.ensureTeamAccess(task.teamId, userId);
+    const team = await this.ensureTeamAccess(task.teamId, userId);
 
     // Current permission policy allows managers to edit tasks.
     await this.ensureTeamManager(task.teamId, userId);
+
+    if (dto.status !== undefined) {
+      const nextStatus = dto.status.trim();
+      const sections = team.boardSections ?? [];
+      if (sections.length > 0 && !sections.includes(nextStatus)) {
+        throw new BadRequestException(
+          `Status must match one of this team's board sections (${sections.join(', ')})`,
+        );
+      }
+      dto.status = nextStatus;
+    }
 
     if (dto.assigneeId !== undefined && dto.assigneeId !== null) {
       await this.ensureAssignee(task.teamId, dto.assigneeId);

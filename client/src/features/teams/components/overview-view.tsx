@@ -40,7 +40,11 @@ import { PERMISSIONS } from '@/lib/auth/permissions';
 import { QUERY_KEYS } from '@/lib/constants/query-keys';
 import { APP_ROUTES } from '@/lib/constants/routes';
 import { cn } from '@/lib/utils/cn';
-import type { InvitationAction } from '@/types/common';
+import {
+  isCancelledTaskStatus,
+  isCompletedTaskStatus,
+  type InvitationAction,
+} from '@/types/common';
 import { useMyTeams } from '../hooks/use-teams';
 import { TeamsListView } from './teams-list-view';
 
@@ -89,7 +93,7 @@ function StatusActionButton({
   );
 }
 
-export function DashboardOverviewView() {
+export function OverviewView() {
   const { data: user } = useCurrentUser();
   const { can, isAdmin, isManager } = usePermissions(user);
 
@@ -135,17 +139,19 @@ export function DashboardOverviewView() {
     return task.assigneeId === user.id || task.creatorId === user.id;
   });
 
-  const runningTasks = myScopedTasks.filter(
-    (task) =>
-      task.status === 'IN_PROGRESS' ||
-      task.status === 'REVIEW' ||
-      task.status === 'TODO',
+  const teamSectionsMap = new Map(
+    teams.map((t) => [t.id, t.boardSections ?? []]),
   );
-  const inProgressCount = runningTasks.filter(
-    (task) => task.status === 'IN_PROGRESS',
-  ).length;
-  const inReviewCount = runningTasks.filter(
-    (task) => task.status === 'REVIEW',
+
+  const runningTasks = myScopedTasks.filter((task) => {
+    const sections = teamSectionsMap.get(task.teamId);
+    return (
+      !isCancelledTaskStatus(task.status) &&
+      !isCompletedTaskStatus(task.status, sections)
+    );
+  });
+  const completedTasksCount = myScopedTasks.filter((task) =>
+    isCompletedTaskStatus(task.status, teamSectionsMap.get(task.teamId)),
   ).length;
 
   const pendingInvitations =
@@ -237,7 +243,7 @@ export function DashboardOverviewView() {
               <p className="text-xs text-muted-foreground">
                 {runningTasks.length === 0
                   ? 'No active tasks in your queue right now'
-                  : `${inProgressCount} in progress · ${inReviewCount} in review`}
+                  : `${runningTasks.length} active across board sections · ${completedTasksCount} completed`}
               </p>
             </CardContent>
 

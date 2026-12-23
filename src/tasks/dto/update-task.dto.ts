@@ -7,7 +7,7 @@ import {
   MaxLength,
   MinLength,
 } from 'class-validator';
-import { TaskPriority, TaskStatus } from '../../generated/prisma/enums.js';
+import { TaskPriority } from '../../generated/prisma/enums.js';
 
 export class UpdateTaskDto {
   @IsOptional()
@@ -32,8 +32,10 @@ export class UpdateTaskDto {
   labels?: string[];
 
   @IsOptional()
-  @IsEnum(TaskStatus)
-  status?: TaskStatus;
+  @IsString()
+  @MinLength(1)
+  @MaxLength(60)
+  status?: string;
 
   @IsOptional()
   @IsEnum(TaskPriority)

@@ -196,6 +196,7 @@ export const TeamScalarFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
+  boardSections: 'boardSections',
   managerId: 'managerId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

@@ -18,6 +18,11 @@ import { useTeamDetail } from "@/features/teams/hooks/use-teams";
 import { getApiErrorMessage, isNoResponseError } from "@/lib/api/api-error";
 import { APP_ROUTES } from "@/lib/constants/routes";
 import { formatDate } from "@/lib/utils/format-date";
+import {
+  formatTaskStatus,
+  isCancelledTaskStatus,
+  isCompletedTaskStatus,
+} from "@/types/common";
 import { useProjectDetail } from "../hooks/use-projects";
 
 export function ProjectOverviewView({ projectId }: { projectId: number }) {
@@ -43,9 +48,14 @@ export function ProjectOverviewView({ projectId }: { projectId: number }) {
 
   const project = projectQuery.data;
   const tasks = tasksQuery.data ?? [];
-  const doneCount = tasks.filter((t) => t.status === "DONE").length;
+  const teamSections = teamQuery.data?.boardSections;
+  const doneCount = tasks.filter((t) =>
+    isCompletedTaskStatus(t.status, teamSections),
+  ).length;
   const inProgressCount = tasks.filter(
-    (t) => t.status === "IN_PROGRESS" || t.status === "REVIEW",
+    (t) =>
+      !isCancelledTaskStatus(t.status) &&
+      !isCompletedTaskStatus(t.status, teamSections),
   ).length;
 
   return (
@@ -153,7 +163,9 @@ export function ProjectOverviewView({ projectId }: { projectId: number }) {
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Badge variant="outline">{task.status}</Badge>
+                    <Badge variant="outline">
+                      {formatTaskStatus(task.status)}
+                    </Badge>
                     <Badge variant="secondary">{task.priority}</Badge>
                   </div>
                 </div>

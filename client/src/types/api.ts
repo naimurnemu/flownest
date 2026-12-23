@@ -102,6 +102,7 @@ export interface TeamMemberDto {
     id: number;
     fullName: string;
     email: string;
+    avatarUrl?: string | null;
   };
 }
 
@@ -109,6 +110,7 @@ export interface TeamDto {
   id: number;
   name: string;
   description: string | null;
+  boardSections?: string[];
   managerId: number;
   createdAt: string;
   updatedAt?: string;
@@ -116,6 +118,7 @@ export interface TeamDto {
     id: number;
     fullName: string;
     email: string;
+    avatarUrl?: string | null;
   };
   members?: TeamMemberDto[];
   _count: {
@@ -154,6 +157,7 @@ export interface ProjectDto {
   team?: {
     id: number;
     name: string;
+    boardSections?: string[];
     manager?: {
       id: number;
       fullName: string;
@@ -194,7 +198,12 @@ export interface TaskDto {
   lastEditedById: number | null;
   createdAt: string;
   updatedAt: string;
-  assignee?: { id: number; fullName: string; email?: string } | null;
+  assignee?: {
+    id: number;
+    fullName: string;
+    email?: string;
+    avatarUrl?: string | null;
+  } | null;
   creator?: { id: number; fullName: string; email?: string };
   lastEditedBy?: { id: number; fullName: string } | null;
   parentTask?: { id: number; title: string } | null;

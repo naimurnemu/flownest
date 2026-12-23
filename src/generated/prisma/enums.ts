@@ -9,17 +9,6 @@
 * 🟢 You can import this file directly.
 */
 
-export const TaskStatus = {
-  TODO: 'TODO',
-  IN_PROGRESS: 'IN_PROGRESS',
-  REVIEW: 'REVIEW',
-  DONE: 'DONE',
-  CANCELLED: 'CANCELLED'
-} as const
-
-export type TaskStatus = (typeof TaskStatus)[keyof typeof TaskStatus]
-
-
 export const TaskPriority = {
   LOW: 'LOW',
   MEDIUM: 'MEDIUM',

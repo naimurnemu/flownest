@@ -27,17 +27,9 @@ import { getApiErrorMessage, isNoResponseError } from "@/lib/api/api-error";
 import { PERMISSIONS } from "@/lib/auth/permissions";
 import { APP_ROUTES } from "@/lib/constants/routes";
 import { formatDateTime } from "@/lib/utils/format-date";
-import type { TaskPriority, TaskStatus } from "@/types/common";
+import { formatTaskStatus, type TaskPriority } from "@/types/common";
 import { useDeleteTask, useTaskDetail } from "../hooks/use-tasks";
 import { TaskFormDialog } from "./task-form-dialog";
-
-const STATUS_LABELS: Record<TaskStatus, string> = {
-  TODO: "To Do",
-  IN_PROGRESS: "In Progress",
-  REVIEW: "In Review",
-  DONE: "Done",
-  CANCELLED: "Cancelled",
-};
 
 const PRIORITY_LABELS: Record<TaskPriority, string> = {
   LOW: "Low",
@@ -50,9 +42,8 @@ function formatEditValue(val: unknown): string {
   if (val === null || val === undefined || val === "") return "None";
   if (Array.isArray(val)) return val.length > 0 ? val.join(", ") : "None";
   const str = String(val);
-  if (str in STATUS_LABELS) return STATUS_LABELS[str as TaskStatus];
   if (str in PRIORITY_LABELS) return PRIORITY_LABELS[str as TaskPriority];
-  return str;
+  return formatTaskStatus(str);
 }
 
 export function TaskDetailView({ taskId }: { taskId: number }) {
@@ -126,9 +117,7 @@ export function TaskDetailView({ taskId }: { taskId: number }) {
 
           <div className="flex flex-wrap items-center gap-2.5">
             <h2 className="text-xl font-bold">{task.title}</h2>
-            <Badge variant="outline">
-              {STATUS_LABELS[task.status] ?? task.status}
-            </Badge>
+            <Badge variant="outline">{formatTaskStatus(task.status)}</Badge>
             <Badge
               variant={
                 task.priority === "URGENT" || task.priority === "HIGH"
@@ -225,9 +214,7 @@ export function TaskDetailView({ taskId }: { taskId: number }) {
                   {sub.title}
                 </Link>
                 <div className="flex items-center gap-2">
-                  <Badge variant="outline">
-                    {STATUS_LABELS[sub.status] ?? sub.status}
-                  </Badge>
+                  <Badge variant="outline">{formatTaskStatus(sub.status)}</Badge>
                   <Badge variant="secondary">
                     {PRIORITY_LABELS[sub.priority] ?? sub.priority}
                   </Badge>

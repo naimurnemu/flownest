@@ -13,7 +13,7 @@ export const taskFormSchema = z.object({
     .max(100, "Feature must be 100 characters or fewer")
     .optional(),
   labelsInput: z.string().optional(),
-  status: z.enum(["TODO", "IN_PROGRESS", "REVIEW", "DONE", "CANCELLED"]),
+  status: z.string().trim().min(1, "Select a board section").max(60),
   priority: z.enum(["LOW", "MEDIUM", "HIGH", "URGENT"]),
   assigneeValue: z.string(),
 });

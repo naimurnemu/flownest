@@ -7,4 +7,4 @@ export * from "./components/create-team-form";
 export * from "./components/team-overview-view";
 export * from "./components/team-members-view";
 export * from "./components/team-settings-view";
-export * from "./components/dashboard-overview-view";
+export * from "./components/overview-view";

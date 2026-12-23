@@ -1,10 +1,12 @@
 import {
+  BadRequestException,
   ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateTeamDto } from './dto/create-team.dto.js';
+import { UpdateTeamSectionsDto } from './dto/update-team-sections.dto.js';
 import { NotificationsGateway } from '../notifications/notifications.gateway.js';
 
 interface AuthenticatedUser {
@@ -62,20 +64,67 @@ export class TeamsService {
     return team;
   }
 
+  private normalizeBoardSections(rawSections: string[]): string[] {
+    const seen = new Set<string>();
+    const cleaned: string[] = [];
+
+    for (const raw of rawSections) {
+      const trimmed = raw.trim();
+      if (!trimmed) continue;
+      const key = trimmed.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      cleaned.push(trimmed);
+    }
+
+    if (cleaned.length === 0) {
+      throw new BadRequestException(
+        'Add at least one board section for this team',
+      );
+    }
+
+    return cleaned;
+  }
+
   // Create a team. The current manager or admin becomes its manager.
   async create(dto: CreateTeamDto, user: AuthenticatedUser) {
     this.ensureManagerOrAdmin(user);
+    const boardSections = this.normalizeBoardSections(dto.boardSections);
 
     return this.prisma.team.create({
       data: {
-        name: dto.name,
-        description: dto.description,
+        name: dto.name.trim(),
+        description: dto.description?.trim() || undefined,
+        boardSections,
         managerId: user.id,
       },
       select: {
         id: true,
         name: true,
         description: true,
+        boardSections: true,
+        managerId: true,
+        createdAt: true,
+      },
+    });
+  }
+
+  async updateBoardSections(
+    teamId: number,
+    dto: UpdateTeamSectionsDto,
+    user: AuthenticatedUser,
+  ) {
+    await this.ensureTeamManagerOrAdmin(teamId, user);
+    const boardSections = this.normalizeBoardSections(dto.boardSections);
+
+    return this.prisma.team.update({
+      where: { id: teamId },
+      data: { boardSections },
+      select: {
+        id: true,
+        name: true,
+        description: true,
+        boardSections: true,
         managerId: true,
         createdAt: true,
       },
@@ -104,6 +153,7 @@ export class TeamsService {
             id: true,
             fullName: true,
             email: true,
+            avatarUrl: true,
           },
         },
         _count: {
@@ -142,6 +192,7 @@ export class TeamsService {
             id: true,
             fullName: true,
             email: true,
+            avatarUrl: true,
           },
         },
         members: {
@@ -151,6 +202,7 @@ export class TeamsService {
                 id: true,
                 fullName: true,
                 email: true,
+                avatarUrl: true,
               },
             },
           },

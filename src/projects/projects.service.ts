@@ -126,6 +126,7 @@ export class ProjectsService {
           select: {
             id: true,
             name: true,
+            boardSections: true,
             manager: {
               select: {
                 id: true,

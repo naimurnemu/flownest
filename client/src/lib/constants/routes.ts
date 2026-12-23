@@ -5,6 +5,7 @@ export const APP_ROUTES = {
   forgotPassword: "/forgot-password",
   resetPassword: "/reset-password",
   dashboard: "/dashboard",
+  overview: "/overview",
   teams: {
     list: "/teams",
     create: "/teams/create",

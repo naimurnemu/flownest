@@ -25,28 +25,17 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import type { TeamDetail } from "@/features/teams/types/teams.types";
 import { getApiErrorMessage } from "@/lib/api/api-error";
-import type { TaskPriority, TaskStatus } from "@/types/common";
+import {
+  DEFAULT_BOARD_SECTIONS,
+  formatTaskStatus,
+  type TaskPriority,
+  type TaskStatus,
+} from "@/types/common";
 import { useCreateTask, useUpdateTask } from "../hooks/use-tasks";
 import { taskFormSchema, type TaskFormValues } from "../schemas/tasks.schema";
 import type { TaskRecord } from "../types/tasks.types";
 
-const STATUS_OPTIONS: TaskStatus[] = [
-  "TODO",
-  "IN_PROGRESS",
-  "REVIEW",
-  "DONE",
-  "CANCELLED",
-];
-
 const PRIORITY_OPTIONS: TaskPriority[] = ["LOW", "MEDIUM", "HIGH", "URGENT"];
-
-const STATUS_LABELS: Record<TaskStatus, string> = {
-  TODO: "To Do",
-  IN_PROGRESS: "In Progress",
-  REVIEW: "In Review",
-  DONE: "Done",
-  CANCELLED: "Cancelled",
-};
 
 const PRIORITY_LABELS: Record<TaskPriority, string> = {
   LOW: "Low",
@@ -77,6 +66,12 @@ export function TaskFormDialog({
   const createMutation = useCreateTask(teamId, projectId);
   const updateMutation = useUpdateTask();
 
+  const statusOptions: string[] =
+    team?.boardSections && team.boardSections.length > 0
+      ? team.boardSections
+      : [...DEFAULT_BOARD_SECTIONS];
+  const defaultSection = statusOptions[0] ?? "To Do";
+
   const form = useForm<TaskFormValues>({
     resolver: zodResolver(taskFormSchema),
     defaultValues: {
@@ -84,7 +79,7 @@ export function TaskFormDialog({
       description: "",
       feature: "",
       labelsInput: "",
-      status: "TODO",
+      status: defaultSection,
       priority: "MEDIUM",
       assigneeValue: "unassigned",
     },
@@ -97,7 +92,7 @@ export function TaskFormDialog({
         description: editingTask.description ?? "",
         feature: editingTask.feature ?? "",
         labelsInput: (editingTask.labels ?? []).join(", "),
-        status: editingTask.status,
+        status: formatTaskStatus(editingTask.status),
         priority: editingTask.priority,
         assigneeValue: editingTask.assigneeId
           ? String(editingTask.assigneeId)
@@ -109,12 +104,12 @@ export function TaskFormDialog({
         description: "",
         feature: "",
         labelsInput: "",
-        status: "TODO",
+        status: defaultSection,
         priority: "MEDIUM",
         assigneeValue: "unassigned",
       });
     }
-  }, [editingTask, open, form]);
+  }, [editingTask, open, form, defaultSection]);
 
   const assignableUsers = team
     ? [
@@ -243,7 +238,7 @@ export function TaskFormDialog({
 
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="space-y-1.5">
-              <Label>Status</Label>
+              <Label>Section</Label>
               <Select
                 value={currentStatus}
                 onValueChange={(val) => {
@@ -251,12 +246,18 @@ export function TaskFormDialog({
                 }}
               >
                 <SelectTrigger className="w-full">
-                  <SelectValue />
+                  <SelectValue>{currentStatus}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
-                  {STATUS_OPTIONS.map((opt) => (
+                  {Array.from(
+                    new Set(
+                      currentStatus
+                        ? [...statusOptions, currentStatus]
+                        : statusOptions,
+                    ),
+                  ).map((opt) => (
                     <SelectItem key={opt} value={opt}>
-                      {STATUS_LABELS[opt]}
+                      {opt}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -272,7 +273,7 @@ export function TaskFormDialog({
                 }}
               >
                 <SelectTrigger className="w-full">
-                  <SelectValue />
+                  <SelectValue>{PRIORITY_LABELS[currentPriority]}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   {PRIORITY_OPTIONS.map((opt) => (
