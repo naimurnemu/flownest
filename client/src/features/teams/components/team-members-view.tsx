@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Search, Send, UserMinus } from "lucide-react";
+import { Ban, Search, Send, UserMinus } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
@@ -20,7 +20,11 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useCurrentUser } from "@/features/auth/hooks/use-auth";
-import { useInviteTeamMember } from "@/features/invitations/hooks/use-invitations";
+import {
+  useInviteTeamMember,
+  useRevokeInvitation,
+  useTeamInvitations,
+} from "@/features/invitations/hooks/use-invitations";
 import {
   inviteUserSchema,
   type InviteUserFormValues,
@@ -28,18 +32,36 @@ import {
 import { usePermissions } from "@/hooks/use-permissions";
 import { getApiErrorMessage, isNoResponseError } from "@/lib/api/api-error";
 import { formatDate } from "@/lib/utils/format-date";
+import type { InvitationStatus } from "@/types/common";
 import {
   useLookupUser,
   useRemoveTeamMember,
   useTeamDetail,
 } from "../hooks/use-teams";
 
+const INVITE_STATUS_VARIANT: Record<
+  InvitationStatus,
+  "default" | "secondary" | "destructive" | "outline"
+> = {
+  PENDING: "default",
+  ACCEPTED: "secondary",
+  REJECTED: "destructive",
+  REVOKED: "outline",
+  EXPIRED: "outline",
+};
+
 export function TeamMembersView({ teamId }: { teamId: number }) {
   const { data: user } = useCurrentUser();
   const { isAdmin, isManager } = usePermissions(user);
 
   const teamQuery = useTeamDetail(teamId);
+  const isThisTeamManager =
+    isAdmin ||
+    Boolean(isManager && teamQuery.data && teamQuery.data.managerId === user?.id);
+
+  const teamInvitationsQuery = useTeamInvitations(teamId, isThisTeamManager);
   const inviteMutation = useInviteTeamMember(teamId);
+  const revokeMutation = useRevokeInvitation(teamId);
   const removeMemberMutation = useRemoveTeamMember();
 
   const [lookupEmail, setLookupEmail] = useState("");
@@ -67,8 +89,7 @@ export function TeamMembersView({ teamId }: { teamId: number }) {
   }
 
   const team = teamQuery.data;
-  const isThisTeamManager =
-    isAdmin || (isManager && team.managerId === user?.id);
+  const sentInvitations = teamInvitationsQuery.data ?? [];
 
   async function onInviteSubmit(values: InviteUserFormValues) {
     try {
@@ -76,6 +97,15 @@ export function TeamMembersView({ teamId }: { teamId: number }) {
       toast.success("Invitation sent successfully");
       form.reset();
       setLookupEmail("");
+    } catch (error) {
+      toast.error(getApiErrorMessage(error));
+    }
+  }
+
+  async function handleRevokeInvitation(invitationId: number) {
+    try {
+      await revokeMutation.mutateAsync(invitationId);
+      toast.success("Invitation revoked");
     } catch (error) {
       toast.error(getApiErrorMessage(error));
     }
@@ -97,7 +127,7 @@ export function TeamMembersView({ teamId }: { teamId: number }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-3">
-      <div className="lg:col-span-2">
+      <div className="space-y-6 lg:col-span-2">
         <Card>
           <CardHeader>
             <CardTitle>
@@ -113,6 +143,7 @@ export function TeamMembersView({ teamId }: { teamId: number }) {
                 <UserAvatar
                   fullName={team.manager.fullName}
                   email={team.manager.email}
+                  avatarUrl={team.manager.avatarUrl}
                 />
                 <div>
                   <p className="text-sm font-medium">{team.manager.fullName}</p>
@@ -133,6 +164,7 @@ export function TeamMembersView({ teamId }: { teamId: number }) {
                   <UserAvatar
                     fullName={member.user.fullName}
                     email={member.user.email}
+                    avatarUrl={member.user.avatarUrl}
                   />
                   <div>
                     <p className="text-sm font-medium">
@@ -162,6 +194,60 @@ export function TeamMembersView({ teamId }: { teamId: number }) {
             ))}
           </CardContent>
         </Card>
+
+        {isThisTeamManager && sentInvitations.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Sent Invitations ({sentInvitations.length})</CardTitle>
+              <CardDescription>
+                Track pending and historical invitations for {team.name}.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="divide-y">
+              {sentInvitations.map((inv) => (
+                <div
+                  key={inv.id}
+                  className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
+                >
+                  <div className="flex items-center gap-3">
+                    <UserAvatar
+                      fullName={inv.invitee?.fullName}
+                      email={inv.invitee?.email}
+                      avatarUrl={inv.invitee?.avatarUrl}
+                      size="sm"
+                    />
+                    <div>
+                      <p className="text-sm font-medium">
+                        {inv.invitee?.fullName ?? "Invited User"}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {inv.invitee?.email} &middot; Expires{" "}
+                        {formatDate(inv.expiresAt)}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <Badge variant={INVITE_STATUS_VARIANT[inv.status]}>
+                      {inv.status}
+                    </Badge>
+                    {inv.status === "PENDING" && (
+                      <Button
+                        variant="outline"
+                        size="xs"
+                        disabled={revokeMutation.isPending}
+                        onClick={() => void handleRevokeInvitation(inv.id)}
+                      >
+                        <Ban className="size-3" />
+                        <span>Revoke</span>
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        )}
       </div>
 
       {isThisTeamManager && (
@@ -181,7 +267,7 @@ export function TeamMembersView({ teamId }: { teamId: number }) {
               >
                 <Input
                   type="email"
-                  placeholder="developer@Flow Nest.com"
+                  placeholder="developer@flownest.com"
                   aria-invalid={Boolean(form.formState.errors.email)}
                   {...form.register("email")}
                 />

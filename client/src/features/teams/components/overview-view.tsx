@@ -18,6 +18,7 @@ import {
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
 import {
   Card,
   CardAction,
@@ -154,6 +155,11 @@ export function OverviewView() {
     isCompletedTaskStatus(task.status, teamSectionsMap.get(task.teamId)),
   ).length;
 
+  const isProjectsLoading =
+    teamsQuery.isLoading || projectQueries.some((q) => q.isLoading);
+  const isTasksLoading =
+    isProjectsLoading || taskQueries.some((q) => q.isLoading);
+
   const pendingInvitations =
     invitationsQuery.data?.filter((inv) => inv.status === 'PENDING') ?? [];
 
@@ -199,7 +205,11 @@ export function OverviewView() {
                   My Teams
                 </CardDescription>
                 <CardTitle className="font-heading text-4xl font-bold tracking-tight">
-                  {teams.length}
+                  {teamsQuery.isLoading ? (
+                    <Skeleton className="h-10 w-14" />
+                  ) : (
+                    teams.length
+                  )}
                 </CardTitle>
               </div>
             </CardHeader>
@@ -234,7 +244,11 @@ export function OverviewView() {
                   My Running Tasks
                 </CardDescription>
                 <CardTitle className="font-heading text-4xl font-bold tracking-tight">
-                  {runningTasks.length}
+                  {isTasksLoading ? (
+                    <Skeleton className="h-10 w-14" />
+                  ) : (
+                    runningTasks.length
+                  )}
                 </CardTitle>
               </div>
             </CardHeader>
@@ -269,7 +283,11 @@ export function OverviewView() {
                   Completed Projects
                 </CardDescription>
                 <CardTitle className="font-heading text-4xl font-bold tracking-tight">
-                  {completedProjects.length}
+                  {isProjectsLoading ? (
+                    <Skeleton className="h-10 w-14" />
+                  ) : (
+                    completedProjects.length
+                  )}
                 </CardTitle>
               </div>
             </CardHeader>

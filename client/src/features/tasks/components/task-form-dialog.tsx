@@ -52,6 +52,7 @@ interface TaskFormDialogProps {
   team?: TeamDetail;
   editingTask?: TaskRecord | null;
   parentTaskId?: number;
+  defaultStatus?: string;
 }
 
 export function TaskFormDialog({
@@ -62,6 +63,7 @@ export function TaskFormDialog({
   team,
   editingTask,
   parentTaskId,
+  defaultStatus,
 }: TaskFormDialogProps) {
   const createMutation = useCreateTask(teamId, projectId);
   const updateMutation = useUpdateTask();
@@ -70,7 +72,10 @@ export function TaskFormDialog({
     team?.boardSections && team.boardSections.length > 0
       ? team.boardSections
       : [...DEFAULT_BOARD_SECTIONS];
-  const defaultSection = statusOptions[0] ?? "To Do";
+  const defaultSection =
+    defaultStatus && statusOptions.includes(defaultStatus)
+      ? defaultStatus
+      : (statusOptions[0] ?? "To Do");
 
   const form = useForm<TaskFormValues>({
     resolver: zodResolver(taskFormSchema),

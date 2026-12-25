@@ -1,4 +1,4 @@
-import { IsIn, IsNotEmpty, IsString, MaxLength } from 'class-validator';
+import { IsIn, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export class CreateProjectDto {
   @IsString()
@@ -6,6 +6,7 @@ export class CreateProjectDto {
   @MaxLength(100)
   name!: string;
 
+  @IsOptional()
   @IsIn(['active', 'completed', 'pending'])
-  status?: string
+  status?: string;
 }

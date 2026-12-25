@@ -12,6 +12,7 @@ import {
 import { TeamsService } from './teams.service.js';
 import { RequirePermissions } from '../authorization/decorators/permissions.decorator.js';
 import { CreateTeamDto } from './dto/create-team.dto.js';
+import { UpdateTeamDto } from './dto/update-team.dto.js';
 import { UpdateTeamSectionsDto } from './dto/update-team-sections.dto.js';
 import { CurrentUser } from '../auth/decorators/current-user.decorator.js';
 import { LookupUserDto } from './dto/lookup-user.dto.js';
@@ -55,6 +56,25 @@ export class TeamsController {
     @CurrentUser() user: AuthenticatedUser,
   ) {
     return this.teamsService.findOne(id, user);
+  }
+
+  @Patch(':id')
+  @RequirePermissions('teams:manage')
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() dto: UpdateTeamDto,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.teamsService.update(id, dto, user);
+  }
+
+  @Delete(':id')
+  @RequirePermissions('teams:manage')
+  remove(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.teamsService.remove(id, user);
   }
 
   @Patch(':id/sections')

@@ -33,7 +33,7 @@ export function NotificationsListView() {
   const markAllMutation = useMarkAllNotificationsRead();
 
   if (notificationsQuery.isLoading) {
-    return <LoadingState variant="table" count={5} />;
+    return <LoadingState variant="feed" count={5} />;
   }
 
   if (notificationsQuery.isError) {

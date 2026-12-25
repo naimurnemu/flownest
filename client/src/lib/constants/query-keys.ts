@@ -26,6 +26,7 @@ export const QUERY_KEYS = {
   invitations: {
     all: ["invitations"] as const,
     mine: () => ["invitations", "mine"] as const,
+    byTeam: (teamId: number) => ["invitations", "team", teamId] as const,
   },
   projects: {
     all: ["projects"] as const,
@@ -45,7 +46,10 @@ export const QUERY_KEYS = {
   },
   activity: {
     all: ["activity"] as const,
-    global: () => ["activity", "global"] as const,
+    global: (scope: "all" | "mine" = "all") =>
+      ["activity", "global", scope] as const,
+    byTeam: (teamId: number, scope: "all" | "mine" = "all") =>
+      ["activity", "team", teamId, scope] as const,
     byTask: (taskId: number) => ["activity", "task", taskId] as const,
   },
   notifications: {

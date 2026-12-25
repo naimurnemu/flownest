@@ -203,9 +203,14 @@ export class ProjectsService {
 
     await this.ensureTeamManager(project.teamId, userId);
 
-    await this.prisma.project.delete({
-      where: { id: projectId },
-    });
+    await this.prisma.$transaction([
+      this.prisma.task.deleteMany({
+        where: { projectId },
+      }),
+      this.prisma.project.delete({
+        where: { id: projectId },
+      }),
+    ]);
 
     return {
       message: 'Project deleted successfully',

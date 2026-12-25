@@ -48,6 +48,13 @@ export interface UserDto {
   id: number;
   email: string;
   fullName: string;
+  avatarUrl?: string | null;
+  gender?: string | null;
+  dateOfBirth?: string | Date | null;
+  phone?: string | null;
+  jobTitle?: string | null;
+  location?: string | null;
+  bio?: string | null;
   isActive: boolean;
   role: {
     id?: number;
@@ -147,6 +154,12 @@ export interface InvitationDto {
     fullName: string;
     email: string;
   };
+  invitee?: {
+    id: number;
+    fullName: string;
+    email: string;
+    avatarUrl?: string | null;
+  };
 }
 
 export interface ProjectDto {
@@ -184,6 +197,7 @@ export interface TaskEditDto {
 
 export interface TaskDto {
   id: number;
+  taskNumber: number;
   title: string;
   description: string | null;
   feature: string | null;
@@ -206,7 +220,7 @@ export interface TaskDto {
   } | null;
   creator?: { id: number; fullName: string; email?: string };
   lastEditedBy?: { id: number; fullName: string } | null;
-  parentTask?: { id: number; title: string } | null;
+  parentTask?: { id: number; taskNumber?: number; title: string } | null;
   subTasks?: TaskDto[];
   edits?: TaskEditDto[];
 }
@@ -222,6 +236,7 @@ export interface TaskCommentDto {
     id: number;
     fullName: string;
     email?: string;
+    avatarUrl?: string | null;
   };
 }
 
@@ -239,7 +254,10 @@ export interface TaskActivityDto {
   };
   task?: {
     id: number;
+    taskNumber?: number;
     title: string;
+    status?: string;
+    priority?: TaskPriority;
     project?: {
       id: number;
       name: string;

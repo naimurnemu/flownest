@@ -67,11 +67,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   useRealtimeNotifications(Boolean(mounted && hasToken && user));
 
   if (!mounted || !hasToken || (meQuery.isLoading && !user)) {
-    return (
-      <div className="mx-auto w-full max-w-6xl p-6">
-        <LoadingState variant="detail" />
-      </div>
-    );
+    return <LoadingState variant="shell" />;
   }
 
   if (meQuery.isError && !user) {
@@ -94,16 +90,15 @@ export function DashboardShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-muted/15">
-      {sidebarOpen && (
-        <AppSidebar
-          user={user}
-          unreadNotificationsCount={unreadCount}
-          canViewAdminUsers={can(PERMISSIONS.USERS_READ)}
-          canManageRoles={can(PERMISSIONS.ROLES_MANAGE)}
-          isAdmin={isAdmin}
-          onLogout={handleLogout}
-        />
-      )}
+      <AppSidebar
+        collapsed={!sidebarOpen}
+        user={user}
+        unreadNotificationsCount={unreadCount}
+        canViewAdminUsers={can(PERMISSIONS.USERS_READ)}
+        canManageRoles={can(PERMISSIONS.ROLES_MANAGE)}
+        isAdmin={isAdmin}
+        onLogout={handleLogout}
+      />
 
       <div className="flex min-w-0 flex-1 flex-col">
         <AppHeader

@@ -35,14 +35,17 @@ export class NotificationsService {
       }),
     ]);
 
+    const pagination = {
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+    };
+
     return {
       items: notifications,
-      pegination: {
-        page,
-        limit,
-        total,
-        totalPages: Math.ceil(total / limit),
-      },
+      pagination,
+      pegination: pagination,
       unreadCount,
     };
   }

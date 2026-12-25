@@ -7,6 +7,7 @@ enum TaskPriority {
 
 model Task {
   id          Int      @id @default(autoincrement())
+  taskNumber  Int      @default(1)
   title       String   @db.VarChar(150)
   description String?  @db.Text
   feature     String?  @db.VarChar(100)
@@ -40,6 +41,7 @@ model Task {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  @@unique([projectId, taskNumber])
   @@index([teamId])
   @@index([projectId])
   @@index([assigneeId])

@@ -22,6 +22,7 @@ export const APP_ROUTES = {
     detail: (taskId: number | string) => `/tasks/${taskId}`,
   },
   invitations: "/invitations",
+  activity: "/activity",
   notifications: "/notifications",
   settings: "/settings",
   admin: {

@@ -69,7 +69,7 @@ export function PermissionsCatalogView() {
   );
 
   if (permissionsQuery.isLoading || rolesQuery.isLoading) {
-    return <LoadingState variant="cards" count={4} />;
+    return <LoadingState variant="matrix" count={4} />;
   }
 
   if (permissionsQuery.isError || rolesQuery.isError) {

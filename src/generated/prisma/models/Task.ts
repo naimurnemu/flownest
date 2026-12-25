@@ -28,6 +28,7 @@ export type AggregateTask = {
 
 export type TaskAvgAggregateOutputType = {
   id: number | null
+  taskNumber: number | null
   teamId: number | null
   projectId: number | null
   parentTaskId: number | null
@@ -38,6 +39,7 @@ export type TaskAvgAggregateOutputType = {
 
 export type TaskSumAggregateOutputType = {
   id: number | null
+  taskNumber: number | null
   teamId: number | null
   projectId: number | null
   parentTaskId: number | null
@@ -48,6 +50,7 @@ export type TaskSumAggregateOutputType = {
 
 export type TaskMinAggregateOutputType = {
   id: number | null
+  taskNumber: number | null
   title: string | null
   description: string | null
   feature: string | null
@@ -65,6 +68,7 @@ export type TaskMinAggregateOutputType = {
 
 export type TaskMaxAggregateOutputType = {
   id: number | null
+  taskNumber: number | null
   title: string | null
   description: string | null
   feature: string | null
@@ -82,6 +86,7 @@ export type TaskMaxAggregateOutputType = {
 
 export type TaskCountAggregateOutputType = {
   id: number
+  taskNumber: number
   title: number
   description: number
   feature: number
@@ -102,6 +107,7 @@ export type TaskCountAggregateOutputType = {
 
 export type TaskAvgAggregateInputType = {
   id?: true
+  taskNumber?: true
   teamId?: true
   projectId?: true
   parentTaskId?: true
@@ -112,6 +118,7 @@ export type TaskAvgAggregateInputType = {
 
 export type TaskSumAggregateInputType = {
   id?: true
+  taskNumber?: true
   teamId?: true
   projectId?: true
   parentTaskId?: true
@@ -122,6 +129,7 @@ export type TaskSumAggregateInputType = {
 
 export type TaskMinAggregateInputType = {
   id?: true
+  taskNumber?: true
   title?: true
   description?: true
   feature?: true
@@ -139,6 +147,7 @@ export type TaskMinAggregateInputType = {
 
 export type TaskMaxAggregateInputType = {
   id?: true
+  taskNumber?: true
   title?: true
   description?: true
   feature?: true
@@ -156,6 +165,7 @@ export type TaskMaxAggregateInputType = {
 
 export type TaskCountAggregateInputType = {
   id?: true
+  taskNumber?: true
   title?: true
   description?: true
   feature?: true
@@ -261,6 +271,7 @@ export type TaskGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type TaskGroupByOutputType = {
   id: number
+  taskNumber: number
   title: string
   description: string | null
   feature: string | null
@@ -302,6 +313,7 @@ export type TaskWhereInput = {
   OR?: Prisma.TaskWhereInput[]
   NOT?: Prisma.TaskWhereInput | Prisma.TaskWhereInput[]
   id?: Prisma.IntFilter<"Task"> | number
+  taskNumber?: Prisma.IntFilter<"Task"> | number
   title?: Prisma.StringFilter<"Task"> | string
   description?: Prisma.StringNullableFilter<"Task"> | string | null
   feature?: Prisma.StringNullableFilter<"Task"> | string | null
@@ -330,6 +342,7 @@ export type TaskWhereInput = {
 
 export type TaskOrderByWithRelationInput = {
   id?: Prisma.SortOrder
+  taskNumber?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   feature?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -358,9 +371,11 @@ export type TaskOrderByWithRelationInput = {
 
 export type TaskWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  projectId_taskNumber?: Prisma.TaskProjectIdTaskNumberCompoundUniqueInput
   AND?: Prisma.TaskWhereInput | Prisma.TaskWhereInput[]
   OR?: Prisma.TaskWhereInput[]
   NOT?: Prisma.TaskWhereInput | Prisma.TaskWhereInput[]
+  taskNumber?: Prisma.IntFilter<"Task"> | number
   title?: Prisma.StringFilter<"Task"> | string
   description?: Prisma.StringNullableFilter<"Task"> | string | null
   feature?: Prisma.StringNullableFilter<"Task"> | string | null
@@ -385,10 +400,11 @@ export type TaskWhereUniqueInput = Prisma.AtLeast<{
   edits?: Prisma.TaskEditListRelationFilter
   comments?: Prisma.TaskCommentListRelationFilter
   activities?: Prisma.TaskActivityListRelationFilter
-}, "id">
+}, "id" | "projectId_taskNumber">
 
 export type TaskOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
+  taskNumber?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   feature?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -415,6 +431,7 @@ export type TaskScalarWhereWithAggregatesInput = {
   OR?: Prisma.TaskScalarWhereWithAggregatesInput[]
   NOT?: Prisma.TaskScalarWhereWithAggregatesInput | Prisma.TaskScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Task"> | number
+  taskNumber?: Prisma.IntWithAggregatesFilter<"Task"> | number
   title?: Prisma.StringWithAggregatesFilter<"Task"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Task"> | string | null
   feature?: Prisma.StringNullableWithAggregatesFilter<"Task"> | string | null
@@ -432,6 +449,7 @@ export type TaskScalarWhereWithAggregatesInput = {
 }
 
 export type TaskCreateInput = {
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -454,6 +472,7 @@ export type TaskCreateInput = {
 
 export type TaskUncheckedCreateInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -475,6 +494,7 @@ export type TaskUncheckedCreateInput = {
 }
 
 export type TaskUpdateInput = {
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -497,6 +517,7 @@ export type TaskUpdateInput = {
 
 export type TaskUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -519,6 +540,7 @@ export type TaskUncheckedUpdateInput = {
 
 export type TaskCreateManyInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -536,6 +558,7 @@ export type TaskCreateManyInput = {
 }
 
 export type TaskUpdateManyMutationInput = {
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -548,6 +571,7 @@ export type TaskUpdateManyMutationInput = {
 
 export type TaskUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -587,8 +611,14 @@ export type TaskNullableScalarRelationFilter = {
   isNot?: Prisma.TaskWhereInput | null
 }
 
+export type TaskProjectIdTaskNumberCompoundUniqueInput = {
+  projectId: number
+  taskNumber: number
+}
+
 export type TaskCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  taskNumber?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   feature?: Prisma.SortOrder
@@ -607,6 +637,7 @@ export type TaskCountOrderByAggregateInput = {
 
 export type TaskAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  taskNumber?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   parentTaskId?: Prisma.SortOrder
@@ -617,6 +648,7 @@ export type TaskAvgOrderByAggregateInput = {
 
 export type TaskMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  taskNumber?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   feature?: Prisma.SortOrder
@@ -634,6 +666,7 @@ export type TaskMaxOrderByAggregateInput = {
 
 export type TaskMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  taskNumber?: Prisma.SortOrder
   title?: Prisma.SortOrder
   description?: Prisma.SortOrder
   feature?: Prisma.SortOrder
@@ -651,6 +684,7 @@ export type TaskMinOrderByAggregateInput = {
 
 export type TaskSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  taskNumber?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   projectId?: Prisma.SortOrder
   parentTaskId?: Prisma.SortOrder
@@ -996,6 +1030,7 @@ export type TaskUncheckedUpdateManyWithoutLastEditedByNestedInput = {
 }
 
 export type TaskCreateWithoutProjectInput = {
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1017,6 +1052,7 @@ export type TaskCreateWithoutProjectInput = {
 
 export type TaskUncheckedCreateWithoutProjectInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1067,6 +1103,7 @@ export type TaskScalarWhereInput = {
   OR?: Prisma.TaskScalarWhereInput[]
   NOT?: Prisma.TaskScalarWhereInput | Prisma.TaskScalarWhereInput[]
   id?: Prisma.IntFilter<"Task"> | number
+  taskNumber?: Prisma.IntFilter<"Task"> | number
   title?: Prisma.StringFilter<"Task"> | string
   description?: Prisma.StringNullableFilter<"Task"> | string | null
   feature?: Prisma.StringNullableFilter<"Task"> | string | null
@@ -1084,6 +1121,7 @@ export type TaskScalarWhereInput = {
 }
 
 export type TaskCreateWithoutSubTasksInput = {
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1105,6 +1143,7 @@ export type TaskCreateWithoutSubTasksInput = {
 
 export type TaskUncheckedCreateWithoutSubTasksInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1130,6 +1169,7 @@ export type TaskCreateOrConnectWithoutSubTasksInput = {
 }
 
 export type TaskCreateWithoutParentTaskInput = {
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1151,6 +1191,7 @@ export type TaskCreateWithoutParentTaskInput = {
 
 export type TaskUncheckedCreateWithoutParentTaskInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1192,6 +1233,7 @@ export type TaskUpdateToOneWithWhereWithoutSubTasksInput = {
 }
 
 export type TaskUpdateWithoutSubTasksInput = {
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1213,6 +1255,7 @@ export type TaskUpdateWithoutSubTasksInput = {
 
 export type TaskUncheckedUpdateWithoutSubTasksInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1249,6 +1292,7 @@ export type TaskUpdateManyWithWhereWithoutParentTaskInput = {
 }
 
 export type TaskCreateWithoutActivitiesInput = {
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1270,6 +1314,7 @@ export type TaskCreateWithoutActivitiesInput = {
 
 export type TaskUncheckedCreateWithoutActivitiesInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1306,6 +1351,7 @@ export type TaskUpdateToOneWithWhereWithoutActivitiesInput = {
 }
 
 export type TaskUpdateWithoutActivitiesInput = {
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1327,6 +1373,7 @@ export type TaskUpdateWithoutActivitiesInput = {
 
 export type TaskUncheckedUpdateWithoutActivitiesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1347,6 +1394,7 @@ export type TaskUncheckedUpdateWithoutActivitiesInput = {
 }
 
 export type TaskCreateWithoutCommentsInput = {
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1368,6 +1416,7 @@ export type TaskCreateWithoutCommentsInput = {
 
 export type TaskUncheckedCreateWithoutCommentsInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1404,6 +1453,7 @@ export type TaskUpdateToOneWithWhereWithoutCommentsInput = {
 }
 
 export type TaskUpdateWithoutCommentsInput = {
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1425,6 +1475,7 @@ export type TaskUpdateWithoutCommentsInput = {
 
 export type TaskUncheckedUpdateWithoutCommentsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1445,6 +1496,7 @@ export type TaskUncheckedUpdateWithoutCommentsInput = {
 }
 
 export type TaskCreateWithoutEditsInput = {
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1466,6 +1518,7 @@ export type TaskCreateWithoutEditsInput = {
 
 export type TaskUncheckedCreateWithoutEditsInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1502,6 +1555,7 @@ export type TaskUpdateToOneWithWhereWithoutEditsInput = {
 }
 
 export type TaskUpdateWithoutEditsInput = {
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1523,6 +1577,7 @@ export type TaskUpdateWithoutEditsInput = {
 
 export type TaskUncheckedUpdateWithoutEditsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1543,6 +1598,7 @@ export type TaskUncheckedUpdateWithoutEditsInput = {
 }
 
 export type TaskCreateWithoutTeamInput = {
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1564,6 +1620,7 @@ export type TaskCreateWithoutTeamInput = {
 
 export type TaskUncheckedCreateWithoutTeamInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1610,6 +1667,7 @@ export type TaskUpdateManyWithWhereWithoutTeamInput = {
 }
 
 export type TaskCreateWithoutCreatorInput = {
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1631,6 +1689,7 @@ export type TaskCreateWithoutCreatorInput = {
 
 export type TaskUncheckedCreateWithoutCreatorInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1661,6 +1720,7 @@ export type TaskCreateManyCreatorInputEnvelope = {
 }
 
 export type TaskCreateWithoutAssigneeInput = {
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1682,6 +1742,7 @@ export type TaskCreateWithoutAssigneeInput = {
 
 export type TaskUncheckedCreateWithoutAssigneeInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1712,6 +1773,7 @@ export type TaskCreateManyAssigneeInputEnvelope = {
 }
 
 export type TaskCreateWithoutLastEditedByInput = {
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1733,6 +1795,7 @@ export type TaskCreateWithoutLastEditedByInput = {
 
 export type TaskUncheckedCreateWithoutLastEditedByInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1812,6 +1875,7 @@ export type TaskUpdateManyWithWhereWithoutLastEditedByInput = {
 
 export type TaskCreateManyProjectInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1828,6 +1892,7 @@ export type TaskCreateManyProjectInput = {
 }
 
 export type TaskUpdateWithoutProjectInput = {
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1849,6 +1914,7 @@ export type TaskUpdateWithoutProjectInput = {
 
 export type TaskUncheckedUpdateWithoutProjectInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1870,6 +1936,7 @@ export type TaskUncheckedUpdateWithoutProjectInput = {
 
 export type TaskUncheckedUpdateManyWithoutProjectInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1887,6 +1954,7 @@ export type TaskUncheckedUpdateManyWithoutProjectInput = {
 
 export type TaskCreateManyParentTaskInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1903,6 +1971,7 @@ export type TaskCreateManyParentTaskInput = {
 }
 
 export type TaskUpdateWithoutParentTaskInput = {
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1924,6 +1993,7 @@ export type TaskUpdateWithoutParentTaskInput = {
 
 export type TaskUncheckedUpdateWithoutParentTaskInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1945,6 +2015,7 @@ export type TaskUncheckedUpdateWithoutParentTaskInput = {
 
 export type TaskUncheckedUpdateManyWithoutParentTaskInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1962,6 +2033,7 @@ export type TaskUncheckedUpdateManyWithoutParentTaskInput = {
 
 export type TaskCreateManyTeamInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -1978,6 +2050,7 @@ export type TaskCreateManyTeamInput = {
 }
 
 export type TaskUpdateWithoutTeamInput = {
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1999,6 +2072,7 @@ export type TaskUpdateWithoutTeamInput = {
 
 export type TaskUncheckedUpdateWithoutTeamInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2020,6 +2094,7 @@ export type TaskUncheckedUpdateWithoutTeamInput = {
 
 export type TaskUncheckedUpdateManyWithoutTeamInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2037,6 +2112,7 @@ export type TaskUncheckedUpdateManyWithoutTeamInput = {
 
 export type TaskCreateManyCreatorInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -2054,6 +2130,7 @@ export type TaskCreateManyCreatorInput = {
 
 export type TaskCreateManyAssigneeInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -2071,6 +2148,7 @@ export type TaskCreateManyAssigneeInput = {
 
 export type TaskCreateManyLastEditedByInput = {
   id?: number
+  taskNumber?: number
   title: string
   description?: string | null
   feature?: string | null
@@ -2087,6 +2165,7 @@ export type TaskCreateManyLastEditedByInput = {
 }
 
 export type TaskUpdateWithoutCreatorInput = {
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2108,6 +2187,7 @@ export type TaskUpdateWithoutCreatorInput = {
 
 export type TaskUncheckedUpdateWithoutCreatorInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2129,6 +2209,7 @@ export type TaskUncheckedUpdateWithoutCreatorInput = {
 
 export type TaskUncheckedUpdateManyWithoutCreatorInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2145,6 +2226,7 @@ export type TaskUncheckedUpdateManyWithoutCreatorInput = {
 }
 
 export type TaskUpdateWithoutAssigneeInput = {
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2166,6 +2248,7 @@ export type TaskUpdateWithoutAssigneeInput = {
 
 export type TaskUncheckedUpdateWithoutAssigneeInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2187,6 +2270,7 @@ export type TaskUncheckedUpdateWithoutAssigneeInput = {
 
 export type TaskUncheckedUpdateManyWithoutAssigneeInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2203,6 +2287,7 @@ export type TaskUncheckedUpdateManyWithoutAssigneeInput = {
 }
 
 export type TaskUpdateWithoutLastEditedByInput = {
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2224,6 +2309,7 @@ export type TaskUpdateWithoutLastEditedByInput = {
 
 export type TaskUncheckedUpdateWithoutLastEditedByInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2245,6 +2331,7 @@ export type TaskUncheckedUpdateWithoutLastEditedByInput = {
 
 export type TaskUncheckedUpdateManyWithoutLastEditedByInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
+  taskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   feature?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2320,6 +2407,7 @@ export type TaskCountOutputTypeCountActivitiesArgs<ExtArgs extends runtime.Types
 
 export type TaskSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  taskNumber?: boolean
   title?: boolean
   description?: boolean
   feature?: boolean
@@ -2349,6 +2437,7 @@ export type TaskSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
 
 export type TaskSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  taskNumber?: boolean
   title?: boolean
   description?: boolean
   feature?: boolean
@@ -2373,6 +2462,7 @@ export type TaskSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 
 export type TaskSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
+  taskNumber?: boolean
   title?: boolean
   description?: boolean
   feature?: boolean
@@ -2397,6 +2487,7 @@ export type TaskSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
 
 export type TaskSelectScalar = {
   id?: boolean
+  taskNumber?: boolean
   title?: boolean
   description?: boolean
   feature?: boolean
@@ -2413,7 +2504,7 @@ export type TaskSelectScalar = {
   updatedAt?: boolean
 }
 
-export type TaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "feature" | "labels" | "status" | "priority" | "teamId" | "projectId" | "parentTaskId" | "assigneeId" | "creatorId" | "lastEditedById" | "createdAt" | "updatedAt", ExtArgs["result"]["task"]>
+export type TaskOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "taskNumber" | "title" | "description" | "feature" | "labels" | "status" | "priority" | "teamId" | "projectId" | "parentTaskId" | "assigneeId" | "creatorId" | "lastEditedById" | "createdAt" | "updatedAt", ExtArgs["result"]["task"]>
 export type TaskInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   team?: boolean | Prisma.TeamDefaultArgs<ExtArgs>
   project?: boolean | Prisma.ProjectDefaultArgs<ExtArgs>
@@ -2460,6 +2551,7 @@ export type $TaskPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    taskNumber: number
     title: string
     description: string | null
     feature: string | null
@@ -2908,6 +3000,7 @@ export interface Prisma__TaskClient<T, Null = never, ExtArgs extends runtime.Typ
  */
 export interface TaskFieldRefs {
   readonly id: Prisma.FieldRef<"Task", 'Int'>
+  readonly taskNumber: Prisma.FieldRef<"Task", 'Int'>
   readonly title: Prisma.FieldRef<"Task", 'String'>
   readonly description: Prisma.FieldRef<"Task", 'String'>
   readonly feature: Prisma.FieldRef<"Task", 'String'>

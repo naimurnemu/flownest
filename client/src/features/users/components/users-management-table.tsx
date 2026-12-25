@@ -25,6 +25,7 @@ import { LoadingState } from "@/components/shared/loading-state";
 import { UserAvatar } from "@/components/shared/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Card,
   CardContent,
@@ -485,6 +486,7 @@ function RoleScopedDirectory({ scope }: RoleScopedDirectoryProps) {
                         <UserAvatar
                           fullName={user.fullName}
                           email={user.email}
+                          avatarUrl={user.avatarUrl}
                           size="sm"
                         />
                         <div>
@@ -941,6 +943,7 @@ function RoleScopedDirectory({ scope }: RoleScopedDirectoryProps) {
                 <UserAvatar
                   fullName={inspectedUserQuery.data.fullName}
                   email={inspectedUserQuery.data.email}
+                  avatarUrl={inspectedUserQuery.data.avatarUrl}
                   size="lg"
                 />
                 <div>
@@ -950,6 +953,17 @@ function RoleScopedDirectory({ scope }: RoleScopedDirectoryProps) {
                   <p className="text-xs text-muted-foreground">
                     {inspectedUserQuery.data.email}
                   </p>
+                  {(inspectedUserQuery.data.jobTitle ||
+                    inspectedUserQuery.data.location) && (
+                    <p className="mt-0.5 text-xs text-muted-foreground">
+                      {[
+                        inspectedUserQuery.data.jobTitle,
+                        inspectedUserQuery.data.location,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  )}
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2.5 text-xs">
@@ -984,7 +998,21 @@ function RoleScopedDirectory({ scope }: RoleScopedDirectoryProps) {
               </p>
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground">Loading details...</p>
+            <div className="space-y-3 py-1">
+              <div className="flex items-center gap-3 border-b pb-3">
+                <Skeleton className="size-10 rounded-full" />
+                <div className="space-y-1.5 flex-1">
+                  <Skeleton className="h-4 w-36" />
+                  <Skeleton className="h-3 w-48" />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <Skeleton className="h-14 rounded-2xl" />
+                <Skeleton className="h-14 rounded-2xl" />
+                <Skeleton className="h-14 rounded-2xl" />
+                <Skeleton className="h-14 rounded-2xl" />
+              </div>
+            </div>
           )}
         </DialogContent>
       </Dialog>

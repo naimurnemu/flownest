@@ -34,14 +34,19 @@ export const API_ENDPOINTS = {
     mine: "/teams/mine",
     lookupUser: "/teams/users/lookup",
     detail: (teamId: number) => `/teams/${teamId}`,
+    update: (teamId: number) => `/teams/${teamId}`,
+    remove: (teamId: number) => `/teams/${teamId}`,
     updateSections: (teamId: number) => `/teams/${teamId}/sections`,
     removeMember: (teamId: number, userId: number) =>
       `/teams/${teamId}/members/${userId}`,
   },
   invitations: {
+    byTeam: (teamId: number) => `/teams/${teamId}/invitations`,
     createForTeam: (teamId: number) => `/teams/${teamId}/invitations`,
+    revoke: (teamId: number, invitationId: number) =>
+      `/teams/${teamId}/invitations/${invitationId}/revoke`,
     mine: "/invitations/mine",
-    respond: (invitationId: number) => `/invitations/${invitationId}/reject`,
+    respond: (invitationId: number) => `/invitations/${invitationId}/respond`,
   },
   projects: {
     list: "/projects",
@@ -68,12 +73,14 @@ export const API_ENDPOINTS = {
   },
   activity: {
     global: "/activity",
+    byTeam: (teamId: number) => `/teams/${teamId}/activity`,
     byTask: (taskId: number) => `/tasks/${taskId}/activity`,
   },
   notifications: {
-    list: "/",
-    unreadCount: "/unread-count",
-    markAllRead: "/read-all",
-    markRead: (notificationId: number) => `/${notificationId}/read`,
+    list: "/notifications",
+    unreadCount: "/notifications/unread-count",
+    markAllRead: "/notifications/read-all",
+    markRead: (notificationId: number) =>
+      `/notifications/${notificationId}/read`,
   },
 } as const;

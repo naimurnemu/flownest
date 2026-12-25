@@ -9,6 +9,11 @@ export interface CreateTeamPayload {
   boardSections: string[];
 }
 
+export interface UpdateTeamPayload {
+  name?: string;
+  description?: string | null;
+}
+
 export interface UpdateTeamSectionsPayload {
   boardSections: string[];
 }

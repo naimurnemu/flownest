@@ -22,7 +22,9 @@
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "seed:permissions": "tsx scripts/seed-permissions.ts",
     "seed:users": "tsx scripts/seed-users.ts",
-    "seed": "tsx scripts/seed-permissions.ts && tsx scripts/seed-users.ts",
+    "seed:workspace": "tsx scripts/seed-workspace.ts",
+    "seed:reset": "tsx scripts/seed-workspace.ts --reset",
+    "seed": "tsx scripts/seed-workspace.ts",
     "postinstall": "prisma skills sync || exit 0"
   },
   "dependencies": {

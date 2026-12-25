@@ -34,11 +34,7 @@ export class InvitationsService {
       throw new NotFoundException('Team not found');
     }
 
-    if (team.managerId !== userId) {
-      throw new ForbiddenException('Only this team manager can invite members');
-    }
-
-    const manager = await this.prisma.user.findUnique({
+    const actor = await this.prisma.user.findUnique({
       where: { id: userId },
       select: {
         role: {
@@ -47,13 +43,94 @@ export class InvitationsService {
       },
     });
 
-    if (manager?.role.name !== 'manager') {
+    const roleName = actor?.role.name.toLowerCase();
+    if (roleName === 'admin') {
+      return team;
+    }
+
+    if (team.managerId !== userId) {
+      throw new ForbiddenException('Only this team manager can invite members');
+    }
+
+    if (roleName !== 'manager') {
       throw new ForbiddenException(
         'Your manager role is required for this action',
       );
     }
 
     return team;
+  }
+
+  // Return invitations sent for a specific team (manager or admin).
+  async findByTeam(teamId: number, userId: number) {
+    await this.ensureTeamManager(teamId, userId);
+
+    await this.prisma.teamInvitation.updateMany({
+      where: {
+        teamId,
+        status: 'PENDING',
+        expiresAt: { lte: new Date() },
+      },
+      data: { status: 'EXPIRED' },
+    });
+
+    return this.prisma.teamInvitation.findMany({
+      where: { teamId },
+      include: {
+        team: {
+          select: {
+            id: true,
+            name: true,
+          },
+        },
+        inviter: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+          },
+        },
+        invitee: {
+          select: {
+            id: true,
+            fullName: true,
+            email: true,
+            avatarUrl: true,
+          },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
+  // Revoke a pending team invitation (manager or admin).
+  async revoke(teamId: number, invitationId: number, userId: number) {
+    await this.ensureTeamManager(teamId, userId);
+
+    const invitation = await this.prisma.teamInvitation.findFirst({
+      where: {
+        id: invitationId,
+        teamId,
+      },
+    });
+
+    if (!invitation) {
+      throw new NotFoundException('Invitation not found');
+    }
+
+    if (invitation.status !== 'PENDING') {
+      throw new BadRequestException(
+        'Only pending invitations can be revoked',
+      );
+    }
+
+    return this.prisma.teamInvitation.update({
+      where: { id: invitationId },
+      data: {
+        status: 'REVOKED',
+        respondedAt: new Date(),
+      },
+    });
   }
 
   // Manager sends an invitation using the recipient's exact email.

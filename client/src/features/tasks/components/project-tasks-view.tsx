@@ -111,9 +111,12 @@ export function ProjectTasksView({ projectId }: { projectId: number }) {
   }
 
   const canCreateTask = can(PERMISSIONS.TASKS_CREATE);
-  const isTeamManager =
-    isAdmin ||
-    (isManager && Boolean(teamQuery.data && teamQuery.data.managerId === user?.id));
+  const canUpdateTask = isAdmin || can(PERMISSIONS.TASKS_UPDATE);
+  const canDeleteTask =
+    (isAdmin ||
+      (isManager &&
+        Boolean(teamQuery.data && teamQuery.data.managerId === user?.id))) &&
+    can(PERMISSIONS.TASKS_DELETE);
 
   const allTasks = tasksQuery.data ?? [];
   const filterStatuses: string[] = [
@@ -137,8 +140,11 @@ export function ProjectTasksView({ projectId }: { projectId: number }) {
     const matchesPriority =
       taskPriorityFilter === "ALL" || task.priority === taskPriorityFilter;
     const q = debouncedSearch.trim().toLowerCase();
+    const displayNum = task.taskNumber ?? task.id;
     const matchesSearch =
       !q ||
+      `task-${displayNum}`.includes(q) ||
+      String(displayNum) === q ||
       task.title.toLowerCase().includes(q) ||
       (task.feature ?? "").toLowerCase().includes(q) ||
       task.labels.some((lbl) => lbl.toLowerCase().includes(q));
@@ -250,6 +256,9 @@ export function ProjectTasksView({ projectId }: { projectId: number }) {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-xs font-semibold text-muted-foreground">
+                        TASK-{task.taskNumber ?? task.id}
+                      </span>
                       <Link
                         href={APP_ROUTES.tasks.detail(task.id)}
                         className="text-base font-semibold hover:underline"
@@ -296,25 +305,25 @@ export function ProjectTasksView({ projectId }: { projectId: number }) {
                         <span>Details</span>
                       </Button>
                     </Link>
-                    {isTeamManager && (
-                      <>
-                        <Button
-                          variant="ghost"
-                          size="icon-xs"
-                          onClick={() => openEditTask(task)}
-                          aria-label="Edit task"
-                        >
-                          <Pencil className="size-3.5" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon-xs"
-                          onClick={() => setDeletingTask(task)}
-                          aria-label="Delete task"
-                        >
-                          <Trash2 className="size-3.5 text-destructive" />
-                        </Button>
-                      </>
+                    {canUpdateTask && (
+                      <Button
+                        variant="ghost"
+                        size="icon-xs"
+                        onClick={() => openEditTask(task)}
+                        aria-label="Edit task"
+                      >
+                        <Pencil className="size-3.5" />
+                      </Button>
+                    )}
+                    {canDeleteTask && (
+                      <Button
+                        variant="ghost"
+                        size="icon-xs"
+                        onClick={() => setDeletingTask(task)}
+                        aria-label="Delete task"
+                      >
+                        <Trash2 className="size-3.5 text-destructive" />
+                      </Button>
                     )}
                   </div>
                 </div>
@@ -358,6 +367,9 @@ export function ProjectTasksView({ projectId }: { projectId: number }) {
                             href={APP_ROUTES.tasks.detail(sub.id)}
                             className="truncate hover:underline"
                           >
+                            <span className="mr-1.5 font-mono text-xs text-muted-foreground">
+                              TASK-{sub.taskNumber ?? sub.id}
+                            </span>
                             {sub.title}
                           </Link>
                           <div className="flex shrink-0 items-center gap-2">

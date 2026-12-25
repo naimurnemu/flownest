@@ -51,7 +51,7 @@ export function AdminActivitiesView() {
   }, [activities, searchQuery]);
 
   if (activityQuery.isLoading) {
-    return <LoadingState variant="table" count={6} />;
+    return <LoadingState variant="feed" count={6} />;
   }
 
   if (activityQuery.isError) {
@@ -108,10 +108,11 @@ export function AdminActivitiesView() {
                           href={APP_ROUTES.tasks.detail(item.task.id)}
                           className="font-medium text-primary hover:underline"
                         >
+                          TASK-{item.task.taskNumber ?? item.task.id}:{" "}
                           {item.task.title}
                         </Link>
                       ) : (
-                        <span>Task #{item.taskId}</span>
+                        <span>TASK-{item.taskId}</span>
                       )}
                     </p>
                     <p className="text-xs text-muted-foreground">

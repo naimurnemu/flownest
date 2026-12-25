@@ -22,7 +22,7 @@ export function TaskActivityTimeline({ taskId }: { taskId: number }) {
   const activityQuery = useTaskActivity(taskId);
 
   if (activityQuery.isLoading) {
-    return <LoadingState variant="table" count={4} />;
+    return <LoadingState variant="feed" count={4} />;
   }
 
   if (activityQuery.isError) {
@@ -49,7 +49,11 @@ export function TaskActivityTimeline({ taskId }: { taskId: number }) {
             className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm first:pt-0 last:pb-0"
           >
             <div className="flex items-center gap-2">
-              <UserAvatar fullName={activity.actor.fullName} size="sm" />
+              <UserAvatar
+                fullName={activity.actor.fullName}
+                avatarUrl={activity.actor.avatarUrl}
+                size="sm"
+              />
               <span className="font-medium">{activity.actor.fullName}</span>
               <span className="text-muted-foreground">
                 {ACTIVITY_LABELS[activity.type] ?? "updated this task"}

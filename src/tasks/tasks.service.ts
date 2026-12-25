@@ -197,8 +197,16 @@ export class TasksService {
     }
 
     return this.prisma.$transaction(async (tx) => {
-      const task = tx.task.create({
+      const updatedProject = await tx.project.update({
+        where: { id: projectId },
+        data: { nextTaskNumber: { increment: 1 } },
+        select: { nextTaskNumber: true },
+      });
+      const taskNumber = updatedProject.nextTaskNumber - 1;
+
+      const task = await tx.task.create({
         data: {
+          taskNumber,
           title: dto.title,
           description: dto.description,
           feature: dto.feature,
@@ -229,6 +237,7 @@ export class TasksService {
           parentTask: {
             select: {
               id: true,
+              taskNumber: true,
               title: true,
             },
           },
@@ -237,12 +246,14 @@ export class TasksService {
 
       await tx.taskActivity.create({
         data: {
-          taskId: (await task).id,
+          taskId: task.id,
           actorId: userId,
           type: 'TASK_CREATED',
           details: {
-            title: (await task).title,
-            projectId: (await task).projectId,
+            title: task.title,
+            taskNumber: task.taskNumber,
+            projectId: task.projectId,
+            status: task.status,
           },
         },
       });
@@ -341,6 +352,7 @@ export class TasksService {
         parentTask: {
           select: {
             id: true,
+            taskNumber: true,
             title: true,
           },
         },
@@ -381,9 +393,6 @@ export class TasksService {
     }
 
     const team = await this.ensureTeamAccess(task.teamId, userId);
-
-    // Current permission policy allows managers to edit tasks.
-    await this.ensureTeamManager(task.teamId, userId);
 
     if (dto.status !== undefined) {
       const nextStatus = dto.status.trim();
@@ -440,8 +449,21 @@ export class TasksService {
           actorId: userId,
           type: 'TASK_UPDATED',
           details: {
+            taskNumber: updatedTask.taskNumber,
             changedFields: Object.keys(changes),
-          },
+            ...(changes.status
+              ? {
+                  fromStatus: changes.status.old,
+                  toStatus: changes.status.new,
+                }
+              : {}),
+            ...(changes.priority
+              ? {
+                  fromPriority: changes.priority.old,
+                  toPriority: changes.priority.new,
+                }
+              : {}),
+          } as Prisma.InputJsonValue,
         },
       });
 

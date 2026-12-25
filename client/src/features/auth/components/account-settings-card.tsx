@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Camera, Save, Trash2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { LoadingState } from "@/components/shared/loading-state";
 import { UserAvatar } from "@/components/shared/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -110,11 +111,7 @@ export function AccountSettingsCard() {
   }, [user, form]);
 
   if (!user) {
-    return (
-      <p className="text-sm text-muted-foreground">
-        Loading your account profile...
-      </p>
-    );
+    return <LoadingState variant="detail" />;
   }
 
   const avatarPreview = form.watch("avatarUrl");

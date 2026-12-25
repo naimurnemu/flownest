@@ -46,7 +46,7 @@ export function InvitationsListView() {
   const respondMutation = useRespondInvitation();
 
   if (invitationsQuery.isLoading) {
-    return <LoadingState variant="table" count={4} />;
+    return <LoadingState variant="feed" count={4} />;
   }
 
   if (invitationsQuery.isError) {

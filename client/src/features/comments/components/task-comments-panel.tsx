@@ -106,7 +106,7 @@ export function TaskCommentsPanel({
       )}
 
       {commentsQuery.isLoading ? (
-        <LoadingState variant="table" count={3} />
+        <LoadingState variant="feed" count={3} />
       ) : commentsQuery.isError ? (
         <ErrorState
           message={getApiErrorMessage(commentsQuery.error)}
@@ -133,6 +133,7 @@ export function TaskCommentsPanel({
                       <UserAvatar
                         fullName={comment.author.fullName}
                         email={comment.author.email}
+                        avatarUrl={comment.author.avatarUrl}
                         size="sm"
                       />
                       <span className="font-medium text-foreground">

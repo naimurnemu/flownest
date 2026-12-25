@@ -7,6 +7,12 @@ import type {
 } from "../types/invitations.types";
 
 export const invitationsApi = {
+  listByTeam(teamId: number): Promise<InvitationRecord[]> {
+    return apiClient.get<InvitationRecord[]>(
+      API_ENDPOINTS.invitations.byTeam(teamId),
+    );
+  },
+
   inviteToTeam(
     teamId: number,
     payload: InviteUserPayload,
@@ -14,6 +20,15 @@ export const invitationsApi = {
     return apiClient.post<InvitationRecord, InviteUserPayload>(
       API_ENDPOINTS.invitations.createForTeam(teamId),
       payload,
+    );
+  },
+
+  revoke(
+    teamId: number,
+    invitationId: number,
+  ): Promise<InvitationRecord> {
+    return apiClient.patch<InvitationRecord>(
+      API_ENDPOINTS.invitations.revoke(teamId, invitationId),
     );
   },
 

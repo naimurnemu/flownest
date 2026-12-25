@@ -5,6 +5,7 @@ import type {
   LookedUpUser,
   TeamDetail,
   TeamSummary,
+  UpdateTeamPayload,
   UpdateTeamSectionsPayload,
 } from "../types/teams.types";
 
@@ -22,6 +23,19 @@ export const teamsApi = {
 
   getById(teamId: number): Promise<TeamDetail> {
     return apiClient.get<TeamDetail>(API_ENDPOINTS.teams.detail(teamId));
+  },
+
+  update(teamId: number, payload: UpdateTeamPayload): Promise<TeamSummary> {
+    return apiClient.patch<TeamSummary, UpdateTeamPayload>(
+      API_ENDPOINTS.teams.update(teamId),
+      payload,
+    );
+  },
+
+  remove(teamId: number): Promise<{ message: string }> {
+    return apiClient.delete<{ message: string }>(
+      API_ENDPOINTS.teams.remove(teamId),
+    );
   },
 
   updateSections(

@@ -76,10 +76,12 @@ export function TaskDetailView({ taskId }: { taskId: number }) {
 
   const task = taskQuery.data;
   const canCreateTask = can(PERMISSIONS.TASKS_CREATE);
+  const canUpdateTask = isAdmin || can(PERMISSIONS.TASKS_UPDATE);
   const canComment = can(PERMISSIONS.TASKS_COMMENT);
   const isTeamManager =
     isAdmin ||
     (isManager && Boolean(teamQuery.data && teamQuery.data.managerId === user?.id));
+  const canDeleteTask = isTeamManager && can(PERMISSIONS.TASKS_DELETE);
 
   async function handleConfirmDelete() {
     try {
@@ -109,13 +111,17 @@ export function TaskDetailView({ taskId }: { taskId: number }) {
                   href={APP_ROUTES.tasks.detail(task.parentTask.id)}
                   className="font-medium text-primary hover:underline"
                 >
-                  Parent: {task.parentTask.title}
+                  Parent: TASK-{task.parentTask.taskNumber ?? task.parentTask.id}{" "}
+                  {task.parentTask.title}
                 </Link>
               </>
             )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            <span className="rounded-lg bg-muted px-2 py-0.5 font-mono text-xs font-bold text-muted-foreground">
+              TASK-{task.taskNumber ?? task.id}
+            </span>
             <h2 className="text-xl font-bold">{task.title}</h2>
             <Badge variant="outline">{formatTaskStatus(task.status)}</Badge>
             <Badge
@@ -150,25 +156,25 @@ export function TaskDetailView({ taskId }: { taskId: number }) {
               <span>Add Subtask</span>
             </Button>
           )}
-          {isTeamManager && (
-            <>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setEditDialogOpen(true)}
-              >
-                <Pencil className="size-4" />
-                <span>Edit</span>
-              </Button>
-              <Button
-                variant="destructive"
-                size="sm"
-                onClick={() => setConfirmDeleteOpen(true)}
-              >
-                <Trash2 className="size-4" />
-                <span>Delete</span>
-              </Button>
-            </>
+          {canUpdateTask && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setEditDialogOpen(true)}
+            >
+              <Pencil className="size-4" />
+              <span>Edit</span>
+            </Button>
+          )}
+          {canDeleteTask && (
+            <Button
+              variant="destructive"
+              size="sm"
+              onClick={() => setConfirmDeleteOpen(true)}
+            >
+              <Trash2 className="size-4" />
+              <span>Delete</span>
+            </Button>
           )}
         </div>
       </div>
@@ -211,6 +217,9 @@ export function TaskDetailView({ taskId }: { taskId: number }) {
                   href={APP_ROUTES.tasks.detail(sub.id)}
                   className="text-sm font-medium hover:underline"
                 >
+                  <span className="mr-2 font-mono text-xs text-muted-foreground">
+                    TASK-{sub.taskNumber ?? sub.id}
+                  </span>
                   {sub.title}
                 </Link>
                 <div className="flex items-center gap-2">

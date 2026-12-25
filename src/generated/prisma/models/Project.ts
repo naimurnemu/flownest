@@ -28,11 +28,13 @@ export type AggregateProject = {
 
 export type ProjectAvgAggregateOutputType = {
   id: number | null
+  nextTaskNumber: number | null
   teamId: number | null
 }
 
 export type ProjectSumAggregateOutputType = {
   id: number | null
+  nextTaskNumber: number | null
   teamId: number | null
 }
 
@@ -40,6 +42,7 @@ export type ProjectMinAggregateOutputType = {
   id: number | null
   name: string | null
   status: string | null
+  nextTaskNumber: number | null
   teamId: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -49,6 +52,7 @@ export type ProjectMaxAggregateOutputType = {
   id: number | null
   name: string | null
   status: string | null
+  nextTaskNumber: number | null
   teamId: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -58,6 +62,7 @@ export type ProjectCountAggregateOutputType = {
   id: number
   name: number
   status: number
+  nextTaskNumber: number
   teamId: number
   createdAt: number
   updatedAt: number
@@ -67,11 +72,13 @@ export type ProjectCountAggregateOutputType = {
 
 export type ProjectAvgAggregateInputType = {
   id?: true
+  nextTaskNumber?: true
   teamId?: true
 }
 
 export type ProjectSumAggregateInputType = {
   id?: true
+  nextTaskNumber?: true
   teamId?: true
 }
 
@@ -79,6 +86,7 @@ export type ProjectMinAggregateInputType = {
   id?: true
   name?: true
   status?: true
+  nextTaskNumber?: true
   teamId?: true
   createdAt?: true
   updatedAt?: true
@@ -88,6 +96,7 @@ export type ProjectMaxAggregateInputType = {
   id?: true
   name?: true
   status?: true
+  nextTaskNumber?: true
   teamId?: true
   createdAt?: true
   updatedAt?: true
@@ -97,6 +106,7 @@ export type ProjectCountAggregateInputType = {
   id?: true
   name?: true
   status?: true
+  nextTaskNumber?: true
   teamId?: true
   createdAt?: true
   updatedAt?: true
@@ -193,6 +203,7 @@ export type ProjectGroupByOutputType = {
   id: number
   name: string
   status: string
+  nextTaskNumber: number
   teamId: number
   createdAt: Date
   updatedAt: Date
@@ -225,6 +236,7 @@ export type ProjectWhereInput = {
   id?: Prisma.IntFilter<"Project"> | number
   name?: Prisma.StringFilter<"Project"> | string
   status?: Prisma.StringFilter<"Project"> | string
+  nextTaskNumber?: Prisma.IntFilter<"Project"> | number
   teamId?: Prisma.IntFilter<"Project"> | number
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
@@ -236,6 +248,7 @@ export type ProjectOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  nextTaskNumber?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -250,6 +263,7 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ProjectWhereInput | Prisma.ProjectWhereInput[]
   name?: Prisma.StringFilter<"Project"> | string
   status?: Prisma.StringFilter<"Project"> | string
+  nextTaskNumber?: Prisma.IntFilter<"Project"> | number
   teamId?: Prisma.IntFilter<"Project"> | number
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
@@ -261,6 +275,7 @@ export type ProjectOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  nextTaskNumber?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -278,6 +293,7 @@ export type ProjectScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Project"> | number
   name?: Prisma.StringWithAggregatesFilter<"Project"> | string
   status?: Prisma.StringWithAggregatesFilter<"Project"> | string
+  nextTaskNumber?: Prisma.IntWithAggregatesFilter<"Project"> | number
   teamId?: Prisma.IntWithAggregatesFilter<"Project"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
@@ -286,6 +302,7 @@ export type ProjectScalarWhereWithAggregatesInput = {
 export type ProjectCreateInput = {
   name: string
   status?: string
+  nextTaskNumber?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   team: Prisma.TeamCreateNestedOneWithoutProjectsInput
@@ -296,6 +313,7 @@ export type ProjectUncheckedCreateInput = {
   id?: number
   name: string
   status?: string
+  nextTaskNumber?: number
   teamId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -305,6 +323,7 @@ export type ProjectUncheckedCreateInput = {
 export type ProjectUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  nextTaskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   team?: Prisma.TeamUpdateOneRequiredWithoutProjectsNestedInput
@@ -315,6 +334,7 @@ export type ProjectUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  nextTaskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -325,6 +345,7 @@ export type ProjectCreateManyInput = {
   id?: number
   name: string
   status?: string
+  nextTaskNumber?: number
   teamId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -333,6 +354,7 @@ export type ProjectCreateManyInput = {
 export type ProjectUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  nextTaskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -341,6 +363,7 @@ export type ProjectUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  nextTaskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -350,6 +373,7 @@ export type ProjectCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  nextTaskNumber?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -357,6 +381,7 @@ export type ProjectCountOrderByAggregateInput = {
 
 export type ProjectAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  nextTaskNumber?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
 }
 
@@ -364,6 +389,7 @@ export type ProjectMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  nextTaskNumber?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -373,6 +399,7 @@ export type ProjectMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  nextTaskNumber?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -380,6 +407,7 @@ export type ProjectMinOrderByAggregateInput = {
 
 export type ProjectSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  nextTaskNumber?: Prisma.SortOrder
   teamId?: Prisma.SortOrder
 }
 
@@ -457,6 +485,7 @@ export type ProjectUncheckedUpdateManyWithoutTeamNestedInput = {
 export type ProjectCreateWithoutTasksInput = {
   name: string
   status?: string
+  nextTaskNumber?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   team: Prisma.TeamCreateNestedOneWithoutProjectsInput
@@ -466,6 +495,7 @@ export type ProjectUncheckedCreateWithoutTasksInput = {
   id?: number
   name: string
   status?: string
+  nextTaskNumber?: number
   teamId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -490,6 +520,7 @@ export type ProjectUpdateToOneWithWhereWithoutTasksInput = {
 export type ProjectUpdateWithoutTasksInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  nextTaskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   team?: Prisma.TeamUpdateOneRequiredWithoutProjectsNestedInput
@@ -499,6 +530,7 @@ export type ProjectUncheckedUpdateWithoutTasksInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  nextTaskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   teamId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -507,6 +539,7 @@ export type ProjectUncheckedUpdateWithoutTasksInput = {
 export type ProjectCreateWithoutTeamInput = {
   name: string
   status?: string
+  nextTaskNumber?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   tasks?: Prisma.TaskCreateNestedManyWithoutProjectInput
@@ -516,6 +549,7 @@ export type ProjectUncheckedCreateWithoutTeamInput = {
   id?: number
   name: string
   status?: string
+  nextTaskNumber?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutProjectInput
@@ -554,6 +588,7 @@ export type ProjectScalarWhereInput = {
   id?: Prisma.IntFilter<"Project"> | number
   name?: Prisma.StringFilter<"Project"> | string
   status?: Prisma.StringFilter<"Project"> | string
+  nextTaskNumber?: Prisma.IntFilter<"Project"> | number
   teamId?: Prisma.IntFilter<"Project"> | number
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
@@ -563,6 +598,7 @@ export type ProjectCreateManyTeamInput = {
   id?: number
   name: string
   status?: string
+  nextTaskNumber?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -570,6 +606,7 @@ export type ProjectCreateManyTeamInput = {
 export type ProjectUpdateWithoutTeamInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  nextTaskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tasks?: Prisma.TaskUpdateManyWithoutProjectNestedInput
@@ -579,6 +616,7 @@ export type ProjectUncheckedUpdateWithoutTeamInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  nextTaskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutProjectNestedInput
@@ -588,6 +626,7 @@ export type ProjectUncheckedUpdateManyWithoutTeamInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   name?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
+  nextTaskNumber?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -627,6 +666,7 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   id?: boolean
   name?: boolean
   status?: boolean
+  nextTaskNumber?: boolean
   teamId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -639,6 +679,7 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   name?: boolean
   status?: boolean
+  nextTaskNumber?: boolean
   teamId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -649,6 +690,7 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   name?: boolean
   status?: boolean
+  nextTaskNumber?: boolean
   teamId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -659,12 +701,13 @@ export type ProjectSelectScalar = {
   id?: boolean
   name?: boolean
   status?: boolean
+  nextTaskNumber?: boolean
   teamId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "status" | "teamId" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "status" | "nextTaskNumber" | "teamId" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   team?: boolean | Prisma.TeamDefaultArgs<ExtArgs>
   tasks?: boolean | Prisma.Project$tasksArgs<ExtArgs>
@@ -687,6 +730,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: number
     name: string
     status: string
+    nextTaskNumber: number
     teamId: number
     createdAt: Date
     updatedAt: Date
@@ -1118,6 +1162,7 @@ export interface ProjectFieldRefs {
   readonly id: Prisma.FieldRef<"Project", 'Int'>
   readonly name: Prisma.FieldRef<"Project", 'String'>
   readonly status: Prisma.FieldRef<"Project", 'String'>
+  readonly nextTaskNumber: Prisma.FieldRef<"Project", 'Int'>
   readonly teamId: Prisma.FieldRef<"Project", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Project", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Project", 'DateTime'>

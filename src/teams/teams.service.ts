@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { CreateTeamDto } from './dto/create-team.dto.js';
+import { UpdateTeamDto } from './dto/update-team.dto.js';
 import { UpdateTeamSectionsDto } from './dto/update-team-sections.dto.js';
 import { NotificationsGateway } from '../notifications/notifications.gateway.js';
 
@@ -107,6 +108,44 @@ export class TeamsService {
         createdAt: true,
       },
     });
+  }
+
+  async update(teamId: number, dto: UpdateTeamDto, user: AuthenticatedUser) {
+    await this.ensureTeamManagerOrAdmin(teamId, user);
+
+    return this.prisma.team.update({
+      where: { id: teamId },
+      data: {
+        ...(dto.name !== undefined ? { name: dto.name.trim() } : {}),
+        ...(dto.description !== undefined
+          ? { description: dto.description?.trim() || null }
+          : {}),
+      },
+      select: {
+        id: true,
+        name: true,
+        description: true,
+        boardSections: true,
+        managerId: true,
+        createdAt: true,
+      },
+    });
+  }
+
+  async remove(teamId: number, user: AuthenticatedUser) {
+    await this.ensureTeamManagerOrAdmin(teamId, user);
+
+    await this.prisma.$transaction([
+      this.prisma.task.deleteMany({ where: { teamId } }),
+      this.prisma.project.deleteMany({ where: { teamId } }),
+      this.prisma.teamInvitation.deleteMany({ where: { teamId } }),
+      this.prisma.teamMember.deleteMany({ where: { teamId } }),
+      this.prisma.team.delete({ where: { id: teamId } }),
+    ]);
+
+    return {
+      message: 'Team deleted successfully',
+    };
   }
 
   async updateBoardSections(

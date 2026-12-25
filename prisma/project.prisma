@@ -1,7 +1,8 @@
 model Project {
-  id     Int    @id @default(autoincrement())
-  name   String @db.VarChar(100)
-  status String @default("pending") @db.VarChar(20)
+  id             Int    @id @default(autoincrement())
+  name           String @db.VarChar(100)
+  status         String @default("pending") @db.VarChar(20)
+  nextTaskNumber Int    @default(1)
 
   teamId Int
   team   Team @relation(fields: [teamId], references: [id], onDelete: Restrict)

@@ -3,7 +3,9 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
+import { ActivityQueryDto } from './dto/activity-query.dto.js';
 import { CreateCommentDto } from './dto/create-comment.dto.js';
 import { UpdateCommentDto } from './dto/update-comment.dto.js';
 
@@ -11,12 +13,35 @@ import { UpdateCommentDto } from './dto/update-comment.dto.js';
 export class TaskDiscussionsService {
   constructor(private readonly prisma: PrismaService) {}
 
-  private async isAdminUser(userId: number): Promise<boolean> {
+  private async getUserRoleName(userId: number): Promise<string> {
     const user = await this.prisma.user.findUnique({
       where: { id: userId },
       select: { role: { select: { name: true } } },
     });
-    return user?.role.name.toLowerCase() === 'admin';
+    return user?.role.name.toLowerCase() ?? 'member';
+  }
+
+  private async isAdminUser(userId: number): Promise<boolean> {
+    return (await this.getUserRoleName(userId)) === 'admin';
+  }
+
+  private async ensureTeamMembershipOrOwnership(
+    teamId: number,
+    userId: number,
+  ) {
+    const team = await this.prisma.team.findFirst({
+      where: {
+        id: teamId,
+        OR: [{ managerId: userId }, { members: { some: { userId } } }],
+      },
+      select: { id: true },
+    });
+
+    if (!team) {
+      throw new ForbiddenException(
+        'You do not have access to activity for this team',
+      );
+    }
   }
 
   private async getAccessibleTask(taskId: number, userId: number) {
@@ -34,6 +59,7 @@ export class TaskDiscussionsService {
           },
       select: {
         id: true,
+        taskNumber: true,
         teamId: true,
       },
     });
@@ -77,6 +103,7 @@ export class TaskDiscussionsService {
               id: true,
               fullName: true,
               email: true,
+              avatarUrl: true,
             },
           },
         },
@@ -89,6 +116,7 @@ export class TaskDiscussionsService {
           type: 'COMMENT_ADDED',
           details: {
             commentId: comment.id,
+            taskNumber: task.taskNumber,
           },
         },
       });
@@ -107,6 +135,8 @@ export class TaskDiscussionsService {
           select: {
             id: true,
             fullName: true,
+            email: true,
+            avatarUrl: true,
           },
         },
       },
@@ -135,7 +165,7 @@ export class TaskDiscussionsService {
           },
       include: {
         task: {
-          select: { teamId: true },
+          select: { teamId: true, taskNumber: true },
         },
       },
     });
@@ -159,6 +189,8 @@ export class TaskDiscussionsService {
             select: {
               id: true,
               fullName: true,
+              email: true,
+              avatarUrl: true,
             },
           },
         },
@@ -169,7 +201,10 @@ export class TaskDiscussionsService {
           taskId: comment.taskId,
           actorId: userId,
           type: 'COMMENT_UPDATED',
-          details: { commentId },
+          details: {
+            commentId,
+            taskNumber: comment.task.taskNumber,
+          },
         },
       });
 
@@ -194,7 +229,7 @@ export class TaskDiscussionsService {
           },
       include: {
         task: {
-          select: { teamId: true },
+          select: { teamId: true, taskNumber: true },
         },
       },
     });
@@ -219,7 +254,10 @@ export class TaskDiscussionsService {
           taskId: comment.taskId,
           actorId: userId,
           type: 'COMMENT_DELETED',
-          details: { commentId },
+          details: {
+            commentId,
+            taskNumber: comment.task.taskNumber,
+          },
         },
       });
     });
@@ -227,20 +265,78 @@ export class TaskDiscussionsService {
     return { message: 'Comment deleted successfully' };
   }
 
-  async findGlobalActivity(userId: number) {
-    const isAdmin = await this.isAdminUser(userId);
+  /**
+   * Role-enforced workspace activity feed:
+   * - `admin`: sees entire workspace activity (optional `scope=mine`, `teamId`, `type`)
+   * - `manager`: sees all activity across their teams + their own activity (optional `scope=mine`, `teamId`, `type`)
+   * - `user` (any non-admin, non-manager role): strictly sees ONLY their own activity (`actorId = userId`)
+   */
+  async findWorkspaceActivity(userId: number, query: ActivityQueryDto = {}) {
+    const roleName = await this.getUserRoleName(userId);
+    const { scope, teamId, type, limit = 200 } = query;
+
+    if (teamId && roleName !== 'admin') {
+      await this.ensureTeamMembershipOrOwnership(teamId, userId);
+    }
+
+    let where: Prisma.TaskActivityWhereInput;
+
+    if (roleName === 'admin') {
+      where = {
+        ...(scope === 'mine' ? { actorId: userId } : {}),
+        ...(teamId ? { task: { teamId } } : {}),
+        ...(type ? { type } : {}),
+      };
+    } else if (roleName === 'manager') {
+      if (scope === 'mine') {
+        where = {
+          actorId: userId,
+          ...(teamId ? { task: { teamId } } : {}),
+          ...(type ? { type } : {}),
+        };
+      } else if (teamId) {
+        where = {
+          task: { teamId },
+          ...(type ? { type } : {}),
+        };
+      } else {
+        where = {
+          ...(type ? { type } : {}),
+          OR: [
+            { actorId: userId },
+            {
+              task: {
+                team: {
+                  OR: [
+                    { managerId: userId },
+                    { members: { some: { userId } } },
+                  ],
+                },
+              },
+            },
+          ],
+        };
+      }
+    } else {
+      // Regular user: strictly sees ONLY their own activity
+      where = {
+        actorId: userId,
+        ...(teamId
+          ? { task: { teamId } }
+          : {
+              task: {
+                OR: [
+                  { team: { managerId: userId } },
+                  { team: { members: { some: { userId } } } },
+                ],
+              },
+            }),
+        ...(type ? { type } : {}),
+      };
+    }
 
     return this.prisma.taskActivity.findMany({
-      where: isAdmin
-        ? undefined
-        : {
-            task: {
-              OR: [
-                { team: { managerId: userId } },
-                { team: { members: { some: { userId } } } },
-              ],
-            },
-          },
+      where,
       include: {
         actor: {
           select: {
@@ -252,7 +348,10 @@ export class TaskDiscussionsService {
         task: {
           select: {
             id: true,
+            taskNumber: true,
             title: true,
+            status: true,
+            priority: true,
             project: {
               select: {
                 id: true,
@@ -269,20 +368,26 @@ export class TaskDiscussionsService {
         },
       },
       orderBy: { createdAt: 'desc' },
-      take: 100,
+      take: limit,
     });
   }
 
   async findActivity(taskId: number, userId: number) {
     await this.getAccessibleTask(taskId, userId);
+    const roleName = await this.getUserRoleName(userId);
+    const isRegularUser = roleName !== 'admin' && roleName !== 'manager';
 
     return this.prisma.taskActivity.findMany({
-      where: { taskId },
+      where: {
+        taskId,
+        ...(isRegularUser ? { actorId: userId } : {}),
+      },
       include: {
         actor: {
           select: {
             id: true,
             fullName: true,
+            avatarUrl: true,
           },
         },
       },

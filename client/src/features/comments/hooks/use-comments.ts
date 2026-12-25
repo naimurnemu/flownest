@@ -21,9 +21,7 @@ export function useCreateComment(taskId: number) {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.comments.byTask(taskId),
       });
-      queryClient.invalidateQueries({
-        queryKey: QUERY_KEYS.activity.byTask(taskId),
-      });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.activity.all });
     },
   });
 }
@@ -43,9 +41,7 @@ export function useUpdateComment(taskId: number) {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.comments.byTask(taskId),
       });
-      queryClient.invalidateQueries({
-        queryKey: QUERY_KEYS.activity.byTask(taskId),
-      });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.activity.all });
     },
   });
 }
@@ -59,9 +55,7 @@ export function useDeleteComment(taskId: number) {
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.comments.byTask(taskId),
       });
-      queryClient.invalidateQueries({
-        queryKey: QUERY_KEYS.activity.byTask(taskId),
-      });
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.activity.all });
     },
   });
 }

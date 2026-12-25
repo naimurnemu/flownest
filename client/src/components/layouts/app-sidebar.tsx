@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { cn } from "cn";
 import {
   Activity,
-  Bell,
   Briefcase,
   FolderKanban,
   Kanban,
@@ -31,6 +30,7 @@ export interface SidebarUserSummary {
 }
 
 export interface AppSidebarProps {
+  collapsed?: boolean;
   user?: SidebarUserSummary | null;
   unreadNotificationsCount?: number;
   canViewAdminUsers?: boolean;
@@ -41,8 +41,8 @@ export interface AppSidebarProps {
 }
 
 export function AppSidebar({
+  collapsed = false,
   user,
-  unreadNotificationsCount = 0,
   canViewAdminUsers = false,
   canManageRoles = false,
   isAdmin = false,
@@ -51,17 +51,17 @@ export function AppSidebar({
 }: AppSidebarProps) {
   const pathname = usePathname();
 
-  const workspaceItems = [
+  const workspaceItems: Array<{
+    href: string;
+    label: string;
+    icon: typeof LayoutDashboard;
+    badge?: number;
+  }> = [
     { href: "/overview", label: "Overview", icon: LayoutDashboard },
     { href: "/dashboard", label: "Board", icon: Kanban },
     { href: "/teams", label: "Teams", icon: Users },
     { href: "/invitations", label: "Invitations", icon: Mail },
-    {
-      href: "/notifications",
-      label: "Notifications",
-      icon: Bell,
-      badge: unreadNotificationsCount > 0 ? unreadNotificationsCount : undefined,
-    },
+    { href: "/activity", label: "Activity", icon: Activity },
     { href: "/settings", label: "Settings", icon: Settings },
   ];
 
@@ -109,22 +109,31 @@ export function AppSidebar({
   return (
     <aside
       className={cn(
-        "flex w-64 shrink-0 flex-col border-r bg-sidebar text-sidebar-foreground",
+        "flex shrink-0 flex-col border-r bg-sidebar text-sidebar-foreground transition-[width] duration-200",
+        collapsed ? "w-16" : "w-64",
         className,
       )}
     >
-      <div className="flex h-16 items-center gap-2.5 border-b px-5 font-semibold tracking-tight">
-        <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+      <div
+        className={cn(
+          "flex h-16 items-center border-b font-semibold tracking-tight",
+          collapsed ? "justify-center px-2" : "gap-2.5 px-5",
+        )}
+        title={collapsed ? "Flow Nest" : undefined}
+      >
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
           <Layers className="size-4" />
         </span>
-        <span className="text-base">Flow Nest</span>
+        {!collapsed && <span className="truncate text-base">Flow Nest</span>}
       </div>
 
-      <nav className="flex-1 space-y-6 p-3">
+      <nav className={cn("flex-1", collapsed ? "space-y-2 p-2" : "space-y-6 p-3")}>
         <div className="space-y-1">
-          <p className="px-3 pb-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            Workspace
-          </p>
+          {!collapsed && (
+            <p className="px-3 pb-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              Workspace
+            </p>
+          )}
           {workspaceItems.map((item) => {
             const Icon = item.icon;
             const isActive =
@@ -134,21 +143,34 @@ export function AppSidebar({
               <Link
                 key={item.href}
                 href={item.href}
+                title={collapsed ? item.label : undefined}
+                aria-label={collapsed ? item.label : undefined}
                 className={cn(
-                  "flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition-colors",
+                  "group/nav relative flex items-center rounded-xl text-sm font-medium transition-colors",
+                  collapsed
+                    ? "justify-center p-2.5"
+                    : "justify-between px-3 py-2",
                   isActive
                     ? "bg-primary text-primary-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
                 <span className="flex items-center gap-2.5">
-                  <Icon className="size-4" />
-                  <span>{item.label}</span>
+                  <Icon className="size-4 shrink-0" />
+                  {!collapsed && <span>{item.label}</span>}
                 </span>
-                {item.badge !== undefined && (
+                {!collapsed && item.badge !== undefined && (
                   <Badge variant={isActive ? "secondary" : "default"}>
                     {item.badge}
                   </Badge>
+                )}
+                {collapsed && item.badge !== undefined && (
+                  <span className="absolute top-1.5 right-1.5 flex size-2 rounded-full bg-destructive ring-2 ring-sidebar" />
+                )}
+                {collapsed && (
+                  <span className="pointer-events-none absolute left-full z-40 ml-2.5 hidden whitespace-nowrap rounded-lg bg-foreground px-2.5 py-1 text-xs font-medium text-background shadow-md group-hover/nav:block">
+                    {item.label}
+                  </span>
                 )}
               </Link>
             );
@@ -157,9 +179,17 @@ export function AppSidebar({
 
         {adminItems.length > 0 && (
           <div className="space-y-1">
-            <p className="px-3 pb-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              Administration
-            </p>
+            {collapsed ? (
+              <div
+                role="separator"
+                aria-label="Administration"
+                className="mx-1.5 my-2.5 border-t border-border"
+              />
+            ) : (
+              <p className="px-3 pb-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                Administration
+              </p>
+            )}
             {adminItems.map((item) => {
               const Icon = item.icon;
               const isActive =
@@ -169,15 +199,23 @@ export function AppSidebar({
                 <Link
                   key={item.href}
                   href={item.href}
+                  title={collapsed ? item.label : undefined}
+                  aria-label={collapsed ? item.label : undefined}
                   className={cn(
-                    "flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-colors",
+                    "group/nav relative flex items-center rounded-xl text-sm font-medium transition-colors",
+                    collapsed ? "justify-center p-2.5" : "gap-2.5 px-3 py-2",
                     isActive
                       ? "bg-primary text-primary-foreground"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground",
                   )}
                 >
-                  <Icon className="size-4" />
-                  <span>{item.label}</span>
+                  <Icon className="size-4 shrink-0" />
+                  {!collapsed && <span>{item.label}</span>}
+                  {collapsed && (
+                    <span className="pointer-events-none absolute left-full z-40 ml-2.5 hidden whitespace-nowrap rounded-lg bg-foreground px-2.5 py-1 text-xs font-medium text-background shadow-md group-hover/nav:block">
+                      {item.label}
+                    </span>
+                  )}
                 </Link>
               );
             })}
@@ -186,30 +224,65 @@ export function AppSidebar({
       </nav>
 
       {user && (
-        <div className="border-t p-4 space-y-3">
-          <div className="flex items-center gap-2.5">
-            <UserAvatar
-              fullName={user.fullName}
-              email={user.email}
-              avatarUrl={user.avatarUrl}
-              size="sm"
-            />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium">{user.fullName}</p>
-              <p className="truncate text-xs text-muted-foreground">{user.email}</p>
-            </div>
-          </div>
-          <div className="flex items-center justify-between">
-            <Badge variant="outline" className="capitalize">
-              {user.role}
-            </Badge>
-            {onLogout && (
-              <Button variant="ghost" size="xs" onClick={onLogout}>
-                <LogOut className="size-3.5" />
-                <span>Sign out</span>
-              </Button>
-            )}
-          </div>
+        <div
+          className={cn(
+            "border-t",
+            collapsed
+              ? "flex flex-col items-center gap-2.5 px-2 py-3"
+              : "space-y-3 p-4",
+          )}
+        >
+          {collapsed ? (
+            <>
+              <div title={`${user.fullName} (${user.role})`}>
+                <UserAvatar
+                  fullName={user.fullName}
+                  email={user.email}
+                  avatarUrl={user.avatarUrl}
+                  size="sm"
+                />
+              </div>
+              {onLogout && (
+                <Button
+                  variant="ghost"
+                  size="icon-sm"
+                  onClick={onLogout}
+                  title="Sign out"
+                  aria-label="Sign out"
+                >
+                  <LogOut className="size-3.5" />
+                </Button>
+              )}
+            </>
+          ) : (
+            <>
+              <div className="flex items-center gap-2.5">
+                <UserAvatar
+                  fullName={user.fullName}
+                  email={user.email}
+                  avatarUrl={user.avatarUrl}
+                  size="sm"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium">{user.fullName}</p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {user.email}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center justify-between">
+                <Badge variant="outline" className="capitalize">
+                  {user.role}
+                </Badge>
+                {onLogout && (
+                  <Button variant="ghost" size="xs" onClick={onLogout}>
+                    <LogOut className="size-3.5" />
+                    <span>Sign out</span>
+                  </Button>
+                )}
+              </div>
+            </>
+          )}
         </div>
       )}
     </aside>

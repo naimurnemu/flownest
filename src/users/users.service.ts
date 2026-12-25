@@ -38,6 +38,9 @@ export class UsersService {
         id: true,
         email: true,
         fullName: true,
+        avatarUrl: true,
+        jobTitle: true,
+        location: true,
         isActive: true,
         role: { select: { id: true, name: true } },
         _count: {
@@ -60,6 +63,13 @@ export class UsersService {
         id: true,
         email: true,
         fullName: true,
+        avatarUrl: true,
+        gender: true,
+        dateOfBirth: true,
+        phone: true,
+        jobTitle: true,
+        location: true,
+        bio: true,
         isActive: true,
         role: { select: { id: true, name: true } },
         _count: {

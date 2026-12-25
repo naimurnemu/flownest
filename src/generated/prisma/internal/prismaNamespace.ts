@@ -1465,6 +1465,7 @@ export const ProjectScalarFieldEnum = {
   id: 'id',
   name: 'name',
   status: 'status',
+  nextTaskNumber: 'nextTaskNumber',
   teamId: 'teamId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1486,6 +1487,7 @@ export type RoleScalarFieldEnum = (typeof RoleScalarFieldEnum)[keyof typeof Role
 
 export const TaskScalarFieldEnum = {
   id: 'id',
+  taskNumber: 'taskNumber',
   title: 'title',
   description: 'description',
   feature: 'feature',
